@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGROVERSE | Smart Agriculture</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f8f2;
+  color: #183b28;
+}
+
+header {
+  background: #123d28;
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+}
+
+.hero {
+  padding: 90px 8%;
+  background: linear-gradient(120deg, #164b2e, #5b9b50);
+  color: white;
+}
+
+.hero h1 {
+  font-size: 52px;
+  max-width: 650px;
+}
+
+.hero p {
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hero button {
+  margin-top: 28px;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 7px;
+  background: white;
+  color: #164b2e;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.section {
+  padding: 60px 8%;
+}
+
+.section h2 {
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #00000010;
+}
+
+.card h3 {
+  margin: 12px 0;
+}
+
+.card p {
+  color: #647568;
+  line-height: 1.6;
+}
+
+.card span {
+  font-size: 35px;
+}
+
+footer {
+  background: #123d28;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+  nav a {
+    margin: 0 6px;
+    font-size: 13px;
+  }
+  .hero h1 {
+    font-size: 36px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌱 AGROVERSE</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#explore">Explore</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Smart Farming. Better Future.</h1>
+  <p>
+    Discover modern agriculture, crop knowledge,
+    organic farming and innovative technologies.
+    Grow smarter with AGROVERSE.
+  </p>
+  <button onclick="explore()">Explore Agriculture →</button>
+</section>
+
+<section class="section" id="explore">
+  <h2>Explore Agriculture</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <span>🌾</span>
+      <h3>Crop Knowledge</h3>
+      <p>Discover crops, cultivation methods and farming practices.</p>
+    </div>
+
+    <div class="card">
+      <span>🌿</span>
+      <h3>Organic Farming</h3>
+      <p>Learn about natural fertilizers and sustainable agriculture.</p>
+    </div>
+
+    <div class="card">
+      <span>🧪</span>
+      <h3>Soil Science</h3>
+      <p>Understand soil types, nutrients and soil health.</p>
+    </div>
+
+    <div class="card">
+      <span>🐛</span>
+      <h3>Plant Protection</h3>
+      <p>Explore plant diseases, pests and crop protection knowledge.</p>
+    </div>
+
+    <div class="card">
+      <span>🚜</span>
+      <h3>Smart Farming</h3>
+      <p>Discover modern agricultural machinery and technologies.</p>
+    </div>
+
+    <div class="card">
+      <span>🤖</span>
+      <h3>AI Agriculture</h3>
+      <p>Explore the future of artificial intelligence in farming.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>About AGROVERSE</h2>
+  <p>
+    AGROVERSE is an agriculture-focused knowledge platform
+    designed to explore farming, technology and innovation.
+  </p>
+</section>
+
+<footer>
+  © 2026 AGROVERSE | Smart Farming. Better Future.
+</footer>
+
+<script>
+function explore() {
+  document.getElementById("explore").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
