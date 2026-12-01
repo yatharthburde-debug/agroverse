@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Farming Tools | AGROVERSE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f4;color:#26382c}
+header{background:#123d2b;color:white;padding:20px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:bold;color:#a8e6a1}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{background:linear-gradient(120deg,#174b32,#398653);color:white;text-align:center;padding:55px 15px}
+.hero h1{font-size:36px;margin:0 0 12px}
+.container{max-width:1100px;margin:35px auto;padding:0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 4px 15px #183b2010}
+.card h2{color:#23643c}
+.card p{color:#59685d;line-height:1.5}
+input,select{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ccd8ce;border-radius:8px;font-size:15px}
+label{font-weight:bold;font-size:14px}
+button{background:#237344;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-size:15px}
+button:hover{background:#174b32}
+.result{background:#e5f3e6;padding:14px;margin-top:15px;border-radius:8px;font-weight:bold;display:none;line-height:1.6}
+.note{background:#fff4d9;padding:16px;border-radius:10px;margin-top:25px;line-height:1.6}
+footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:45px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌱 AGROVERSE</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="crops.html">Crop Library</a>
+<a href="knowledge.html">Knowledge Center</a>
+<a href="tools.html">Farm Tools</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Smart Farming Tools</h1>
+<p>Simple calculators to support better farm planning.</p>
+</section>
+
+<main class="container">
+<div class="grid">
+
+<section class="card">
+<h2>🌱 Seed Rate Calculator</h2>
+<p>Calculate seed quantity based on your field area and recommended seed rate.</p>
+<label>Farm Area (hectares)</label>
+<input type="number" id="seedArea" min="0" step="any" placeholder="Example: 2">
+<label>Recommended Seed Rate (kg/hectare)</label>
+<input type="number" id="seedRate" min="0" step="any" placeholder="Example: 20">
+<button onclick="seedCalc()">Calculate</button>
+<div class="result" id="seedResult"></div>
+</section>
+
+<section class="card">
+<h2>🧪 Fertilizer Calculator</h2>
+<p>Calculate the total fertilizer quantity from a recommendation you already have.</p>
+<label>Farm Area (hectares)</label>
+<input type="number" id="fertArea" min="0" step="any" placeholder="Example: 2">
+<label>Recommended Fertilizer (kg/hectare)</label>
+<input type="number" id="fertRate" min="0" step="any" placeholder="Enter recommended rate">
+<button onclick="fertCalc()">Calculate</button>
+<div class="result" id="fertResult"></div>
+</section>
+
+<section class="card">
+<h2>💧 Irrigation Calculator</h2>
+<p>Estimate water volume for a selected field area and irrigation depth.</p>
+<label>Farm Area (hectares)</label>
+<input type="number" id="waterArea" min="0" step="any" placeholder="Example: 1">
+<label>Water Depth (mm)</label>
+<input type="number" id="waterDepth" min="0" step="any" placeholder="Example: 25">
+<button onclick="waterCalc()">Calculate</button>
+<div class="result" id="waterResult"></div>
+</section>
+
+<section class="card">
+<h2>🌾 Crop Yield Calculator</h2>
+<p>Estimate total crop production from area and expected yield.</p>
+<label>Farm Area (hectares)</label>
+<input type="number" id="yieldArea" min="0" step="any" placeholder="Example: 2">
+<label>Expected Yield (quintals/hectare)</label>
+<input type="number" id="yieldRate" min="0" step="any" placeholder="Example: 15">
+<button onclick="yieldCalc()">Calculate</button>
+<div class="result" id="yieldResult"></div>
+</section>
+
+<section class="card">
+<h2>📏 Plant Spacing Calculator</h2>
+<p>Estimate plant population using row and plant spacing.</p>
+<label>Farm Area (hectares)</label>
+<input type="number" id="plantArea" min="0" step="any" placeholder="Example: 1">
+<label>Row Spacing (metres)</label>
+<input type="number" id="rowSpace" min="0" step="any" placeholder="Example: 0.9">
+<label>Plant Spacing (metres)</label>
+<input type="number" id="plantSpace" min="0" step="any" placeholder="Example: 0.3">
+<button onclick="plantCalc()">Calculate</button>
+<div class="result" id="plantResult"></div>
+</section>
+
+</div>
+
+<div class="note">
+<b>Important:</b> These calculators provide mathematical estimates, not crop-specific recommendations. Use locally recommended seed rates, fertilizer rates, irrigation depths and spacing. Actual results depend on crop, soil, climate and field conditions.
+</div>
+</main>
+
+<footer>
+<p>AGROVERSE — Growing Knowledge, Growing Agriculture.</p>
+<p>© 2026 AGROVERSE</p>
+</footer>
+
+<script>
+function get(id){
+ return Number(document.getElementById(id).value);
+}
+function show(id,message){
+ const box=document.getElementById(id);
+ box.style.display="block";
+ box.innerHTML=message;
+}
+function valid(values){
+ return values.every(v=>Number.isFinite(v)&&v>0);
+}
+function seedCalc(){
+ let a=get("seedArea"),r=get("seedRate");
+ if(!valid([a,r]))return show("seedResult","Please enter valid positive values.");
+ show("seedResult","Total seed required: "+(a*r).toFixed(2)+" kg");
+}
+function fertCalc(){
+ let a=get("fertArea"),r=get("fertRate");
+ if(!valid([a,r]))return show("fertResult","Please enter valid positive values.");
+ show("fertResult","Total fertilizer required: "+(a*r).toFixed(2)+" kg");
+}
+function waterCalc(){
+ let a=get("waterArea"),d=get("waterDepth");
+ if(!valid([a,d]))return show("waterResult","Please enter valid positive values.");
+ show("waterResult","Estimated water volume: "+(a*d*10).toFixed(2)+" cubic metres (m³), or "+(a*d*10000).toFixed(0)+" litres.");
+}
+function yieldCalc(){
+ let a=get("yieldArea"),r=get("yieldRate");
+ if(!valid([a,r]))return show("yieldResult","Please enter valid positive values.");
+ show("yieldResult","Estimated total production: "+(a*r).toFixed(2)+" quintals.");
+}
+function plantCalc(){
+ let a=get("plantArea"),r=get("rowSpace"),p=get("plantSpace");
+ if(!valid([a,r,p]))return show("plantResult","Please enter valid positive values.");
+ let total=(a*10000)/(r*p);
+ show("plantResult","Estimated plant population: "+Math.floor(total).toLocaleString("en-IN")+" plants.");
+}
+</script>
+
+</body>
+</html>
