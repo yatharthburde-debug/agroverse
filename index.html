@@ -1,125 +1,565 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AGROVERSE | Smart Agriculture</title>
+
+<meta name="description" content="AGROVERSE - Explore global agriculture, crop science, organic farming, soil health and smart farming technology.">
+
+<title>AGROVERSE | Smart Farming. Better Future.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --green: #176b3a;
+  --dark: #103d28;
+  --light: #eaf5eb;
+  --lime: #b9e6a5;
+  --white: #ffffff;
+  --text: #20372a;
+  --muted: #6d7d71;
+  --border: #e4ebe4;
+  --shadow: 0 15px 45px rgba(25,70,40,.09);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f8f2;
-  color: #183b28;
+html {
+  scroll-behavior: smooth;
 }
 
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #fff;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+button, input {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
 header {
-  background: #123d28;
-  color: white;
-  padding: 22px 8%;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(14px);
+}
+
+.nav {
+  height: 76px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .logo {
+  font-family: 'Manrope', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--dark);
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #70ad53;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #455b4b;
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+.nav-btn {
+  background: var(--green);
+  color: white !important;
+  padding: 11px 20px;
+  border-radius: 8px;
+}
+
+.menu-btn {
+  display: none;
+  border: 0;
+  background: none;
   font-size: 27px;
-  font-weight: bold;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 22px;
-}
-
-.hero {
-  padding: 90px 8%;
-  background: linear-gradient(120deg, #164b2e, #5b9b50);
-  color: white;
-}
-
-.hero h1 {
-  font-size: 52px;
-  max-width: 650px;
-}
-
-.hero p {
-  margin-top: 20px;
-  font-size: 18px;
-  line-height: 1.7;
-}
-
-.hero button {
-  margin-top: 28px;
-  padding: 14px 25px;
-  border: none;
-  border-radius: 7px;
-  background: white;
-  color: #164b2e;
-  font-weight: bold;
+  color: var(--dark);
   cursor: pointer;
 }
 
-.section {
-  padding: 60px 8%;
+/* HERO */
+
+.hero {
+  min-height: 590px;
+  background:
+    linear-gradient(90deg,rgba(7,42,25,.88),rgba(7,42,25,.35)),
+    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+  display: flex;
+  align-items: center;
+  color: white;
 }
 
-.section h2 {
-  font-size: 32px;
-  margin-bottom: 25px;
+.hero-content {
+  max-width: 760px;
+  padding: 95px 0;
 }
+
+.eyebrow {
+  display: inline-block;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.3);
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(43px,6vw,70px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: #b9e6a5;
+}
+
+.hero p {
+  max-width: 590px;
+  font-size: 17px;
+  color: #e0eee2;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 23px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: #b9e6a5;
+  color: #153d25;
+}
+
+.btn-primary:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  color: white;
+  border-color: rgba(255,255,255,.7);
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--dark);
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+  background: var(--dark);
+  color: white;
+  padding: 22px 0;
+}
+
+.strip-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.strip-content p {
+  font-size: 14px;
+  color: #d4e8d7;
+}
+
+/* SECTION COMMON */
+
+.section {
+  padding: 85px 0;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 45px;
+}
+
+.section-heading small {
+  color: var(--green);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(30px,4vw,42px);
+  line-height: 1.2;
+  margin: 12px 0;
+  color: var(--dark);
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+/* SEARCH */
+
+.search-section {
+  background: #f6faf5;
+  padding: 42px 0;
+}
+
+.search-box {
+  max-width: 690px;
+  margin: auto;
+  display: flex;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: var(--shadow);
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 12px;
+  color: var(--text);
+}
+
+.search-box button {
+  border: 0;
+  background: var(--green);
+  color: white;
+  border-radius: 8px;
+  padding: 12px 22px;
+  cursor: pointer;
+}
+
+/* CATEGORY CARDS */
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3,1fr);
+  gap: 23px;
 }
 
 .card {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
   background: white;
-  padding: 28px;
-  border-radius: 14px;
-  box-shadow: 0 4px 18px #00000010;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow);
+}
+
+.card-image {
+  height: 190px;
+  background-size: cover;
+  background-position: center;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.card-tag {
+  color: var(--green);
+  background: var(--light);
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .card h3 {
-  margin: 12px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  margin: 14px 0 8px;
+  color: var(--dark);
 }
 
 .card p {
-  color: #647568;
-  line-height: 1.6;
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 67px;
 }
 
-.card span {
-  font-size: 35px;
+.card-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--green);
+  font-weight: 800;
+  font-size: 14px;
 }
 
-footer {
-  background: #123d28;
+.no-results {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px;
+  display: none;
+}
+
+/* FEATURE */
+
+.feature {
+  background: #f5faf4;
+}
+
+.feature-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.feature-image {
+  min-height: 440px;
+  border-radius: 18px;
+  background:
+    url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85')
+    center/cover;
+}
+
+.feature-text h2 {
+  font-family: 'Manrope', sans-serif;
+  color: var(--dark);
+  font-size: 39px;
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.feature-text p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.feature-list {
+  list-style: none;
+}
+
+.feature-list li {
+  padding: 10px 0;
+  font-weight: 600;
+  color: #385943;
+}
+
+.feature-list li::before {
+  content: "✓";
+  color: var(--green);
+  font-weight: 800;
+  margin-right: 12px;
+}
+
+/* CTA */
+
+.cta {
+  padding: 75px 0;
+  background: var(--dark);
   color: white;
-  padding: 25px;
   text-align: center;
 }
 
-@media(max-width:600px) {
-  header {
+.cta h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 37px;
+  margin-bottom: 12px;
+}
+
+.cta p {
+  color: #d4e8d7;
+  margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #092b1b;
+  color: white;
+  padding: 55px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-grid h3 {
+  margin-bottom: 14px;
+}
+
+.footer-grid p, .footer-grid a {
+  color: #b9d0bd;
+  font-size: 14px;
+}
+
+.footer-grid a {
+  display: block;
+  margin: 9px 0;
+}
+
+.copyright {
+  border-top: 1px solid #31513e;
+  padding-top: 20px;
+  text-align: center;
+  color: #a8c3ad;
+  font-size: 13px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 25px 5%;
     flex-direction: column;
-    gap: 15px;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
   }
-  nav a {
-    margin: 0 6px;
-    font-size: 13px;
+
+  .nav-links.active {
+    display: flex;
   }
+
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .feature-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-image {
+    min-height: 320px;
+  }
+}
+
+@media(max-width:550px) {
+  .hero {
+    min-height: 540px;
+  }
+
   .hero h1 {
-    font-size: 36px;
+    font-size: 43px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 65px 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .search-box button {
+    padding: 10px 14px;
+  }
+
+  .cta h2 {
+    font-size: 29px;
   }
 }
 </style>
@@ -128,86 +568,290 @@ footer {
 <body>
 
 <header>
-  <div class="logo">🌱 AGROVERSE</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#explore">Explore</a>
-    <a href="#about">About</a>
-  </nav>
+  <div class="container nav">
+    <a href="#home" class="logo">🌱 AGRO<span>VERSE</span></a>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#explore">Explore</a>
+      <a href="#knowledge">Knowledge</a>
+      <a href="#about">About</a>
+      <a href="#explore" class="nav-btn">Discover More →</a>
+    </nav>
+  </div>
 </header>
 
+<main>
+
 <section class="hero" id="home">
-  <h1>Smart Farming. Better Future.</h1>
-  <p>
-    Discover modern agriculture, crop knowledge,
-    organic farming and innovative technologies.
-    Grow smarter with AGROVERSE.
-  </p>
-  <button onclick="explore()">Explore Agriculture →</button>
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">The Future of Agriculture</div>
+
+      <h1>Growing Knowledge.<br>
+      <span>Growing the Future.</span></h1>
+
+      <p>
+        Explore the world of agriculture through science,
+        sustainable farming, crop knowledge and modern
+        agricultural technology.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#explore" class="btn btn-primary">Explore Agriculture →</a>
+        <a href="#about" class="btn btn-outline">Discover AGROVERSE</a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section" id="explore">
-  <h2>Explore Agriculture</h2>
+<div class="intro-strip">
+  <div class="container strip-content">
+    <strong>🌍 Agriculture Without Boundaries</strong>
+    <p>Knowledge • Innovation • Sustainability • Growth</p>
+  </div>
+</div>
 
-  <div class="cards">
+<section class="search-section" id="explore">
+  <div class="container">
+    <div class="search-box">
+      <input id="searchInput" type="search"
+        placeholder="Search crops, soil, organic farming..."
+        aria-label="Search agriculture topics">
+      <button onclick="searchTopics()">Search</button>
+    </div>
+  </div>
+</section>
 
-    <div class="card">
-      <span>🌾</span>
-      <h3>Crop Knowledge</h3>
-      <p>Discover crops, cultivation methods and farming practices.</p>
+<section class="section" id="knowledge">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <small>Explore Our Knowledge</small>
+      <h2>Discover the World of Agriculture</h2>
+      <p>
+        Explore essential agricultural subjects and discover
+        knowledge that supports smarter farming.
+      </p>
     </div>
 
-    <div class="card">
-      <span>🌿</span>
-      <h3>Organic Farming</h3>
-      <p>Learn about natural fertilizers and sustainable agriculture.</p>
+    <div class="cards" id="topicCards">
+
+      <article class="card reveal" data-search="crop crops cultivation seeds farming">
+        <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="card-body">
+          <span class="card-tag">Crop Science</span>
+          <h3>Crop Knowledge</h3>
+          <p>Explore crop varieties, cultivation methods, growth stages and agricultural practices.</p>
+          <a href="#about" class="card-link">Explore Topic →</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-search="organic natural fertilizer compost sustainable farming">
+        <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="card-body">
+          <span class="card-tag">Sustainability</span>
+          <h3>Organic Farming</h3>
+          <p>Discover composting, natural fertilizers, soil-friendly practices and sustainability.</p>
+          <a href="#about" class="card-link">Explore Topic →</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-search="soil science nutrients testing pH fertility">
+        <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="card-body">
+          <span class="card-tag">Soil Science</span>
+          <h3>Soil Health</h3>
+          <p>Understand soil properties, nutrients, fertility, testing and soil management.</p>
+          <a href="#about" class="card-link">Explore Topic →</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-search="plant diseases pests protection crop health">
+        <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="card-body">
+          <span class="card-tag">Plant Health</span>
+          <h3>Plant Protection</h3>
+          <p>Learn about plant diseases, pests, prevention and integrated crop protection.</p>
+          <a href="#about" class="card-link">Explore Topic →</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-search="smart farming technology machines sensors automation">
+        <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1586771107445-d3ca888129ce?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="card-body">
+          <span class="card-tag">Innovation</span>
+          <h3>Smart Farming</h3>
+          <p>Discover precision agriculture, sensors, automation and modern farm technology.</p>
+          <a href="#about" class="card-link">Explore Topic →</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-search="AI artificial intelligence digital agriculture future">
+        <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="card-body">
+          <span class="card-tag">Future Technology</span>
+          <h3>AI in Agriculture</h3>
+          <p>Explore artificial intelligence, agricultural data and emerging digital solutions.</p>
+          <a href="#about" class="card-link">Explore Topic →</a>
+        </div>
+      </article>
+
     </div>
 
-    <div class="card">
-      <span>🧪</span>
-      <h3>Soil Science</h3>
-      <p>Understand soil types, nutrients and soil health.</p>
-    </div>
-
-    <div class="card">
-      <span>🐛</span>
-      <h3>Plant Protection</h3>
-      <p>Explore plant diseases, pests and crop protection knowledge.</p>
-    </div>
-
-    <div class="card">
-      <span>🚜</span>
-      <h3>Smart Farming</h3>
-      <p>Discover modern agricultural machinery and technologies.</p>
-    </div>
-
-    <div class="card">
-      <span>🤖</span>
-      <h3>AI Agriculture</h3>
-      <p>Explore the future of artificial intelligence in farming.</p>
+    <div class="no-results" id="noResults">
+      No matching topics found. Try another search.
     </div>
 
   </div>
 </section>
 
-<section class="section" id="about">
-  <h2>About AGROVERSE</h2>
-  <p>
-    AGROVERSE is an agriculture-focused knowledge platform
-    designed to explore farming, technology and innovation.
-  </p>
+<section class="section feature" id="about">
+  <div class="container feature-layout">
+
+    <div class="feature-image reveal"></div>
+
+    <div class="feature-text reveal">
+      <small style="color:#176b3a;font-weight:800;letter-spacing:2px">
+        ABOUT AGROVERSE
+      </small>
+
+      <h2>Connecting Agriculture with Innovation</h2>
+
+      <p>
+        AGROVERSE is an agriculture-focused knowledge platform
+        created to explore farming, science, sustainability
+        and emerging technologies.
+      </p>
+
+      <ul class="feature-list">
+        <li>Agricultural knowledge from around the world</li>
+        <li>Science-based learning and exploration</li>
+        <li>Modern and sustainable farming concepts</li>
+        <li>Technology-driven agricultural innovation</li>
+      </ul>
+
+      <a href="#knowledge" class="btn btn-primary"
+      style="margin-top:22px">Explore Knowledge →</a>
+    </div>
+
+  </div>
 </section>
 
+<section class="cta">
+  <div class="container reveal">
+    <h2>Let's Grow a Smarter Future.</h2>
+    <p>Discover. Learn. Innovate. Grow.</p>
+    <a href="#explore" class="btn btn-primary">Start Exploring →</a>
+  </div>
+</section>
+
+</main>
+
 <footer>
-  © 2026 AGROVERSE | Smart Farming. Better Future.
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <h2 class="logo" style="color:white">🌱 AGROVERSE</h2>
+        <p style="margin-top:15px;max-width:350px">
+          Exploring agriculture, science and technology
+          to inspire a smarter and more sustainable future.
+        </p>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <a href="#knowledge">Crop Knowledge</a>
+        <a href="#knowledge">Organic Farming</a>
+        <a href="#knowledge">Soil Science</a>
+        <a href="#knowledge">Smart Farming</a>
+      </div>
+
+      <div>
+        <h3>Discover</h3>
+        <a href="#about">About Us</a>
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> AGROVERSE. All Rights Reserved.
+      <br>Smart Farming. Better Future.
+    </div>
+  </div>
 </footer>
 
 <script>
-function explore() {
-  document.getElementById("explore").scrollIntoView({
-    behavior: "smooth"
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const opened = navLinks.classList.toggle("active");
+  menuBtn.setAttribute("aria-expanded", opened);
+  menuBtn.textContent = opened ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "☰";
   });
+});
+
+function searchTopics() {
+  const input = document.getElementById("searchInput");
+  const query = input.value.trim().toLowerCase();
+  const cards = document.querySelectorAll("#topicCards .card");
+  let visible = 0;
+
+  cards.forEach(card => {
+    const text = (
+      card.innerText + " " +
+      card.dataset.search
+    ).toLowerCase();
+
+    const match = text.includes(query);
+
+    card.style.display = match ? "" : "none";
+
+    if (match) visible++;
+  });
+
+  document.getElementById("noResults").style.display =
+    visible === 0 ? "block" : "none";
 }
+
+document.getElementById("searchInput")
+.addEventListener("input", searchTopics);
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
 </script>
 
 </body>
