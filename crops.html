@@ -1,1 +1,182 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Library | AGROVERSE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f4;color:#24352a}
+header{background:#123d2b;color:white;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header h2{margin:0;color:#a8e6a1}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{background:linear-gradient(120deg,#174b32,#398653);color:white;padding:55px 8%;text-align:center}
+.hero h1{font-size:38px;margin:0 0 12px}
+.hero p{font-size:17px}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.search{width:100%;padding:15px;border:1px solid #ccd8ce;border-radius:10px;font-size:16px;margin-bottom:18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filters button{padding:10px 17px;border:0;border-radius:20px;background:#dcebdd;color:#174b32;cursor:pointer}
+.filters button.active,.filters button:hover{background:#174b32;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 15px #183b2010}
+.card h2{color:#23643c;margin-top:0}
+.tag{font-size:12px;background:#e5f3e6;color:#23643c;padding:5px 9px;border-radius:15px}
+.card p{line-height:1.6;color:#536358}
+details{margin-top:12px;border-top:1px solid #e5ebe5;padding-top:12px}
+summary{cursor:pointer;color:#23643c;font-weight:bold}
+footer{text-align:center;background:#123d2b;color:white;padding:25px;margin-top:45px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🌱 AGROVERSE</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="crops.html">Crop Library</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Global Crop Library</h1>
+<p>Explore crop information, cultivation practices and farming knowledge.</p>
+</section>
+
+<main class="container">
+<input class="search" id="search" type="text" placeholder="Search crops...">
+
+<div class="filters">
+<button class="active" onclick="filterCrop('All',this)">All Crops</button>
+<button onclick="filterCrop('Cereal',this)">Cereals</button>
+<button onclick="filterCrop('Pulse',this)">Pulses</button>
+<button onclick="filterCrop('Commercial',this)">Commercial</button>
+<button onclick="filterCrop('Fruit',this)">Fruits</button>
+</div>
+
+<div class="grid" id="cropGrid">
+
+<article class="card" data-category="Commercial">
+<span class="tag">Commercial Crop</span>
+<h2>Cotton</h2>
+<p>An important fibre crop used in the textile industry.</p>
+<details><summary>Explore Crop</summary>
+<p><b>Scientific name:</b> Gossypium spp.</p>
+<p><b>Climate:</b> Warm conditions and a suitable growing season.</p>
+<p><b>Soil:</b> Well-drained soil.</p>
+<p><b>Care:</b> Monitor pests, weeds, soil moisture and crop nutrition.</p>
+</details>
+</article>
+
+<article class="card" data-category="Pulse">
+<span class="tag">Pulse Crop</span>
+<h2>Pigeon Pea (Tur)</h2>
+<p>A protein-rich pulse crop widely cultivated in India.</p>
+<details><summary>Explore Crop</summary>
+<p><b>Scientific name:</b> Cajanus cajan</p>
+<p><b>Climate:</b> Warm tropical and subtropical conditions.</p>
+<p><b>Soil:</b> Well-drained soil.</p>
+<p><b>Care:</b> Avoid prolonged waterlogging and monitor pests.</p>
+</details>
+</article>
+
+<article class="card" data-category="Pulse">
+<span class="tag">Pulse Crop</span>
+<h2>Soybean</h2>
+<p>An important oilseed and protein crop.</p>
+<details><summary>Explore Crop</summary>
+<p><b>Scientific name:</b> Glycine max</p>
+<p><b>Climate:</b> Warm growing conditions.</p>
+<p><b>Soil:</b> Fertile, well-drained soil.</p>
+<p><b>Care:</b> Manage weeds and monitor crop diseases.</p>
+</details>
+</article>
+
+<article class="card" data-category="Cereal">
+<span class="tag">Cereal Crop</span>
+<h2>Wheat</h2>
+<p>A major cereal crop used to produce flour and food products.</p>
+<details><summary>Explore Crop</summary>
+<p><b>Scientific name:</b> Triticum aestivum</p>
+<p><b>Climate:</b> Generally cool growing season.</p>
+<p><b>Soil:</b> Fertile, well-drained soil.</p>
+<p><b>Care:</b> Timely irrigation and weed management.</p>
+</details>
+</article>
+
+<article class="card" data-category="Cereal">
+<span class="tag">Cereal Crop</span>
+<h2>Rice</h2>
+<p>A staple food crop for billions of people.</p>
+<details><summary>Explore Crop</summary>
+<p><b>Scientific name:</b> Oryza sativa</p>
+<p><b>Climate:</b> Warm and humid conditions.</p>
+<p><b>Soil:</b> Soil suitable for the chosen rice cultivation system.</p>
+<p><b>Care:</b> Manage water, weeds and crop health.</p>
+</details>
+</article>
+
+<article class="card" data-category="Cereal">
+<span class="tag">Cereal Crop</span>
+<h2>Maize</h2>
+<p>A versatile crop used for food, feed and industrial products.</p>
+<details><summary>Explore Crop</summary>
+<p><b>Scientific name:</b> Zea mays</p>
+<p><b>Climate:</b> Warm conditions.</p>
+<p><b>Soil:</b> Fertile, well-drained soil.</p>
+<p><b>Care:</b> Monitor weeds, pests and moisture.</p>
+</details>
+</article>
+
+<article class="card" data-category="Fruit">
+<span class="tag">Fruit Crop</span>
+<h2>Watermelon</h2>
+<p>A popular fruit crop grown in warm seasons.</p>
+<details><summary>Explore Crop</summary>
+<p><b>Scientific name:</b> Citrullus lanatus</p>
+<p><b>Climate:</b> Warm and sunny conditions.</p>
+<p><b>Soil:</b> Well-drained sandy loam is commonly suitable.</p>
+<p><b>Care:</b> Manage irrigation, pollination and fruit health.</p>
+</details>
+</article>
+
+</div>
+<p id="noResults" style="display:none;text-align:center">No crops found.</p>
+</main>
+
+<footer>
+<p>AGROVERSE — Growing Knowledge, Growing Agriculture.</p>
+<p>© 2026 AGROVERSE</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".card");
+let selectedCategory = "All";
+
+function updateCrops(){
+ let query = search.value.toLowerCase();
+ let visible = 0;
+ cards.forEach(card => {
+  let matchesCategory = selectedCategory === "All" || card.dataset.category === selectedCategory;
+  let matchesSearch = card.innerText.toLowerCase().includes(query);
+  let show = matchesCategory && matchesSearch;
+  card.style.display = show ? "block" : "none";
+  if(show) visible++;
+ });
+ document.getElementById("noResults").style.display = visible ? "none" : "block";
+}
+
+function filterCrop(category,button){
+ selectedCategory = category;
+ document.querySelectorAll(".filters button").forEach(btn=>btn.classList.remove("active"));
+ button.classList.add("active");
+ updateCrops();
+}
+search.addEventListener("input",updateCrops);
+</script>
+
+</body>
+</html>
