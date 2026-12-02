@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agroverse | Agriculture Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f5;color:#24372b}
+header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;box-shadow:0 2px 10px #0001}
+.logo{font-size:25px;font-weight:bold;color:#176b3a}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#34533d;font-size:14px}
+.hero{background:linear-gradient(120deg,#104b2d,#27864c);color:white;text-align:center;padding:60px 20px}
+.hero h1{font-size:40px;margin:0 0 15px}
+.hero p{line-height:1.7;max-width:650px;margin:auto}
+.container{max-width:1100px;margin:auto;padding:35px 20px}
+.search{width:100%;padding:15px;border:1px solid #d5e1d7;border-radius:10px;font-size:16px;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;border-radius:14px;padding:22px;box-shadow:0 4px 15px #0000000b}
+.card .icon{font-size:38px}
+.card h3{color:#176b3a}
+.card p{color:#66766b;line-height:1.6}
+.tag{display:inline-block;background:#e8f4eb;color:#176b3a;padding:6px 10px;border-radius:20px;font-size:12px}
+.section-title{color:#123d28;margin:25px 0 18px}
+.info{background:#eaf5ed;padding:20px;border-radius:12px;margin-top:30px;line-height:1.7}
+footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:35px}
+@media(max-width:600px){.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌱 AGROVERSE</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="crops.html">Crop Library</a>
+<a href="knowledge.html">Knowledge</a>
+<a href="tools.html">Farm Tools</a>
+<a href="weather.html">Weather</a>
+<a href="news.html">News</a>
+<a href="community.html">Community</a>
+<a href="marketplace.html">Marketplace</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Agriculture Marketplace</h1>
+<p>Explore agricultural products, farming equipment, seeds, crop nutrition and modern farming solutions in one place.</p>
+</section>
+
+<main class="container">
+
+<input class="search" id="search" type="search" placeholder="Search products and categories...">
+
+<h2 class="section-title">Explore Categories</h2>
+
+<div class="grid" id="products">
+
+<div class="card">
+<div class="icon">🌱</div>
+<span class="tag">Seeds</span>
+<h3>Crop Seeds</h3>
+<p>Explore seed categories for cotton, soybean, wheat, rice, pulses and vegetables.</p>
+</div>
+
+<div class="card">
+<div class="icon">🌿</div>
+<span class="tag">Organic Farming</span>
+<h3>Organic Inputs</h3>
+<p>Explore compost, vermicompost, biofertilizers and other organic farming inputs.</p>
+</div>
+
+<div class="card">
+<div class="icon">🧪</div>
+<span class="tag">Crop Nutrition</span>
+<h3>Fertilizers</h3>
+<p>Learn about fertilizer categories, plant nutrients and soil nutrition products.</p>
+</div>
+
+<div class="card">
+<div class="icon">🚜</div>
+<span class="tag">Machinery</span>
+<h3>Farm Machinery</h3>
+<p>Explore tractors, rotavators, seed drills, harvesters and agricultural machines.</p>
+</div>
+
+<div class="card">
+<div class="icon">💧</div>
+<span class="tag">Irrigation</span>
+<h3>Irrigation Equipment</h3>
+<p>Discover drip irrigation, sprinklers, pumps, pipes and water management systems.</p>
+</div>
+
+<div class="card">
+<div class="icon">🛠️</div>
+<span class="tag">Farm Equipment</span>
+<h3>Farming Tools</h3>
+<p>Explore hand tools, sprayers, pruning tools and useful farm accessories.</p>
+</div>
+
+<div class="card">
+<div class="icon">🏡</div>
+<span class="tag">Protected Farming</span>
+<h3>Greenhouse Supplies</h3>
+<p>Explore polyhouse materials, shade nets, greenhouse accessories and related supplies.</p>
+</div>
+
+<div class="card">
+<div class="icon">🐝</div>
+<span class="tag">Allied Agriculture</span>
+<h3>Allied Farming</h3>
+<p>Explore beekeeping, mushroom cultivation, sericulture and related equipment.</p>
+</div>
+
+</div>
+
+<section class="info">
+<h2>About Agroverse Marketplace</h2>
+<p>Our goal is to create an agriculture-focused platform where farmers can discover products, understand farming technologies and explore useful resources.</p>
+<p><strong>Current status:</strong> This is an informational marketplace catalogue. Online buying, seller accounts, payments and product listings are not active yet.</p>
+</section>
+
+</main>
+
+<footer>
+<h3>🌱 AGROVERSE</h3>
+<p>Knowledge • Innovation • Sustainable Agriculture</p>
+<p>© 2026 AGROVERSE. All Rights Reserved.</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const cards = document.querySelectorAll("#products .card");
+
+search.addEventListener("input", function(){
+  const value = search.value.toLowerCase();
+  cards.forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(value) ? "" : "none";
+  });
+});
+</script>
+
+</body>
+</html>
