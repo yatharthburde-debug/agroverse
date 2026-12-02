@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agroverse | Agriculture Business Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f5;color:#24372b}
+header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;box-shadow:0 2px 10px #0001}
+.logo{font-size:25px;font-weight:bold;color:#176b3a}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#34533d;font-size:14px}
+.hero{background:linear-gradient(120deg,#104b2d,#27864c);color:white;text-align:center;padding:60px 20px}
+.hero h1{font-size:40px;margin:0 0 15px}
+.hero p{max-width:680px;margin:auto;line-height:1.7}
+.container{max-width:1100px;margin:auto;padding:35px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 15px #0000000b}
+.icon{font-size:38px}
+.card h3{color:#176b3a}
+.card p{color:#66766b;line-height:1.6}
+.tag{display:inline-block;background:#e8f4eb;color:#176b3a;padding:6px 10px;border-radius:20px;font-size:12px}
+.section-title{color:#123d28;margin:25px 0 18px}
+.search{width:100%;padding:14px;border:1px solid #d5e1d7;border-radius:9px;font-size:16px;margin-bottom:22px}
+.calculator{background:white;padding:25px;border-radius:14px;margin-top:35px;box-shadow:0 4px 15px #0000000b}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #d5e1d7;border-radius:8px;font-size:15px}
+button{background:#176b3a;color:white;border:0;padding:13px 20px;border-radius:8px;cursor:pointer;font-weight:bold}
+.result{background:#eaf5ed;padding:15px;border-radius:8px;margin-top:15px;line-height:1.6}
+.notice{background:#fff5df;padding:18px;border-radius:12px;line-height:1.7;margin-top:30px;color:#6a5422}
+footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:35px}
+@media(max-width:600px){.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌱 AGROVERSE</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="crops.html">Crops</a>
+<a href="knowledge.html">Knowledge</a>
+<a href="tools.html">Farm Tools</a>
+<a href="weather.html">Weather</a>
+<a href="news.html">News</a>
+<a href="community.html">Community</a>
+<a href="marketplace.html">Marketplace</a>
+<a href="research.html">Research</a>
+<a href="ai-assistant.html">AI Assistant</a>
+<a href="academy.html">Academy</a>
+<a href="business.html">Business Hub</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>🚜 Agriculture Business Hub</h1>
+<p>Discover agricultural business opportunities, explore innovative farming models and understand the fundamentals of building an agriculture enterprise.</p>
+</section>
+
+<main class="container">
+
+<h2 class="section-title">Explore Agriculture Business Ideas</h2>
+<input class="search" id="search" placeholder="Search business ideas...">
+
+<div class="grid" id="businesses">
+
+<div class="card">
+<div class="icon">🍄</div>
+<span class="tag">Crop Enterprise</span>
+<h3>Mushroom Farming</h3>
+<p>Explore oyster and other edible mushroom cultivation, production planning and local market opportunities.</p>
+</div>
+
+<div class="card">
+<div class="icon">🐝</div>
+<span class="tag">Allied Agriculture</span>
+<h3>Beekeeping</h3>
+<p>Learn about bee colonies, honey production, pollination services and responsible apiary management.</p>
+</div>
+
+<div class="card">
+<div class="icon">💧</div>
+<span class="tag">Modern Farming</span>
+<h3>Hydroponics</h3>
+<p>Explore soilless cultivation, nutrient solutions, water management and controlled growing systems.</p>
+</div>
+
+<div class="card">
+<div class="icon">🏡</div>
+<span class="tag">Protected Farming</span>
+<h3>Polyhouse Farming</h3>
+<p>Understand protected cultivation, greenhouse planning and high-value crop production.</p>
+</div>
+
+<div class="card">
+<div class="icon">🌿</div>
+<span class="tag">Agri Input</span>
+<h3>Organic Fertilizer</h3>
+<p>Explore compost, vermicompost, organic nutrient products and quality management.</p>
+</div>
+
+<div class="card">
+<div class="icon">🥭</div>
+<span class="tag">Food Processing</span>
+<h3>Food Processing</h3>
+<p>Discover fruit processing, dehydration, packaging, storage and value addition.</p>
+</div>
+
+<div class="card">
+<div class="icon">🌾</div>
+<span class="tag">Farm Enterprise</span>
+<h3>Seed Production</h3>
+<p>Learn about seed quality, production standards, storage and certification requirements.</p>
+</div>
+
+<div class="card">
+<div class="icon">🧪</div>
+<span class="tag">Agri Services</span>
+<h3>Soil Testing Services</h3>
+<p>Explore soil testing, farm advisory services and agricultural laboratory operations.</p>
+</div>
+
+<div class="card">
+<div class="icon">🐛</div>
+<span class="tag">Allied Agriculture</span>
+<h3>Sericulture</h3>
+<p>Understand mulberry cultivation, silkworm rearing and silk production systems.</p>
+</div>
+
+<div class="card">
+<div class="icon">🚜</div>
+<span class="tag">Farm Services</span>
+<h3>Custom Farm Machinery</h3>
+<p>Explore farm machinery rental, equipment services and farm mechanization opportunities.</p>
+</div>
+
+<div class="card">
+<div class="icon">📦</div>
+<span class="tag">Agriculture Trade</span>
+<h3>Agri Marketing</h3>
+<p>Learn about agricultural supply chains, grading, storage, market access and digital trading.</p>
+</div>
+
+<div class="card">
+<div class="icon">🤖</div>
+<span class="tag">Agri Technology</span>
+<h3>AgriTech Startup</h3>
+<p>Explore digital farm services, agriculture software, automation and technology-based solutions.</p>
+</div>
+
+</div>
+
+<section class="calculator">
+<h2 class="section-title">💰 Basic Business Profit Calculator</h2>
+<p>Enter estimated values to understand a simple business profit calculation.</p>
+
+<label>Expected Revenue (₹)</label>
+<input type="number" id="revenue" min="0" placeholder="Example: 100000">
+
+<label>Total Estimated Cost (₹)</label>
+<input type="number" id="cost" min="0" placeholder="Example: 60000">
+
+<button onclick="calculateProfit()">Calculate Estimated Profit</button>
+
+<div class="result" id="result">Your estimated result will appear here.</div>
+<p style="font-size:12px;color:#68776c">This is a simple estimate, not a guaranteed business return. Include all costs and losses when planning.</p>
+</section>
+
+<h2 class="section-title" style="margin-top:40px">Business Learning Resources</h2>
+
+<div class="grid">
+<div class="card">
+<h3>Startup India</h3>
+<p>Explore startup learning, business support and entrepreneurship resources.</p>
+<a href="https://www.startupindia.gov.in/" target="_blank" rel="noopener">Visit Website →</a>
+</div>
+
+<div class="card">
+<h3>NABARD</h3>
+<p>Explore agriculture and rural development information, schemes and resources.</p>
+<a href="https://www.nabard.org/" target="_blank" rel="noopener">Visit Website →</a>
+</div>
+
+<div class="card">
+<h3>PMFME Scheme</h3>
+<p>Explore official information about support for micro food processing enterprises.</p>
+<a href="https://pmfme.mofpi.gov.in/" target="_blank" rel="noopener">Visit Website →</a>
+</div>
+</div>
+
+<div class="notice">
+<strong>Business Planning Note:</strong> Every business requires local market research, cost estimation, technical knowledge and compliance checks. Investment, profit and demand vary by location and season. Verify current scheme eligibility and conditions through official sources before making decisions.
+</div>
+
+</main>
+
+<footer>
+<h3>🌱 AGROVERSE</h3>
+<p>Knowledge • Innovation • Sustainable Agriculture</p>
+<p>© 2026 AGROVERSE. All Rights Reserved.</p>
+</footer>
+
+<script>
+const search=document.getElementById("search");
+const cards=document.querySelectorAll("#businesses .card");
+
+search.addEventListener("input",function(){
+ const value=search.value.toLowerCase();
+ cards.forEach(card=>{
+  card.style.display=card.textContent.toLowerCase().includes(value)?"":"none";
+ });
+});
+
+function calculateProfit(){
+ const revenue=Number(document.getElementById("revenue").value);
+ const cost=Number(document.getElementById("cost").value);
+ const result=document.getElementById("result");
+
+ if(document.getElementById("revenue").value==="" ||
+    document.getElementById("cost").value==="" ||
+    revenue<0 || cost<0){
+   result.textContent="Please enter valid non-negative amounts.";
+   return;
+ }
+
+ const profit=revenue-cost;
+ result.textContent=profit>=0
+  ?"Estimated Profit: ₹"+profit.toLocaleString("en-IN")
+  :"Estimated Loss: ₹"+Math.abs(profit).toLocaleString("en-IN");
+}
+</script>
+
+</body>
+</html>
