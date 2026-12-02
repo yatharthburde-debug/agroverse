@@ -18,8 +18,8 @@ This file records what is present in the repository and what still needs an exte
 - [x] Weather page uses Open-Meteo, displays the local data time and has request timeouts.
 - [x] Market Prices page retrieves latest reported Maharashtra mandi records through its configured API, shows source links and has a request timeout. These are reported prices, not guaranteed or real-time selling quotes.
 - [x] Research page links to official global and Indian agriculture statistics and rankings resources.
-- [x] Community page can preview and save one private draft in the current browser/device. It does not publish posts.
-- [x] Marketplace catalogue supports search and category filtering. It does not process orders.
+- [x] Community page supports local drafts and Firebase post submissions pending trusted moderation.
+- [x] Marketplace catalogue supports search/category filtering and Firebase seller submissions pending trusted moderation; no checkout.
 - [x] Shared All Resources navigation link added across the pages.
 - [x] README and this status document explain feature limitations.
 - [x] Web app manifest and service worker are present. The offline cache list includes all 24 HTML pages and the cache version is updated. The new account page is also included in the cache and registers the app shell.
