@@ -222,6 +222,68 @@ window.worldlineTravelTo=(x,z,label)=>{
   notify('Arrived: '+label);
 };
 
+
+// INDIA CITY SYSTEMS — connected Nagpur-style streets and first enterable interiors.
+const nagpurRoadMat = mats.road;
+function connectorRoad(x1,z1,x2,z2,width=10){
+  const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),angle=Math.atan2(dx,dz);
+  const segment=box(scene,(x1+x2)/2,.012,(z1+z2)/2,width,.13,len,nagpurRoadMat,false);
+  segment.rotation.y=angle;
+  const sideOffset=width*.28;
+  for(const signSide of [-1,1]){
+    const edge=box(scene,(x1+x2)/2+Math.cos(angle)*sideOffset,.085,(z1+z2)/2-Math.sin(angle)*sideOffset,len,.025,.13,mats.line,false);
+    edge.rotation.y=angle;
+  }
+}
+const cityRoads=[
+  [[-72,-62],[-28,-88]], [[-28,-88],[76,-70]], [[76,-70],[145,105]],
+  [[-72,-62],[-120,72]], [[-120,72],[82,94]], [[82,94],[145,105]],
+  [[76,-70],[190,-180]], [[-120,72],[-155,-115]], [[-155,-115],[-285,260]],
+  [[-72,-62],[-12,70]], [[-12,70],[38,70]], [[38,70],[82,94]],
+  [[190,-180],[330,-300]], [[-285,260],[-420,330]]
+];
+for(const [[x1,z1],[x2,z2]] of cityRoads) connectorRoad(x1,z1,x2,z2,11);
+// Junction circles and marked pedestrian crossings at key market intersections.
+for(const [jx,jz] of [[-72,-62],[-28,-88],[76,-70],[-120,72],[82,94],[145,105]]){
+  const island=new THREE.Mesh(new THREE.CircleGeometry(5.5,24),new THREE.MeshStandardMaterial({color:0x65716b,roughness:1}));
+  island.rotation.x=-Math.PI/2;island.position.set(jx,.09,jz);scene.add(island);
+  for(let k=-2;k<=2;k++) box(scene,jx+k*1.8,.17,jz+6.8,1,.05,3.8,mats.line,false);
+}
+// Small furnished room shells placed in a separate prototype interior zone.
+// The solid exterior building models remain decorative; these rooms are first-pass interior spaces.
+const interiorRooms=[
+  {id:'market',name:'Sitabuldi General Store',x:610,z:0,color:0xb98c58,items:['Counter','Shelves','Checkout']},
+  {id:'home',name:'Nagpur City Apartment',x:650,z:0,color:0xc9b89b,items:['Sofa','Bed','Kitchen']},
+  {id:'office',name:'MIHAN Business Office',x:690,z:0,color:0x7797a3,items:['Work desks','Meeting table','Reception']}
+];
+const roomFloor=new THREE.MeshStandardMaterial({color:0x8d8779,roughness:.95});
+const roomWall=new THREE.MeshStandardMaterial({color:0xd4c7ae,roughness:.9});
+const roomAccent=new THREE.MeshStandardMaterial({color:0x31596b,roughness:.8});
+for(const room of interiorRooms){
+  const g=new THREE.Group();g.position.set(room.x,0,room.z);
+  box(g,0,.12,0,24,.24,20,roomFloor,false);
+  box(g,0,3,-10,24,6,.5,roomWall);box(g,-12,3,0,.5,6,20,roomWall);box(g,12,3,0,.5,6,20,roomWall);
+  box(g,0,6,0,24,.35,20,roomWall,false);
+  box(g,0,1.1,-9.55,5,2.2,.18,roomAccent,false);
+  box(g,-7,.75,2,4,1.5,2,roomAccent,false);box(g,6,.75,-1,4,1.5,2,roomAccent,false);
+  box(g,0,2.2,0,1.4,.12,1.4,new THREE.MeshStandardMaterial({color:room.color}),false);
+  scene.add(g);
+  sign(room.name.toUpperCase(),room.x,room.z-13,0x244b5c);
+}
+window.worldlineEnterBuilding=(id)=>{
+  const room=interiorRooms.find(r=>r.id===id);if(!room)return;
+  driving=false;player.visible=true;speed=0;
+  player.position.set(room.x,0,room.z+6);
+  camera.position.set(room.x,7,room.z+18);camera.lookAt(room.x,1,room.z);
+  notify('Entered: '+room.name);
+  const status=document.querySelector('#lifeStatus');if(status)status.textContent='Inside '+room.name+'. Use Exit building to return to the city.';
+};
+window.worldlineExitBuilding=()=>{
+  player.position.set(0,0,4);camera.position.set(0,8,-12);camera.lookAt(0,1,4);
+  notify('Returned to Nagpur Metro');
+  const status=document.querySelector('#lifeStatus');if(status)status.textContent='You are back outside in Nagpur Metro.';
+};
+
 let clock=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;clock+=dt;
 const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stickY;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stickX;
 if(driving){const accel=(gas||keys.KeyW||keys.ArrowUp?1:0)-(brake||keys.KeyS||keys.ArrowDown?1:0);speed+=accel*18*dt;speed*=Math.pow(.985,dt*60);speed=Math.max(-13,Math.min(48,speed));const steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)+stickX;heading+=steer*dt*(.9+Math.abs(speed)*.035)*Math.sign(speed||1);car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);document.querySelector('#mode').textContent='DRIVING'}else{const mag=Math.min(1,Math.hypot(forward,side));if(mag>.03){walkHeading=Math.atan2(side,forward)+camYaw;const v=(run||keys.ShiftLeft?8:4.2)*dt;player.position.x+=Math.sin(walkHeading)*v*mag;player.position.z+=Math.cos(walkHeading)*v*mag;player.rotation.y=walkHeading;legs.forEach((l,i)=>l.rotation.x=Math.sin(clock*10+i*Math.PI)*.55*mag)}document.querySelector('#mode').textContent='ON FOOT'}
