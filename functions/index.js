@@ -11,6 +11,7 @@ function requireUser(request) {
   if (!request.auth) throw new HttpsError("unauthenticated", "Please sign in first.");
   return request.auth;
 }
+
 function requireModerator(request) {
   const user = requireUser(request);
   if (user.token.moderator !== true) {
@@ -19,7 +20,7 @@ function requireModerator(request) {
   return user;
 }
 
-exports.listPendingContent = onCall({ region: REGION, enforceAppCheck: false }, async (request) => {
+exports.listPendingContent = onCall({ region: REGION }, async (request) => {
   requireModerator(request);
   const [posts, listings] = await Promise.all([
     db.collection("communityPosts").where("status", "==", "pending").limit(50).get(),
@@ -28,7 +29,9 @@ exports.listPendingContent = onCall({ region: REGION, enforceAppCheck: false }, 
   const clean = (snap, type) => snap.docs.map(doc => {
     const data = doc.data();
     return {
-      id: doc.id, type, title: String(data.title || ""),
+      id: doc.id,
+      type,
+      title: String(data.title || ""),
       message: String(data.message || data.description || "").slice(0, 1000),
       category: String(data.topic || data.category || ""),
       ownerUid: String(data.authorUid || data.sellerUid || ""),
@@ -38,7 +41,7 @@ exports.listPendingContent = onCall({ region: REGION, enforceAppCheck: false }, 
   return { items: [...clean(posts, "community"), ...clean(listings, "marketplace")] };
 });
 
-exports.moderateContent = onCall({ region: REGION, enforceAppCheck: false }, async (request) => {
+exports.moderateContent = onCall({ region: REGION }, async (request) => {
   requireModerator(request);
   const { id, type, decision } = request.data || {};
   if (typeof id !== "string" || id.length < 1 || id.length > 150 ||
@@ -53,15 +56,33 @@ exports.moderateContent = onCall({ region: REGION, enforceAppCheck: false }, asy
     if (!snap.exists || snap.get("status") !== "pending") {
       throw new HttpsError("failed-precondition", "This item is no longer pending.");
     }
-    tx.update(ref, { status: decision, moderatedAt: FieldValue.serverTimestamp(), moderatedBy: request.auth.uid });
+    tx.update(ref, {
+      status: decision,
+      moderatedAt: FieldValue.serverTimestamp(),
+      moderatedBy: request.auth.uid
+    });
   });
   return { ok: true, status: decision };
 });
 
-async function deleteMatching(query) {\n  while (true) {\n    const snap = await query.limit(400).get();\n    if (snap.empty) return;\n    const batch = db.batch();\n    snap.docs.forEach(doc => batch.delete(doc.ref));\n    await batch.commit();\n  }\n}\n\nexports.deleteMyAccount = onCall({ region: REGION, enforceAppCheck: false }, async request => {
+async function deleteMatching(query) {
+  while (true) {
+    const snap = await query.limit(400).get();
+    if (snap.empty) return;
+    const batch = db.batch();
+    snap.docs.forEach(doc => batch.delete(doc.ref));
+    await batch.commit();
+  }
+}
+
+exports.deleteMyAccount = onCall({ region: REGION }, async (request) => {
   const user = requireUser(request);
   const uid = user.uid;
-  await db.recursiveDelete(db.collection("users").doc(uid));
+  await Promise.all([
+    db.recursiveDelete(db.collection("users").doc(uid)),
+    deleteMatching(db.collection("communityPosts").where("authorUid", "==", uid)),
+    deleteMatching(db.collection("marketListings").where("sellerUid", "==", uid))
+  ]);
   await getAuth().deleteUser(uid);
   return { ok: true };
 });
