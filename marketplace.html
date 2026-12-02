@@ -19,7 +19,7 @@ nav a{text-decoration:none;color:#34533d;font-size:14px}
 .hero h1{font-size:40px;margin:0 0 15px}
 .hero p{line-height:1.7;max-width:650px;margin:auto}
 .container{max-width:1100px;margin:auto;padding:35px 20px}
-.search{width:100%;padding:15px;border:1px solid #d5e1d7;border-radius:10px;font-size:16px;margin-bottom:25px}
+.search{width:100%;padding:15px;border:1px solid #d5e1d7;border-radius:10px;font-size:16px;margin-bottom:0}.controls{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:25px}.controls select{padding:13px;border:1px solid #d5e1d7;border-radius:10px;font:inherit;background:white}@media(max-width:650px){.controls{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .card{background:white;border-radius:14px;padding:22px;box-shadow:0 4px 15px #0000000b}
 .card .icon{font-size:38px}
@@ -58,62 +58,70 @@ footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:
 
 <main class="container">
 
+<div class="controls">
 <input class="search" id="search" type="search" placeholder="Search products and categories...">
+<select id="categoryFilter" aria-label="Filter marketplace categories">
+<option value="all">All categories</option>
+<option>Seeds</option><option>Organic Farming</option><option>Crop Nutrition</option>
+<option>Machinery</option><option>Irrigation</option><option>Farm Equipment</option>
+<option>Protected Farming</option><option>Allied Agriculture</option>
+</select>
+</div>
 
 <h2 class="section-title">Explore Categories</h2>
 
 <div class="grid" id="products">
 
-<div class="card">
+<div class="card" data-category="Seeds">
 <div class="icon">🌱</div>
 <span class="tag">Seeds</span>
 <h3>Crop Seeds</h3>
 <p>Explore seed categories for cotton, soybean, wheat, rice, pulses and vegetables.</p>
 </div>
 
-<div class="card">
+<div class="card" data-category="Organic Farming">
 <div class="icon">🌿</div>
 <span class="tag">Organic Farming</span>
 <h3>Organic Inputs</h3>
 <p>Explore compost, vermicompost, biofertilizers and other organic farming inputs.</p>
 </div>
 
-<div class="card">
+<div class="card" data-category="Crop Nutrition">
 <div class="icon">🧪</div>
 <span class="tag">Crop Nutrition</span>
 <h3>Fertilizers</h3>
 <p>Learn about fertilizer categories, plant nutrients and soil nutrition products.</p>
 </div>
 
-<div class="card">
+<div class="card" data-category="Machinery">
 <div class="icon">🚜</div>
 <span class="tag">Machinery</span>
 <h3>Farm Machinery</h3>
 <p>Explore tractors, rotavators, seed drills, harvesters and agricultural machines.</p>
 </div>
 
-<div class="card">
+<div class="card" data-category="Irrigation">
 <div class="icon">💧</div>
 <span class="tag">Irrigation</span>
 <h3>Irrigation Equipment</h3>
 <p>Discover drip irrigation, sprinklers, pumps, pipes and water management systems.</p>
 </div>
 
-<div class="card">
+<div class="card" data-category="Farm Equipment">
 <div class="icon">🛠️</div>
 <span class="tag">Farm Equipment</span>
 <h3>Farming Tools</h3>
 <p>Explore hand tools, sprayers, pruning tools and useful farm accessories.</p>
 </div>
 
-<div class="card">
+<div class="card" data-category="Protected Farming">
 <div class="icon">🏡</div>
 <span class="tag">Protected Farming</span>
 <h3>Greenhouse Supplies</h3>
 <p>Explore polyhouse materials, shade nets, greenhouse accessories and related supplies.</p>
 </div>
 
-<div class="card">
+<div class="card" data-category="Allied Agriculture">
 <div class="icon">🐝</div>
 <span class="tag">Allied Agriculture</span>
 <h3>Allied Farming</h3>
@@ -121,6 +129,8 @@ footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:
 </div>
 
 </div>
+<p id="marketCount" style="color:#617066;font-weight:bold" aria-live="polite"></p>
+<p id="noProducts" style="display:none;text-align:center">No matching marketplace categories found.</p>
 
 <section class="info">
 <h2>About Agroverse Marketplace</h2>
@@ -138,14 +148,27 @@ footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:
 
 <script>
 const search = document.getElementById("search");
-const cards = document.querySelectorAll("#products .card");
+const categoryFilter = document.getElementById("categoryFilter");
+const cards = [...document.querySelectorAll("#products .card")];
 
-search.addEventListener("input", function(){
-  const value = search.value.toLowerCase();
+function filterMarketplace(){
+  const value = search.value.trim().toLowerCase();
+  const category = categoryFilter.value;
+  let visible = 0;
   cards.forEach(card => {
-    card.style.display = card.textContent.toLowerCase().includes(value) ? "" : "none";
+    const matchesText = card.textContent.toLowerCase().includes(value);
+    const matchesCategory = category === "all" || card.dataset.category === category;
+    const show = matchesText && matchesCategory;
+    card.style.display = show ? "" : "none";
+    if(show) visible++;
   });
-});
+  document.getElementById("marketCount").textContent =
+    "Showing " + visible + " of " + cards.length + " categories.";
+  document.getElementById("noProducts").style.display = visible ? "none" : "block";
+}
+search.addEventListener("input", filterMarketplace);
+categoryFilter.addEventListener("change", filterMarketplace);
+filterMarketplace();
 </script>
 
 
