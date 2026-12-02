@@ -21,6 +21,10 @@ This file records what is present in the repository and what still needs an exte
 - [x] Community page supports local drafts and Firebase post submissions pending trusted moderation.
 - [x] Marketplace catalogue supports search/category filtering and Firebase seller submissions pending trusted moderation; no checkout.
 - [x] Shared All Resources navigation link added across the pages.
+- [x] Moderator console frontend and trusted Firebase callable functions added for pending community/marketplace review; moderator access requires a server-side custom claim.
+- [x] Account deletion callable added to remove the signed-in user's profile, farm-record subcollection and Auth identity.
+- [x] Privacy/data information draft page added for owner/legal review.
+- [x] Firestore owner-update rules hardened so users cannot change their own pending submissions to approved.
 - [x] README and this status document explain feature limitations.
 - [x] Web app manifest and service worker are present. The offline cache list includes all 24 HTML pages and the cache version is updated. The new account page is also included in the cache and registers the app shell.
 
@@ -31,7 +35,7 @@ This file records what is present in the repository and what still needs an exte
 - [x] **Marketplace catalogue:** Search and category filtering work. Seller accounts, verified live listings and checkout require the final production setup below.
 - [x] **Local Farm Dashboard:** A device-only farm diary, income/expense summary, CSV export and JSON backup/restore are available. This is not a secure account or cloud sync.
 - [x] **Static QA pass:** Previously checked the 23 existing HTML pages for manifest/service-worker setup and balanced section tags; the new account page was separately checked for signup/login/reset controls, per-user record paths, owner-only rules, home link and offline cache entry. Full browser/device QA remains outstanding. External API uptime, accessibility with assistive technology and real-device rendering still need final human testing.
-- [ ] **One final production activation & device test:** An authorized adult must provision and approve the backend services (live AI, shared community, marketplace, Firebase account activation and payment/checkout if later approved). Then verify installation, updates, offline navigation and live pages on supported devices before calling AGROVERSE fully launched.
+- [ ] **External activation & device test:** Deploy Firebase Cloud Functions and Firestore rules, assign trusted moderator claims, configure Firebase web app values in account/community/marketplace/admin pages, deploy Cloudflare Worker and set its endpoint, review the privacy notice, then test account/community/marketplace flows on supported devices.
 
 ## Important safety and accuracy rules
 
