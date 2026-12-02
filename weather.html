@@ -66,6 +66,7 @@ footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:
 <button onclick="getWeather()">Check Weather</button>
 </div>
 <p id="status">Enter a city name to get started.</p>
+<p><small>Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Forecasts are estimates; check local alerts before farm operations.</small></p>
 </section>
 
 <section class="weather-card" id="current" style="display:none">
@@ -101,6 +102,14 @@ footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:
 </footer>
 
 <script>
+async function fetchWithTimeout(url){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),12000);
+ try{return await fetch(url,{signal:controller.signal});}
+ catch(error){if(error.name==="AbortError")throw new Error("Weather request timed out. Please try again.");throw error;}
+ finally{clearTimeout(timeout);}
+}
+
 async function getWeather(){
  const city=document.getElementById("city").value.trim();
  const status=document.getElementById("status");
@@ -114,7 +123,7 @@ async function getWeather(){
 
  try{
   const geoURL="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(city)+"&count=1&language=en&format=json";
-  const geoResponse=await fetch(geoURL);
+  const geoResponse=await fetchWithTimeout(geoURL);
   if(!geoResponse.ok)throw new Error("Location service unavailable.");
   const geo=await geoResponse.json();
 
@@ -125,7 +134,7 @@ async function getWeather(){
   const location=geo.results[0];
   const url="https://api.open-meteo.com/v1/forecast?latitude="+location.latitude+"&longitude="+location.longitude+"&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7";
 
-  const response=await fetch(url);
+  const response=await fetchWithTimeout(url);
   if(!response.ok)throw new Error("Weather service unavailable.");
   const data=await response.json();
 
@@ -157,7 +166,7 @@ async function getWeather(){
    forecast.appendChild(day);
   });
 
-  status.textContent="Weather successfully updated.";
+  status.textContent="Weather successfully updated. Local data time: "+data.current.time+" ("+data.timezone+").";
  }catch(error){
   status.textContent=error.message||"Something went wrong. Please try again.";
  }
