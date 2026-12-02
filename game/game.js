@@ -97,6 +97,17 @@ for(let side=-1;side<=1;side+=2){for(let p=-390;p<=390;p+=78){const pole=new THR
 const rainPositions=new Float32Array(300*3);for(let i=0;i<300;i++){rainPositions[i*3]=(Math.random()-.5)*180;rainPositions[i*3+1]=Math.random()*55;rainPositions[i*3+2]=(Math.random()-.5)*180}
 const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPositions,3));
 const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xc8eaff,size:.16,transparent:true,opacity:.58,depthWrite:false}));rain.visible=false;scene.add(rain);
+// Walkable-looking city market frontage: original fictional shops and civic buildings.
+const shopWall=new THREE.MeshStandardMaterial({color:0xc7b9a0,roughness:.9});
+const shopGlass=new THREE.MeshStandardMaterial({color:0x315d70,metalness:.25,roughness:.18});
+function storefront(label,x,z,color){const group=new THREE.Group();group.position.set(x,0,z);
+box(group,0,3.5,0,13,7,10,shopWall);box(group,0,2.1,5.08,5.4,4.2,.18,shopGlass);
+box(group,-4.7,2.2,5.12,2.8,4.4,.2,shopGlass);box(group,4.7,2.2,5.12,2.8,4.4,.2,shopGlass);
+box(group,0,5.9,5.5,13,.65,1.1,new THREE.MeshStandardMaterial({color,roughness:.7}));
+scene.add(group);sign(label,x,z+5.8,color);}
+storefront('CITY MARKET',22,22,0x27576a);storefront('AUTO SHOWROOM',38,22,0x6a3f30);
+storefront('FARM SUPPLIES',22,42,0x315b35);storefront('CITY BANK',38,42,0x33445e);
+storefront('POLICE STATION',-22,22,0x344d68);storefront('CITY COURT',-38,22,0x5a4a38);
 let clock=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;clock+=dt;
 const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stickY;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stickX;
 if(driving){const accel=(gas||keys.KeyW||keys.ArrowUp?1:0)-(brake||keys.KeyS||keys.ArrowDown?1:0);speed+=accel*18*dt;speed*=Math.pow(.985,dt*60);speed=Math.max(-13,Math.min(48,speed));const steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)+stickX;heading+=steer*dt*(.9+Math.abs(speed)*.035)*Math.sign(speed||1);car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);document.querySelector('#mode').textContent='DRIVING'}else{const mag=Math.min(1,Math.hypot(forward,side));if(mag>.03){walkHeading=Math.atan2(side,forward)+camYaw;const v=(run||keys.ShiftLeft?8:4.2)*dt;player.position.x+=Math.sin(walkHeading)*v*mag;player.position.z+=Math.cos(walkHeading)*v*mag;player.rotation.y=walkHeading;legs.forEach((l,i)=>l.rotation.x=Math.sin(clock*10+i*Math.PI)*.55*mag)}document.querySelector('#mode').textContent='ON FOOT'}
