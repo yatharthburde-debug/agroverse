@@ -12,7 +12,7 @@
 <div class="grid"><div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div><div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div></div>
 <button id="signup">Create account</button><button id="login" class="secondary">Login</button><button id="reset" class="secondary">Reset password</button><p class="muted" id="authMessage" role="status"></p></section>
 <section class="panel hidden" id="profilePanel"><div class="grid"><div><h2>My Farmer Profile</h2><p id="signedIn" class="muted"></p></div><div style="text-align:right"><button id="logout" class="secondary">Log out</button></div></div>
-<div class="grid"><div><label for="fullName">Farmer name</label><input id="fullName" maxlength="80"></div><div><label for="phone">Phone (optional)</label><input id="phone" maxlength="20"></div><div><label for="village">Village / town</label><input id="village" maxlength="100"></div><div><label for="district">District</label><input id="district" maxlength="100"></div><div><label for="state">State</label><input id="state" maxlength="100" value="Maharashtra"></div><div><label for="land">Total farm area (acres)</label><input id="land" type="number" min="0" step="0.01"></div></div><button id="saveProfile">Save profile</button>
+<div class="grid"><div><label for="fullName">Farmer name</label><input id="fullName" maxlength="80"></div><div><label for="phone">Phone (optional)</label><input id="phone" maxlength="20"></div><div><label for="village">Village / town</label><input id="village" maxlength="100"></div><div><label for="district">District</label><input id="district" maxlength="100"></div><div><label for="state">State</label><input id="state" maxlength="100" value="Maharashtra"></div><div><label for="land">Total farm area (acres)</label><input id="land" type="number" min="0" step="0.01"></div></div><button id="saveProfile">Save profile</button><p class="muted">You can permanently delete your cloud profile and farm records.</p><button id="deleteAccount" class="danger">Delete my account and data</button><p><a href="./privacy.html">Privacy & Data Information</a></p>
 </section>
 <section class="panel hidden" id="recordsPanel"><h2>My Farm Records</h2><p class="muted">Crop activities, expenses, income, harvests and notes. Only your signed-in account can read these records.</p>
 <div class="grid"><div><label for="kind">Record type</label><select id="kind"><option>Activity</option><option>Expense</option><option>Income</option><option>Harvest</option><option>Soil Test</option></select></div><div><label for="recordDate">Date</label><input id="recordDate" type="date"></div><div><label for="crop">Crop / enterprise</label><input id="crop" maxlength="100" placeholder="Cotton, Tur, Dairy..."></div><div><label for="plot">Field / plot</label><input id="plot" maxlength="100" placeholder="Field 1"></div><div><label for="amount">Amount (₹, optional)</label><input id="amount" type="number" min="0" step="0.01"></div></div>
@@ -27,17 +27,18 @@ const firebaseConfig = {
 };
 const configured = !Object.values(firebaseConfig).some(v => String(v).startsWith("YOUR_"));
 const setupNotice=document.getElementById("setupNotice"),authMessage=document.getElementById("authMessage");
-let auth,db,authApi,dbApi,currentUser=null;
+let auth,db,authApi,dbApi,fnApi,functions,currentUser=null;
 const $=id=>document.getElementById(id);
 function say(t){authMessage.textContent=t}
 if(configured){
  try{
-  const [appMod,authMod,dbMod]=await Promise.all([
+  const [appMod,authMod,dbMod,fnMod]=await Promise.all([
    import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
    import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js"),
-   import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js")
+   import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js"),
+   import("https://www.gstatic.com/firebasejs/11.6.0/firebase-functions.js")
   ]);
-  const app=appMod.initializeApp(firebaseConfig);auth=authMod.getAuth(app);db=dbMod.getFirestore(app);authApi=authMod;dbApi=dbMod;
+  const app=appMod.initializeApp(firebaseConfig);auth=authMod.getAuth(app);db=dbMod.getFirestore(app);functions=fnMod.getFunctions(app,"asia-south1");authApi=authMod;dbApi=dbMod;fnApi=fnMod;
   setupNotice.classList.add("hidden");
   authMod.onAuthStateChanged(auth,async user=>{currentUser=user;$("authPanel").classList.toggle("hidden",!!user);$("profilePanel").classList.toggle("hidden",!user);$("recordsPanel").classList.toggle("hidden",!user);if(user){$("signedIn").textContent="Signed in: "+user.email;await loadProfile();await loadRecords();}});
  }catch(e){say("Firebase setup error: "+e.message)}
@@ -52,5 +53,6 @@ async function loadProfile(){const ref=dbApi.doc(db,"users",currentUser.uid);con
 $("saveProfile").onclick=async()=>{try{const p={fullName:$("fullName").value.trim(),phone:$("phone").value.trim(),village:$("village").value.trim(),district:$("district").value.trim(),state:$("state").value.trim(),landAcres:Number($("land").value)||0,updatedAt:dbApi.serverTimestamp()};await dbApi.setDoc(dbApi.doc(db,"users",currentUser.uid),p,{merge:true});say("Farmer profile saved.")}catch(e){say(e.message)}};
 $("recordDate").value=new Date().toLocaleDateString("en-CA");
 $("addRecord").onclick=async()=>{try{const data={type:$("kind").value,date:$("recordDate").value,crop:$("crop").value.trim(),plot:$("plot").value.trim(),amount:Number($("amount").value)||0,notes:$("notes").value.trim(),createdAt:dbApi.serverTimestamp()};if(!data.date||(!data.crop&&!data.notes))throw Error("Date and crop or notes are required.");await dbApi.addDoc(dbApi.collection(db,"users",currentUser.uid,"farmRecords"),data);$("notes").value="";$("amount").value="";await loadRecords();}catch(e){say(e.message)}};
+$("deleteAccount").onclick=async()=>{if(!currentUser)return;if(!confirm("Permanently delete this account and all cloud farm records? This cannot be undone."))return;try{say("Deleting account and cloud records…");await fnApi.httpsCallable(functions,"deleteMyAccount")();say("Account and associated cloud data deleted.");await authApi.signOut(auth);}catch(e){say("Deletion failed: "+e.message)}};
 async function loadRecords(){const q=dbApi.query(dbApi.collection(db,"users",currentUser.uid,"farmRecords"),dbApi.orderBy("date","desc"),dbApi.limit(100));const snap=await dbApi.getDocs(q);const host=$("records");host.replaceChildren();if(snap.empty){host.textContent="No records yet.";return;}snap.forEach(docSnap=>{const r=docSnap.data(),el=document.createElement("article");el.className="record";const title=document.createElement("strong");title.textContent=r.date+" · "+r.type+" · "+(r.crop||"Farm");const details=document.createElement("p");details.textContent=[r.plot,r.amount?"₹"+r.amount:"",r.notes].filter(Boolean).join(" — ");const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=async()=>{if(confirm("Delete this record?")){await dbApi.deleteDoc(dbApi.doc(db,"users",currentUser.uid,"farmRecords",docSnap.id));await loadRecords()}};el.append(title,details,del);host.append(el);});}
 </script></body></html>
