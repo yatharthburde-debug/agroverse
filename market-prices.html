@@ -22,9 +22,18 @@ nav a{color:white;text-decoration:none;font-size:14px}
 .card p{line-height:1.6;color:#607064}
 .card a{color:#13713d;font-weight:bold;text-decoration:none}
 .tag{display:inline-block;background:#e2f3e6;color:#17623a;padding:6px 10px;border-radius:20px;font-size:12px}
-.search{width:100%;padding:15px;border:1px solid #ccd9ce;border-radius:10px;font-size:16px;margin-bottom:25px}
+.search,.filter{width:100%;padding:14px;border:1px solid #ccd9ce;border-radius:10px;font-size:16px;margin:8px 0 18px;background:white}
 .notice{background:#fff5dc;border-left:4px solid #d49b2e;padding:17px;border-radius:8px;line-height:1.6;margin:25px 0}
 .section-title{color:#174d31;margin-top:35px}
+.price-panel{background:white;padding:22px;border-radius:14px;border:1px solid #dce8de;margin:20px 0}
+.price-table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #e5ece6}
+th{background:#e8f4ea;color:#174d31}
+.status{padding:12px;background:#eef5ef;border-radius:8px;margin:12px 0;color:#31583d}
+.price-value{font-weight:bold;color:#17623a}
+button{padding:12px 18px;background:#17623a;color:white;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
 footer{text-align:center;padding:25px;background:#123d2b;color:white}
 </style>
 </head>
@@ -49,112 +58,131 @@ footer{text-align:center;padding:25px;background:#123d2b;color:white}
 
 <section class="hero">
 <h2>Agriculture Market Prices</h2>
-<p>Explore crop market information, APMC markets, agricultural trading platforms and official price resources for Indian farmers.</p>
+<p>Explore reported agricultural mandi prices across Maharashtra and India. Compare minimum, maximum and modal prices.</p>
 </section>
 
 <main class="container">
 
-<input class="search" id="search" placeholder="Search crops, markets or price resources...">
+<h2 class="section-title">Live Maharashtra Mandi Prices</h2>
+<p>Market data sourced from Agmarknet records through the India API service.</p>
+
+<div class="price-panel">
+<label for="cropFilter"><strong>Search crop or mandi</strong></label>
+<input class="search" id="cropFilter" placeholder="Example: Cotton, Onion, Nagpur...">
+
+<button id="refreshPrices" onclick="loadPrices()">Refresh Prices</button>
+
+<div class="status" id="priceStatus" role="status" aria-live="polite">
+Loading mandi prices...
+</div>
+
+<div class="price-table-wrap">
+<table>
+<thead>
+<tr>
+<th>Commodity</th>
+<th>Market</th>
+<th>District</th>
+<th>Date</th>
+<th>Min (₹/qtl)</th>
+<th>Max (₹/qtl)</th>
+<th>Modal (₹/qtl)</th>
+</tr>
+</thead>
+<tbody id="priceRows">
+<tr><td colspan="7">Loading data...</td></tr>
+</tbody>
+</table>
+</div>
+<p id="priceCount"></p>
+<p><small>Prices are reported in rupees per quintal. Actual sale rates may vary by quality, grade and local conditions.</small></p>
+</div>
 
 <h2 class="section-title">Important Crop Markets</h2>
+<input class="search" id="search" placeholder="Search crops or market resources...">
 
 <div class="grid" id="cards">
-
 <div class="card">
 <span class="tag">Cotton</span>
 <h3>Cotton Market</h3>
-<p>Explore cotton arrivals, market information and trading updates from different mandis.</p>
-<a href="https://agmarknet.gov.in/" target="_blank">Check Agmarknet →</a>
+<p>Explore cotton arrivals and market information.</p>
+<a href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Check Agmarknet →</a>
 </div>
-
 <div class="card">
 <span class="tag">Soybean</span>
 <h3>Soybean Market</h3>
-<p>Find soybean market arrivals and reported prices from agricultural markets.</p>
-<a href="https://agmarknet.gov.in/" target="_blank">Check Market Prices →</a>
+<p>Find soybean market arrivals and reported prices.</p>
+<a href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Check Market Prices →</a>
 </div>
-
 <div class="card">
 <span class="tag">Tur / Pigeon Pea</span>
 <h3>Tur Dal Market</h3>
-<p>Explore pigeon pea market information and arrivals across Indian markets.</p>
-<a href="https://agmarknet.gov.in/" target="_blank">Check Market Prices →</a>
+<p>Explore pigeon pea market information.</p>
+<a href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Check Market Prices →</a>
 </div>
-
 <div class="card">
 <span class="tag">Wheat</span>
 <h3>Wheat Market</h3>
-<p>Explore wheat prices, arrivals and agricultural market information.</p>
-<a href="https://agmarknet.gov.in/" target="_blank">Check Market Prices →</a>
+<p>Explore wheat prices and market information.</p>
+<a href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Check Market Prices →</a>
 </div>
-
 <div class="card">
 <span class="tag">Rice</span>
 <h3>Rice Market</h3>
-<p>Check rice market information and reported prices from different mandis.</p>
-<a href="https://agmarknet.gov.in/" target="_blank">Check Market Prices →</a>
+<p>Check rice market information.</p>
+<a href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Check Market Prices →</a>
 </div>
-
 <div class="card">
 <span class="tag">Chickpea</span>
 <h3>Chana Market</h3>
-<p>Explore chickpea and gram market arrivals and reported prices.</p>
-<a href="https://agmarknet.gov.in/" target="_blank">Check Market Prices →</a>
+<p>Explore chickpea and gram market arrivals.</p>
+<a href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Check Market Prices →</a>
 </div>
-
 <div class="card">
 <span class="tag">Groundnut</span>
 <h3>Groundnut Market</h3>
-<p>Find market information for groundnut and other oilseed crops.</p>
-<a href="https://agmarknet.gov.in/" target="_blank">Check Market Prices →</a>
+<p>Find groundnut market information.</p>
+<a href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Check Market Prices →</a>
 </div>
-
 <div class="card">
 <span class="tag">Maize</span>
 <h3>Maize Market</h3>
-<p>Explore maize arrivals and reported market rates.</p>
-<a href="https://agmarknet.gov.in/" target="_blank">Check Market Prices →</a>
+<p>Explore maize arrivals and reported rates.</p>
+<a href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Check Market Prices →</a>
 </div>
-
 </div>
 
 <h2 class="section-title">Official Market Resources</h2>
-
 <div class="grid">
-
 <div class="card">
 <span class="tag">Government Portal</span>
 <h3>Agmarknet</h3>
-<p>Government agricultural marketing information, market arrivals and reported commodity prices.</p>
-<a href="https://agmarknet.gov.in/" target="_blank">Visit Agmarknet →</a>
+<p>Government agricultural marketing information.</p>
+<a href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Visit Agmarknet →</a>
 </div>
-
 <div class="card">
 <span class="tag">Online Trading</span>
 <h3>e-NAM</h3>
-<p>Explore India's electronic National Agriculture Market and connected mandis.</p>
-<a href="https://enam.gov.in/" target="_blank">Visit e-NAM →</a>
+<p>Explore India's electronic National Agriculture Market.</p>
+<a href="https://enam.gov.in/" target="_blank" rel="noopener">Visit e-NAM →</a>
 </div>
-
 <div class="card">
 <span class="tag">Government Information</span>
 <h3>MSP Information</h3>
-<p>Explore official Minimum Support Price announcements and government updates.</p>
-<a href="https://www.pib.gov.in/" target="_blank">Visit PIB →</a>
+<p>Explore official Minimum Support Price announcements.</p>
+<a href="https://www.pib.gov.in/" target="_blank" rel="noopener">Visit PIB →</a>
 </div>
-
 <div class="card">
 <span class="tag">Maharashtra</span>
 <h3>Maharashtra Agriculture</h3>
-<p>Explore state agriculture department information and farmer services.</p>
-<a href="https://krishi.maharashtra.gov.in/" target="_blank">Visit Department →</a>
+<p>Explore state agriculture department information.</p>
+<a href="https://krishi.maharashtra.gov.in/" target="_blank" rel="noopener">Visit Department →</a>
 </div>
-
 </div>
 
 <div class="notice">
-<strong>Important Market Note:</strong><br>
-Market prices change daily and vary by mandi, crop quality, grade and quantity. Always check the latest reported price, market date and unit before making a selling decision. AGROVERSE does not currently provide verified live price data.
+<strong>Important Market Note:</strong>
+Prices are reported market data, not guaranteed selling prices. Always check the market date, crop quality, grade and unit before making a selling decision. If no data is returned, AGROVERSE will show an error instead of inventing prices.
 </div>
 
 </main>
@@ -164,15 +192,112 @@ Market prices change daily and vary by mandi, crop quality, grade and quantity. 
 </footer>
 
 <script>
-const search=document.getElementById("search");
-const cards=document.querySelectorAll("#cards .card");
+const API_URL = "https://api.dharun.dev/v1/mandi";
+let allPrices = [];
 
-search.addEventListener("input",function(){
- const value=this.value.toLowerCase();
- cards.forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
- });
+function safe(value) {
+  return String(value ?? "—").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function price(value) {
+  if (value === null || value === undefined || value === "") return "—";
+  const number = Number(value);
+  return Number.isFinite(number) ? "₹" + number.toLocaleString("en-IN") : "—";
+}
+
+function renderPrices() {
+  const query = document.getElementById("cropFilter").value.toLowerCase().trim();
+  const rows = allPrices.filter(item => {
+    const text = [
+      item.commodity, item.market, item.district, item.variety
+    ].join(" ").toLowerCase();
+    return text.includes(query);
+  });
+
+  const tbody = document.getElementById("priceRows");
+
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="7">No matching mandi records found.</td></tr>';
+  } else {
+    tbody.innerHTML = rows.map(item => `
+      <tr>
+        <td>${safe(item.commodity)}</td>
+        <td>${safe(item.market)}</td>
+        <td>${safe(item.district)}</td>
+        <td>${safe(item.arrival_date || item.date)}</td>
+        <td class="price-value">${price(item.min_price)}</td>
+        <td class="price-value">${price(item.max_price)}</td>
+        <td class="price-value">${price(item.modal_price)}</td>
+      </tr>
+    `).join("");
+  }
+
+  document.getElementById("priceCount").textContent =
+    "Showing " + rows.length + " of " + allPrices.length + " records.";
+}
+
+async function loadPrices() {
+  const button = document.getElementById("refreshPrices");
+  const status = document.getElementById("priceStatus");
+  const tbody = document.getElementById("priceRows");
+
+  button.disabled = true;
+  status.textContent = "Fetching Maharashtra mandi records...";
+  tbody.innerHTML = '<tr><td colspan="7">Please wait...</td></tr>';
+
+  try {
+    const url = API_URL + "?state=Maharashtra&limit=100";
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("API returned HTTP " + response.status);
+    }
+
+    const result = await response.json();
+    const records = Array.isArray(result.data)
+      ? result.data
+      : Array.isArray(result.records)
+        ? result.records
+        : [];
+
+    if (!records.length) {
+      throw new Error("No mandi records were returned.");
+    }
+
+    allPrices = records;
+    renderPrices();
+    status.textContent =
+      "Data loaded from the mandi API. Check each record's reported date before using it.";
+  } catch (error) {
+    allPrices = [];
+    tbody.innerHTML =
+      '<tr><td colspan="7">Live prices could not be loaded. Please try again later.</td></tr>';
+    document.getElementById("priceCount").textContent = "";
+    status.textContent =
+      "Connection problem: " + error.message +
+      ". The API may be unavailable or block browser requests.";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+document.getElementById("cropFilter").addEventListener("input", renderPrices);
+
+document.getElementById("search").addEventListener("input", function() {
+  const query = this.value.toLowerCase();
+  document.querySelectorAll("#cards .card").forEach(card => {
+    card.style.display =
+      card.innerText.toLowerCase().includes(query) ? "" : "none";
+  });
 });
+
+loadPrices();
 </script>
 
 </body>
