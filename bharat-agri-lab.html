@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="./manifest.json">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123d2b">
 <meta name="description" content="Bharat Agri Lab by AGROVERSE: soil moisture calculator, India crop explorer, low-cost farming jugaad and agriculture heritage.">
@@ -110,5 +111,13 @@ const grid=document.getElementById("cropGrid"),search=document.getElementById("c
 function renderCrops(){const q=search.value.toLowerCase().trim(),r=region.value;const found=crops.filter(c=>(r==="all"||c[1]===r)&&c.join(" ").toLowerCase().includes(q));grid.innerHTML=found.map(c=>'<article class="crop"><span class="pill">'+c[1]+'</span><h3>'+c[0]+'</h3><span class="muted">'+c[2]+'</span><p>'+c[3]+'</p></article>').join("");document.getElementById("cropCount").textContent=found.length+" crops shown from the starter India-wide learning catalogue."}
 search.addEventListener("input",renderCrops);region.addEventListener("change",renderCrops);renderCrops();
 document.getElementById("calc").addEventListener("click",()=>{const wet=Number(document.getElementById("wet").value),dry=Number(document.getElementById("dry").value),out=document.getElementById("moistureResult");if(!Number.isFinite(wet)||!Number.isFinite(dry)||wet<=0||dry<=0){out.textContent="Enter positive weights in grams.";return}if(wet<dry){out.textContent="Moist soil weight cannot be less than dried soil weight. Check your readings.";return}const water=wet-dry,pct=water/dry*100;out.innerHTML="<strong>Moisture (dry-weight basis): "+pct.toFixed(2)+"%</strong><br>Moisture (wet-weight basis): "+(water/wet*100).toFixed(2)+"%<br>Water lost: "+water.toFixed(2)+" g<br>Dry soil: "+dry.toFixed(2)+" g<br><span class=\"muted\">Dry basis = water ÷ dry soil × 100. Wet basis = water ÷ moist soil × 100.</span>";});
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => console.warn("AGROVERSE offline support:", error));
+  });
+}
 </script>
 </body></html>
