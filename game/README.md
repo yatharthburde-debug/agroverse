@@ -40,3 +40,24 @@ Serve the repository with any local static web server and open `game/index.html`
 - Added an in-game World Map / Global Atlas panel accessible from the life panel.
 - The atlas distinguishes prototype data from planned expansion so the UI does not claim that every listed country or city is already playable.
 - This is a foundation milestone, not a completed full-country map. Next: connect location selection to streamed playable regions and build the first detailed Nagpur district.
+
+
+## India expansion milestone 2
+- Added Nagpur-inspired prototype landmarks: Sitabuldi Market, Zero Mile Plaza, Dharampeth, MIHAN Business Park, Sadar Bazaar, Civil Lines, Futala Lake Promenade and Ambazari Garden.
+- Added original street-market stalls and auto-rickshaw scene props.
+- Added an India district quick-travel panel with prototype destinations for the city, Saoner-style town, Green Valley farm, port and airport.
+- Added a small fictional local-resident directory with regional names, occupations and short dialogue samples.
+- Updated the opening HUD to welcome players to India.
+- Corrected the world registry so the 28 states are listed as states and Delhi/Jammu and Kashmir remain Union Territories.
+- Quick travel is a prototype convenience; it is not a finished transit/flight system. The named residents are a dialogue-directory prototype and are not yet connected to fully autonomous NPC schedules.
+
+## Current milestone status
+- [x] India-first country registry and global expansion data
+- [x] In-game global atlas panel
+- [x] Nagpur-inspired district landmarks
+- [x] Prototype quick-travel destinations
+- [x] Local resident directory and sample dialogue
+- [ ] Full Nagpur road network and accurate geographic layout
+- [ ] Enterable shops, homes and public buildings
+- [ ] Autonomous named NPC schedules and interactions
+- [ ] Playtest on desktop and mobile devices
