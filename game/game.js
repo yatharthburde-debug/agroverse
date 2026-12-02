@@ -89,6 +89,14 @@ for(const x of [-.95,.95]){for(const z of [-.8,.85]){const wheel=new THREE.Mesh(
 tractor.position.set(-320,.02,290);tractor.rotation.y=-.3;scene.add(tractor);
 const barnMat=new THREE.MeshStandardMaterial({color:0x9b5537,roughness:1});box(farmGroup,48,3,-42,14,6,12,barnMat);
 sign('GREEN VALLEY FARMS',-285,195,0x244b32);
+// Dynamic atmosphere: a timed day/night cycle and lightweight rain particles.
+const daySky=new THREE.Color(0x8ab7c8),nightSky=new THREE.Color(0x101d35);
+const lampMat=new THREE.MeshStandardMaterial({color:0x3d4b50,metalness:.65,roughness:.45});
+const lampGlow=new THREE.MeshStandardMaterial({color:0xffe1a1,emissive:0xffc96b,emissiveIntensity:0,roughness:.35});
+for(let side=-1;side<=1;side+=2){for(let p=-390;p<=390;p+=78){const pole=new THREE.Group();box(pole,0,3.1,0,.16,6.2,.16,lampMat,false);const arm=box(pole,side*.75,6.1,0,1.6,.12,.12,lampMat,false);const bulb=box(pole,side*1.45,5.95,0,.55,.18,.42,lampGlow,false);pole.position.set(p,0,side*11);scene.add(pole)}}
+const rainPositions=new Float32Array(300*3);for(let i=0;i<300;i++){rainPositions[i*3]=(Math.random()-.5)*180;rainPositions[i*3+1]=Math.random()*55;rainPositions[i*3+2]=(Math.random()-.5)*180}
+const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPositions,3));
+const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xc8eaff,size:.16,transparent:true,opacity:.58,depthWrite:false}));rain.visible=false;scene.add(rain);
 let clock=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;clock+=dt;
 const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stickY;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stickX;
 if(driving){const accel=(gas||keys.KeyW||keys.ArrowUp?1:0)-(brake||keys.KeyS||keys.ArrowDown?1:0);speed+=accel*18*dt;speed*=Math.pow(.985,dt*60);speed=Math.max(-13,Math.min(48,speed));const steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)+stickX;heading+=steer*dt*(.9+Math.abs(speed)*.035)*Math.sign(speed||1);car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);document.querySelector('#mode').textContent='DRIVING'}else{const mag=Math.min(1,Math.hypot(forward,side));if(mag>.03){walkHeading=Math.atan2(side,forward)+camYaw;const v=(run||keys.ShiftLeft?8:4.2)*dt;player.position.x+=Math.sin(walkHeading)*v*mag;player.position.z+=Math.cos(walkHeading)*v*mag;player.rotation.y=walkHeading;legs.forEach((l,i)=>l.rotation.x=Math.sin(clock*10+i*Math.PI)*.55*mag)}document.querySelector('#mode').textContent='ON FOOT'}
@@ -108,6 +116,13 @@ for(const vehicle of traffic){
   if(vehicle.position.z< -470) vehicle.position.z=470;
 }
 
+// Cycle the lighting and weather without heavy post-processing.
+const dayPhase=(clock%150)/150;const nightBlend=Math.max(0,Math.min(1,(Math.cos(dayPhase*Math.PI*2)+.18)*.8));
+sun.intensity=3.1-(nightBlend*2.45);sun.color.setRGB(1,.89-.35*nightBlend,.72-.25*nightBlend);
+scene.background.copy(daySky).lerp(nightSky,nightBlend);scene.fog.color.copy(scene.background);
+lampGlow.emissiveIntensity=nightBlend*2.2;
+rain.visible=(Math.floor(clock/65)%3)===2;
+if(rain.visible){const arr=rainGeo.attributes.position.array;for(let i=0;i<300;i++){arr[i*3+1]-=24*dt;if(arr[i*3+1]<0){arr[i*3]=(Math.random()-.5)*180;arr[i*3+1]=45+Math.random()*15;arr[i*3+2]=(Math.random()-.5)*180}}rainGeo.attributes.position.needsUpdate=true}
 const distCity=Math.hypot(target.x,target.z);document.querySelector('#loc').textContent=distCity<150?'NOVA CITY':distCity<330?'OUTER DISTRICT':'GREEN VALLEY';document.querySelector('#task').textContent=driving?'Cruise through the districts. Explore at your own pace.':'Explore the city. Walk to the teal vehicle and press E to drive.';
 renderer.render(scene,camera)}
 for(let i=0;i<4;i++){progress.style.width=((i+1)*24)+'%';loadtext.textContent=['GENERATING TERRAIN','BUILDING CITY BLOCKS','PLACING VEHICLES','PREPARING CONTROLS'][i];await new Promise(r=>setTimeout(r,120))}
