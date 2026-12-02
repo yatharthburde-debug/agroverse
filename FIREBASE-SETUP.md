@@ -30,3 +30,7 @@ Use a test account and verify: sign up, email verification, login, logout, passw
 - Existing `farm-dashboard.html` remains a local device-only diary; this account page is a separate cloud-account prototype. Migrate/import local records only after the owner has reviewed consent and tested the flow.
 - Community publishing and Marketplace seller/order/payment features are NOT enabled by this setup. Do not collect payments or claim listings are verified until a proper backend, moderation and a compliant payment provider are implemented.
 - Keep Firebase rules restrictive. Never use public test rules in production.
+
+
+## Community and marketplace submissions
+The Community and Marketplace pages support Firebase submission prototypes. Posts and seller listings are created with status pending; public queries show approved entries only. Deploy the updated firestore.rules. Approval must be done by a trusted server-side moderator using Firebase Admin SDK in a protected environment. Never place admin credentials in browser code. No checkout, payments, direct contact or dispute workflow is enabled.
