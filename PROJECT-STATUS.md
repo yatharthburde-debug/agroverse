@@ -53,3 +53,14 @@ This file records what is present in the repository and what still needs an exte
 - Plant and animal health pages are educational and do not replace qualified diagnosis or treatment.
 - Follow current product labels, official government guidance and qualified local professional advice.
 - Do not publish API keys, passwords, private account data or other secrets in this public repository.
+
+
+## Navigation and section-directory update — 2 December 2026
+
+- Rebuilt the homepage resource directory as a searchable, card-based directory covering the existing AGROVERSE sections.
+- Added short descriptions and topic previews to help visitors understand what each section contains before opening it.
+- Simplified the main navigation to the most-used destinations.
+- Connected the homepage search to the full section directory and corrected featured-card destinations so they open their relevant pages.
+- Added a persistent Home and All Sections quick-navigation dock to the site's section pages through `assets/quick-nav.js`.
+- Added the shared navigation script to the service-worker precache and advanced the cache version so installed copies can receive the update.
+- Automated quality and GitHub Pages workflows are triggered by the latest commits; verify their final status before calling the live deployment complete.
