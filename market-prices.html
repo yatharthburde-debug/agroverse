@@ -66,7 +66,7 @@ footer{text-align:center;padding:25px;background:#123d2b;color:white}
 
 <main class="container">
 
-<h2 class="section-title">Live Maharashtra Mandi Prices</h2>
+<h2 class="section-title">Latest Reported Maharashtra Mandi Prices</h2>
 <p>Market data sourced from Agmarknet records through the India API service.</p>
 
 <div class="price-panel">
@@ -306,7 +306,7 @@ async function loadPrices() {
   } catch (error) {
     allPrices = [];
     tbody.innerHTML =
-      '<tr><td colspan="7">Live prices could not be loaded. Please try again later.</td></tr>';
+      '<tr><td colspan="7">Latest mandi records could not be loaded. Please try again later.</td></tr>';
     document.getElementById("priceCount").textContent = "";
     status.textContent =
       "Connection problem: " + error.message +
