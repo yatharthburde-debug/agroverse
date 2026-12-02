@@ -14,8 +14,9 @@ See [PROJECT-STATUS.md](PROJECT-STATUS.md) for the current completed features an
 - **Organic Farming** — crop-oriented organic farming starter guides and safe-practice notes.
 - **Disease & Pest Library** — educational crop-health information and integrated management principles.
 - **Livestock & Animal Health** — educational cattle, buffalo, goat, sheep, pig, poultry and aquaculture health topics, warning signs and prevention.
+- **My Farm Dashboard** — a private device-only farm diary, income/expense summary, CSV export and JSON backup/restore.
 - **Soil Health** — soil types, testing, nutrients, pH, organic matter and soil-care topics.
-- **Farm Tools** — seed-rate, fertilizer-quantity, irrigation-volume, yield, plant-spacing, land-area, rainfall, germination, farm-profit, soil-moisture, plant-stand, harvest-loss and pest-scouting observation calculators.
+- **Farm Tools** — seed-rate, fertilizer-quantity, irrigation-volume, yield, plant-spacing, land-area, rainfall, germination, farm-profit, soil-moisture, plant-stand, harvest-loss and pest-scouting observation calculators, plus a local farm diary with income/expense tracking and CSV/JSON backups.
 - **Bharat Agri Lab** — wet- and dry-weight soil-moisture calculations.
 - **Weather & Farming Calendar** — weather information and seasonal planning.
 - **Market Prices** — market-information display and links to official market resources.
