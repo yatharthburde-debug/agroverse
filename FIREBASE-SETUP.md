@@ -17,14 +17,14 @@ The rules ensure each authenticated user can access only:
 - `users/{their UID}` (their own farmer profile)
 - `users/{their UID}/farmRecords/{record ID}` (their own farm diary)
 
-Community and marketplace collections are deliberately denied until their moderation, seller verification, abuse prevention and transaction design are ready.
+Community and marketplace submissions can be created as pending items; public reads are restricted to approved items. Only trusted server-side moderator functions can approve or reject them.
 
 ## 4. Add the web app configuration
 Firebase Console → Project settings → Your apps → Web app. Copy the public web-app configuration values (apiKey, authDomain, projectId, appId) into the `firebaseConfig` objects in `account.html`, `community.html`, `marketplace.html` and `admin.html`, replacing all `YOUR_...` placeholders. Use the same Firebase project for all four pages. Firebase web config is not a server secret, but security must come from Authentication and Firestore Rules. Never put service-account private keys in browser code or GitHub.
 
 ## 5. Deploy trusted backend functions
 
-Run `npx firebase-tools login` and `npx firebase-tools use --add` first to select the intended Firebase project. The `functions/` folder contains callable functions for listing pending content, approving/rejecting submissions, and deleting the signed-in user's profile and farm records. Configure Firebase CLI for the project, then from the repository root run:
+Run `npx firebase-tools login` and `npx firebase-tools use --add` first to select the intended Firebase project. The `functions/` folder contains callable functions for listing pending content, approving/rejecting submissions, and deleting the signed-in user's profile, farm records and submitted posts/listings. Configure Firebase CLI for the project, then from the repository root run:
 
 ```bash
 cd functions
@@ -33,14 +33,14 @@ cd ..
 npx firebase-tools deploy --only functions,firestore:rules
 ```
 
-The moderator console is `admin.html`. It does not grant moderator rights by itself. An authorized project owner must assign the `moderator: true` custom claim to selected staff using the protected Admin SDK script in `functions/set-moderator.js`. Authenticate the owner machine with Application Default Credentials, keep service-account credentials outside this repository, and never paste them into chat. Example after securely configuring ADC: `node functions/set-moderator.js FIREBASE_AUTH_UID`. Use `node functions/set-moderator.js FIREBASE_AUTH_UID false` to remove moderator access. The user must sign out and sign in again after a claim change.
+The moderator console is `admin.html`. It does not grant moderator rights by itself. An authorized project owner must assign the `moderator: true` custom claim to selected staff using the protected Admin SDK script in `functions/set-moderator.js`. Authenticate the owner machine with Application Default Credentials, keep service-account credentials outside this repository, and never paste them into chat. Example after securely configuring ADC: `node functions/set-moderator.js FIREBASE_AUTH_UID`. Use `node functions/set-moderator.js FIREBASE_AUTH_UID false` to remove moderator access. Run `npm install` inside `functions/` before running this script so the Firebase Admin SDK is available. The user must sign out and sign in again after a claim change.
 
 ## 6. Test before inviting users
 Use a test account and verify: sign up, email verification, login, logout, password reset, profile save, record add/list/delete, and that a second account cannot read or modify the first account's records. Check mobile and desktop. Do not use real farmer personal data until privacy, consent, data retention, deletion and support processes are ready.
 
 ## Current limitations
 - Account page supports email/password registration, login, password reset, farmer profile and per-account farm records once Firebase is configured.
-- Existing `farm-dashboard.html` remains a local device-only diary; this account page is a separate cloud-account prototype. Migrate/import local records only after the owner has reviewed consent and tested the flow.
+- Existing `farm-dashboard.html` remains a local device-only diary; this account page is a separate cloud-account prototype. A user can import a validated JSON backup from the local dashboard into their signed-in account after an explicit confirmation; the original local backup is not modified.
 - Community publishing and Marketplace seller listings require deployed Cloud Functions for moderation. No checkout, payments, seller identity verification, direct contact or dispute workflow is enabled.
 - The moderator console requires an owner-assigned custom claim; never grant this claim to public users.
 - Account deletion is implemented as a callable backend action and works only after Cloud Functions deployment. The project owner must also define backup retention and support procedures.
