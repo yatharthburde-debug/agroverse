@@ -4,6 +4,8 @@
 
 AGROVERSE is an agriculture learning and planning website built with HTML, CSS and JavaScript. It brings crop information, soil education, farming calculators and agriculture resources into one place.
 
+See [PROJECT-STATUS.md](PROJECT-STATUS.md) for the current completed features and remaining release work.
+
 ## Explore the website
 
 - **Home** — platform overview and links to agriculture resources.
