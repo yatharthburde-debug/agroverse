@@ -4,10 +4,11 @@ WORLDLINE is an original cross-platform browser-game prototype inside the AGROVE
 
 ## Current playable prototype
 - Procedurally generated 3D city blocks, roads, trees and distant hills using Three.js.
+- Indian-inspired named districts, ambient pedestrian characters, moving road traffic, a Green Valley crop field, irrigation channel, barn and tractor prop.
 - Third-person on-foot movement and a drivable starter vehicle.
 - Desktop keyboard/mouse controls and mobile joystick/buttons.
 - Starter life/economy loop: daily work, farming income, shopping, a small shop, vehicle/property ownership, story task and a fictional underworld contract with a wanted-status indicator.
-- Current money and ownership values are prototype/session state, not an online account or permanent save.
+- Money, inventory, ownership and story chapter progress are saved locally in the same browser when local storage is available; this is not cloud sync.
 
 ## Controls
 - Desktop: WASD to move/drive, Shift to run, E to enter/exit the starter car, mouse to look, scroll to zoom.
@@ -15,12 +16,12 @@ WORLDLINE is an original cross-platform browser-game prototype inside the AGROVE
 
 ## Roadmap
 1. Stable playable city prototype and responsive controls.
-2. World districts inspired by Indian urban, rural and farming environments.
-3. Original fictional characters, family/friend relationships and story chapters.
-4. Shops, showrooms, homes, businesses, jobs, farming and transport systems.
-5. Traffic, pedestrians, day/night, weather and interiors.
-6. Police, court and fictional crime-story consequences.
-7. Save system, accessibility, performance profiles and device testing.
+2. Expand Indian-inspired urban, rural and farming districts with detailed landmarks.
+3. Add original named NPCs, family/friend relationships and branching story chapters.
+4. Expand shops, showrooms, homes, businesses, jobs, farming and transport systems.
+5. Improve traffic, pedestrian navigation, day/night, weather and building interiors.
+6. Expand police, court and fictional crime-story consequences.
+7. Cloud saves, accessibility, performance profiles and device testing.
 8. Larger world streaming and optional multiplayer research.
 
 ## Honest scope
