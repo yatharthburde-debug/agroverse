@@ -69,3 +69,11 @@ Serve the repository with any local static web server and open `game/index.html`
 - Added panel controls to enter each interior and return to the Nagpur Metro starting area.
 - These are prototype rooms and navigation links. They do not yet include functional shop inventories, home ownership interiors, NPC shopkeepers, accurate real-world road geometry or public transport.
 - Browser/device playtesting is still required; code has been committed but not runtime-verified.
+ 
+## India expansion milestone 4 — named resident prototype
+- Added five named local residents with distinct occupations, home/work/leisure points and short Hindi dialogue.
+- Residents move between home, work and leisure locations according to the prototype's accelerated day cycle.
+- Added nearby conversation interaction: approach a named resident and press **F**, or use the resident interaction button in the life panel.
+- Added a dialogue panel showing the resident's name, role and a time-dependent line.
+- This is a first-pass schedule simulation. It does not yet include full pathfinding, collision avoidance, persistent relationships, voice acting or branching dialogue.
+- Code has been committed to GitHub; browser and mobile runtime testing remain outstanding.
