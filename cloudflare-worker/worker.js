@@ -28,6 +28,10 @@ function json(data, status = 200, origin = ALLOWED_ORIGIN) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/health" && !origin) {
+      return json({ ok: true, service: "AGROVERSE Agriculture AI", model: MODEL });
+    }
     if (origin !== ALLOWED_ORIGIN) {
       return json({ error: "Origin not allowed." }, 403, ALLOWED_ORIGIN);
     }
@@ -43,7 +47,6 @@ export default {
         }
       });
     }
-    const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
       return json({ ok: true, service: "AGROVERSE Agriculture AI", model: MODEL });
     }
