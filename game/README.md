@@ -61,3 +61,11 @@ Serve the repository with any local static web server and open `game/index.html`
 - [ ] Enterable shops, homes and public buildings
 - [ ] Autonomous named NPC schedules and interactions
 - [ ] Playtest on desktop and mobile devices
+ 
+## India expansion milestone 3 — road and interior prototype
+- Added dedicated connecting road segments between key Nagpur-inspired landmarks, including market, lake, garden, business park, Saoner and airport routes.
+- Added small junction islands and pedestrian crossing markings at selected intersections.
+- Added three first-pass interior spaces: a general store, a city apartment and a MIHAN-style office.
+- Added panel controls to enter each interior and return to the Nagpur Metro starting area.
+- These are prototype rooms and navigation links. They do not yet include functional shop inventories, home ownership interiors, NPC shopkeepers, accurate real-world road geometry or public transport.
+- Browser/device playtesting is still required; code has been committed but not runtime-verified.
