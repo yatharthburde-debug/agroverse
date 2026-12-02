@@ -117,7 +117,7 @@ $("recordForm").addEventListener("submit",e=>{
  if(!Number.isFinite(amount)||amount<0){$("backupStatus").textContent="Enter a valid non-negative amount.";return;}
  if(type!=="Activity"&&amountRaw===""){ $("backupStatus").textContent="Enter an amount for income or expense records.";return;}
  records.push({id:Date.now()+Math.floor(Math.random()*1000),date:$("recordDate").value,type,crop:$("recordCrop").value.trim(),field:$("recordField").value.trim(),amount,notes:$("recordNotes").value.trim()});
- persist();render();e.target.reset();$("recordDate").value=new Date().toISOString().slice(0,10);
+ persist();render();e.target.reset();$("recordDate").value=localDate();
 });
 $("filterType").addEventListener("change",render);
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
