@@ -20,6 +20,8 @@ const APP_FILES = [
   "./machinery.html",
   "./soil-health.html",
   "./farming-calendar.html",
+  "./bharat-agri-lab.html",
+  "./organic-farming.html",
   "./manifest.json",
   "./assets/agroverse-icon.svg"
 ];
