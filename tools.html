@@ -137,6 +137,18 @@ footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:
 <label>Sale price (₹ per quintal)</label><input type="number" id="salePrice" min="0" step="any" placeholder="Example: 5000">
 <label>Total cultivation cost (₹)</label><input type="number" id="farmCost" min="0" step="any" placeholder="Example: 40000">
 <button onclick="profitCalc()">Calculate</button><div class="result" id="profitResult"></div>
+
+</section>
+<section class="card">
+<h2>💧 Soil Moisture Calculator</h2>
+<p>Calculate soil moisture from wet and oven-dry soil weights. Enter net soil weights after subtracting the empty container weight.</p>
+<label>Wet soil weight (g)</label>
+<input type="number" id="soilWetWeight" min="0" step="any" placeholder="Example: 120">
+<label>Dry soil weight (g)</label>
+<input type="number" id="soilDryWeight" min="0" step="any" placeholder="Example: 100">
+<button onclick="soilMoistureCalc()">Calculate</button>
+<div class="result" id="soilMoistureResult"></div>
+<p><small>Drying should be performed using an appropriate supervised laboratory method. Do not heat soil at home or use an open flame.</small></p>
 </section>
 </div>
 
@@ -204,6 +216,14 @@ function germinationCalc(){
  const tested=get("seedTested"),germinated=get("seedGerminated");
  if(!Number.isInteger(tested)||tested<=0||!Number.isInteger(germinated)||germinated<0||germinated>tested)return show("germinationResult","Enter whole seed counts; germinated seeds cannot exceed the number tested.");
  show("germinationResult","Germination: "+(germinated/tested*100).toFixed(2)+"% ("+germinated+" of "+tested+" seeds). Use the official seed label and local standards when deciding seed suitability.");
+}
+function soilMoistureCalc(){
+ const wet=get("soilWetWeight"),dry=get("soilDryWeight");
+ if(!valid([wet,dry])||wet<dry)return show("soilMoistureResult","Enter positive net weights. Wet soil weight must be equal to or greater than dry soil weight.");
+ const water=wet-dry;
+ const dryBasis=(water/dry)*100;
+ const wetBasis=(water/wet)*100;
+ show("soilMoistureResult","Water lost: "+water.toFixed(2)+" g<br>Moisture (dry-weight basis): "+dryBasis.toFixed(2)+"%<br>Moisture (wet-weight basis): "+wetBasis.toFixed(2)+"%");
 }
 function profitCalc(){
  const qty=get("harvestQty"),price=get("salePrice"),cost=get("farmCost");
