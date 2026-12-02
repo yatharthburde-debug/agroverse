@@ -93,10 +93,26 @@ try:
 except Exception as exc:
     errors.append(f"firestore.rules: unable to audit rules: {exc}")
 
+# Ensure every pre-cached app-shell resource exists before service-worker install.
+try:
+    worker_text = (ROOT / "sw.js").read_text(encoding="utf-8")
+    import re
+    match = re.search(r"const\\s+APP_FILES\\s*=\\s*\\[(.*?)\\];", worker_text, re.S)
+    if not match:
+        errors.append("sw.js: APP_FILES cache list not found")
+    else:
+        cached_paths = re.findall(r"""["']([^"']+)["']""", match.group(1))
+        for cached in cached_paths:
+            local = (ROOT / cached.removeprefix("./")).resolve()
+            if not local.exists():
+                errors.append(f"sw.js: precache entry does not exist: {cached}")
+except Exception as exc:
+    errors.append(f"sw.js: unable to audit precache list: {exc}")
+
 if errors:
     print("AGROVERSE QA failed:")
     for item in errors:
         print(" - " + item)
     sys.exit(1)
 
-print(f"AGROVERSE QA passed: {len(HTML_FILES)} HTML pages, local links, JSON configs, Firestore indexes and baseline security controls.")
+print(f"AGROVERSE QA passed: {len(HTML_FILES)} HTML pages, local links, JSON configs, Firestore indexes, baseline security controls and service-worker precache files.")
