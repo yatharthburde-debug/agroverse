@@ -138,7 +138,7 @@ footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:
 <p><strong>Current status:</strong> This is an informational marketplace catalogue. Online buying, seller accounts, payments and product listings are not active yet.</p>
 </section>
 
-</main>
+<section class="card" style="margin:25px 0"><h2>Seller: Submit a Listing</h2><label>Product name</label><input id="sellerTitle" maxlength="90"><label>Category</label><select id="sellerCategory"><option>Seeds</option><option>Organic Farming</option><option>Crop Nutrition</option><option>Machinery</option><option>Irrigation</option><option>Farm Equipment</option><option>Protected Farming</option><option>Allied Agriculture</option></select><label>Description</label><textarea id="sellerDesc" maxlength="700" style="width:100%;min-height:90px"></textarea><label>Indicative price (₹)</label><input id="sellerPrice" type="number" min="0"><button id="submitListing">Submit for review</button><p id="sellerStatus"></p></section><section class="card"><h2>Approved Farmer Listings</h2><div id="approvedListings">Firebase setup required.</div></section></main>
 
 <footer>
 <h3>🌱 AGROVERSE</h3>
@@ -169,10 +169,15 @@ function filterMarketplace(){
 search.addEventListener("input", filterMarketplace);
 categoryFilter.addEventListener("change", filterMarketplace);
 filterMarketplace();
-</script>
-
-
-<script>
+</script><script type="module">
+const firebaseConfig={apiKey:"YOUR_FIREBASE_WEB_API_KEY",authDomain:"YOUR_PROJECT_ID.firebaseapp.com",projectId:"YOUR_PROJECT_ID",appId:"YOUR_FIREBASE_APP_ID"};
+if(!Object.values(firebaseConfig).some(v=>String(v).startsWith("YOUR_"))){try{
+const [a,u,f]=await Promise.all([import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js"),import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js")]);
+const app=a.initializeApp(firebaseConfig,"marketplace");const auth=u.getAuth(app),db=f.getFirestore(app),host=document.getElementById("approvedListings"),status=document.getElementById("sellerStatus");
+document.getElementById("submitListing").onclick=async()=>{const user=auth.currentUser;if(!user){status.textContent="Login from Farmer Account first.";return;}const title=document.getElementById("sellerTitle").value.trim(),description=document.getElementById("sellerDesc").value.trim(),category=document.getElementById("sellerCategory").value,price=Number(document.getElementById("sellerPrice").value)||0;if(!title||!description){status.textContent="Product name and description required.";return;}try{await f.addDoc(f.collection(db,"marketListings"),{title,description,category,price,sellerUid:user.uid,status:"pending",createdAt:f.serverTimestamp()});status.textContent="Submitted for moderation. Not public or purchasable yet.";}catch(e){status.textContent=e.message;}};
+const q=f.query(f.collection(db,"marketListings"),f.where("status","==","approved"),f.orderBy("createdAt","desc"),f.limit(60));const s=await f.getDocs(q);host.replaceChildren();if(s.empty)host.textContent="No approved listings yet.";s.forEach(d=>{const v=d.data(),el=document.createElement("article"),h=document.createElement("h3"),p=document.createElement("p");h.textContent=v.title;p.textContent=v.category+" — "+v.description+(v.price?" — Indicative ₹"+v.price:"");el.append(h,p);host.append(el);});
+}catch(e){document.getElementById("approvedListings").textContent=e.message;}}
+</script><script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("AGROVERSE offline support:", error));
