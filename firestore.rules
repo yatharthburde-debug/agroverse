@@ -1,24 +1,123 @@
 rules_version = '2';
 service cloud.firestore {
- match /databases/{database}/documents {
-  function signedIn(){return request.auth != null;}
-  function owner(uid){return signedIn() && request.auth.uid == uid;}
-  match /users/{uid}{
-   allow read,create,update,delete:if owner(uid);
-   match /farmRecords/{id}{allow read,create,update,delete:if owner(uid);}
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function owner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function validProfile(data) {
+      return data.keys().hasOnly(['email', 'createdAt', 'name', 'village', 'district', 'state', 'landAcres', 'updatedAt'])
+        && (!('email' in data) || data.email is string)
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('name' in data) || (data.name is string && data.name.size() <= 100))
+        && (!('village' in data) || (data.village is string && data.village.size() <= 100))
+        && (!('district' in data) || (data.district is string && data.district.size() <= 100))
+        && (!('state' in data) || (data.state is string && data.state.size() <= 100))
+        && (!('landAcres' in data) || (data.landAcres is number && data.landAcres >= 0 && data.landAcres <= 1000000))
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+    function validFarmRecord(data) {
+      return data.keys().hasOnly(['type', 'date', 'crop', 'plot', 'amount', 'notes', 'createdAt', 'importedFrom'])
+        && data.type is string && data.type.size() <= 40
+        && data.date is string && data.date.size() == 10
+        && data.crop is string && data.crop.size() <= 100
+        && data.plot is string && data.plot.size() <= 100
+        && data.amount is number && data.amount >= 0 && data.amount <= 100000000000
+        && data.notes is string && data.notes.size() <= 1200
+        && data.createdAt is timestamp
+        && (!('importedFrom' in data) || (data.importedFrom is string && data.importedFrom == 'local-farm-dashboard'));
+    }
+
+    match /users/{uid} {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid) && validProfile(request.resource.data);
+      allow delete: if owner(uid);
+
+      match /farmRecords/{id} {
+        allow read, delete: if owner(uid);
+        allow create, update: if owner(uid) && validFarmRecord(request.resource.data);
+      }
+    }
+
+    match /communityPosts/{id} {
+      allow read: if resource.data.status == 'approved';
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['title', 'topic', 'message', 'authorUid', 'authorName', 'status', 'createdAt'])
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.authorName == 'AGROVERSE Farmer'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.topic is string
+        && request.resource.data.topic.size() <= 80
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedIn()
+        && resource.data.authorUid == request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'topic', 'message'])
+        && request.resource.data.authorUid == resource.data.authorUid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.topic is string
+        && request.resource.data.topic.size() <= 80
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 1000;
+      allow delete: if signedIn()
+        && resource.data.authorUid == request.auth.uid
+        && resource.data.status == 'pending';
+    }
+
+    match /marketListings/{id} {
+      allow read: if resource.data.status == 'approved';
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['title', 'description', 'category', 'price', 'sellerUid', 'status', 'createdAt'])
+        && request.resource.data.sellerUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 90
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() <= 700
+        && request.resource.data.category is string
+        && request.resource.data.category.size() <= 80
+        && request.resource.data.price is number
+        && request.resource.data.price >= 0
+        && request.resource.data.price <= 1000000000
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedIn()
+        && resource.data.sellerUid == request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'description', 'category', 'price'])
+        && request.resource.data.sellerUid == resource.data.sellerUid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 90
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() <= 700
+        && request.resource.data.category is string
+        && request.resource.data.category.size() <= 80
+        && request.resource.data.price is number
+        && request.resource.data.price >= 0
+        && request.resource.data.price <= 1000000000;
+      allow delete: if signedIn()
+        && resource.data.sellerUid == request.auth.uid
+        && resource.data.status == 'pending';
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
   }
-  match /communityPosts/{id}{
-   allow read:if resource.data.status=="approved";
-   allow create:if signedIn() && request.resource.data.authorUid==request.auth.uid && request.resource.data.status=="pending" && request.resource.data.title is string && request.resource.data.title.size()>0 && request.resource.data.title.size()<=100 && request.resource.data.topic is string && request.resource.data.message is string && request.resource.data.message.size()>0 && request.resource.data.message.size()<=1000;
-   allow update:if signedIn() && resource.data.authorUid==request.auth.uid && resource.data.status=="pending" && request.resource.data.authorUid==resource.data.authorUid && request.resource.data.status=="pending";
-   allow delete:if signedIn() && resource.data.authorUid==request.auth.uid && resource.data.status=="pending";
-  }
-  match /marketListings/{id}{
-   allow read:if resource.data.status=="approved";
-   allow create:if signedIn() && request.resource.data.sellerUid==request.auth.uid && request.resource.data.status=="pending" && request.resource.data.title is string && request.resource.data.title.size()>0 && request.resource.data.title.size()<=90 && request.resource.data.description is string && request.resource.data.description.size()>0 && request.resource.data.description.size()<=700 && request.resource.data.price is number && request.resource.data.price>=0;
-   allow update:if signedIn() && resource.data.sellerUid==request.auth.uid && resource.data.status=="pending" && request.resource.data.sellerUid==resource.data.sellerUid && request.resource.data.status=="pending";
-   allow delete:if signedIn() && resource.data.sellerUid==request.auth.uid && resource.data.status=="pending";
-  }
-  match /{document=**}{allow read,write:if false;}
- }
 }
