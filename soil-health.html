@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soil Health Center | AGROVERSE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f5;color:#26372b}
+header{background:#123d2b;color:white;padding:22px 7%}
+header h1{margin:0;color:#b9edc4}
+nav{display:flex;flex-wrap:wrap;gap:15px;margin-top:16px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:50px 7%;background:#e4f2e7}
+.hero h2{font-size:32px;color:#174d31;margin:0 0 12px}
+.hero p{max-width:750px;line-height:1.7;color:#53675a}
+.container{padding:35px 7%}
+.search{width:100%;padding:15px;border:1px solid #ccd9ce;border-radius:10px;font-size:16px;margin-bottom:20px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}
+.filters button{padding:10px 14px;border:1px solid #cbd9ce;border-radius:20px;background:white;color:#17623a;cursor:pointer}
+.filters button.active{background:#17623a;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:white;padding:23px;border-radius:14px;border:1px solid #e1e9e2}
+.card h3{color:#17623a;margin-top:0}
+.tag{display:inline-block;background:#e2f3e6;color:#17623a;padding:6px 10px;border-radius:20px;font-size:12px}
+.card p{line-height:1.6;color:#607064}
+.card details{margin-top:12px;color:#17623a;cursor:pointer}
+.card details p{color:#607064}
+.notice{background:#fff5dc;border-left:4px solid #d49b2e;padding:17px;border-radius:8px;line-height:1.6;margin-top:28px}
+footer{text-align:center;padding:25px;background:#123d2b;color:white}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AGROVERSE 🌱</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="crops.html">Crop Library</a>
+<a href="knowledge.html">Knowledge Center</a>
+<a href="tools.html">Farm Tools</a>
+<a href="encyclopedia.html">Encyclopedia</a>
+<a href="disease-library.html">Disease Library</a>
+<a href="market-prices.html">Market Prices</a>
+<a href="machinery.html">Machinery</a>
+<a href="soil-health.html">Soil Health</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Soil Testing & Soil Health Center</h2>
+<p>Understand your soil, explore soil properties and learn how soil testing supports better agricultural decisions.</p>
+</section>
+
+<main class="container">
+
+<input class="search" id="search" placeholder="Search soil types, nutrients or testing methods...">
+
+<div class="filters">
+<button class="active" data-filter="all">All Topics</button>
+<button data-filter="types">Soil Types</button>
+<button data-filter="nutrients">Nutrients</button>
+<button data-filter="testing">Soil Testing</button>
+<button data-filter="health">Soil Health</button>
+</div>
+
+<div class="grid">
+
+<div class="card" data-category="types">
+<span class="tag">Soil Type</span>
+<h3>Black Soil</h3>
+<p>Commonly found in parts of Maharashtra and the Deccan region.</p>
+<details><summary>Learn more</summary><p>Black soil often contains clay minerals and can retain considerable moisture. Drainage and field management are important, especially during heavy rainfall.</p></details>
+</div>
+
+<div class="card" data-category="types">
+<span class="tag">Soil Type</span>
+<h3>Red Soil</h3>
+<p>Soil that often develops its colour from iron compounds.</p>
+<details><summary>Learn more</summary><p>Red soils vary in texture and fertility. Organic matter, moisture management and soil-test-based nutrients can support productivity.</p></details>
+</div>
+
+<div class="card" data-category="types">
+<span class="tag">Soil Type</span>
+<h3>Alluvial Soil</h3>
+<p>Soil formed from river-deposited sediments.</p>
+<details><summary>Learn more</summary><p>Alluvial soils can vary widely in texture and nutrient status. Their properties depend on the location and deposited material.</p></details>
+</div>
+
+<div class="card" data-category="types">
+<span class="tag">Soil Type</span>
+<h3>Sandy Soil</h3>
+<p>Soil with a relatively high proportion of sand particles.</p>
+<details><summary>Learn more</summary><p>Sandy soil usually drains quickly and may have lower water and nutrient retention. Organic matter can improve its water-holding capacity.</p></details>
+</div>
+
+<div class="card" data-category="types">
+<span class="tag">Soil Type</span>
+<h3>Clay Soil</h3>
+<p>Fine-textured soil with a high proportion of clay particles.</p>
+<details><summary>Learn more</summary><p>Clay soil can retain water and nutrients but may drain slowly. Avoid working very wet clay soil to reduce compaction.</p></details>
+</div>
+
+<div class="card" data-category="nutrients">
+<span class="tag">Primary Nutrient</span>
+<h3>Nitrogen (N)</h3>
+<p>An essential nutrient involved in plant growth and chlorophyll formation.</p>
+<details><summary>Learn more</summary><p>Nitrogen supports leaf and shoot development. Both deficiency and excess can affect crop growth and productivity.</p></details>
+</div>
+
+<div class="card" data-category="nutrients">
+<span class="tag">Primary Nutrient</span>
+<h3>Phosphorus (P)</h3>
+<p>Important for energy transfer and root development.</p>
+<details><summary>Learn more</summary><p>Phosphorus plays a role in root growth, flowering and energy processes. Its availability depends partly on soil pH and soil chemistry.</p></details>
+</div>
+
+<div class="card" data-category="nutrients">
+<span class="tag">Primary Nutrient</span>
+<h3>Potassium (K)</h3>
+<p>Supports water regulation, enzyme activity and crop quality.</p>
+<details><summary>Learn more</summary><p>Potassium helps plants regulate water and supports several physiological processes. Soil testing helps assess its availability.</p></details>
+</div>
+
+<div class="card" data-category="nutrients">
+<span class="tag">Soil Property</span>
+<h3>Soil pH</h3>
+<p>A measure of how acidic or alkaline the soil is.</p>
+<details><summary>Learn more</summary><p>Soil pH influences nutrient availability and microbial activity. Crop suitability and correction recommendations depend on laboratory results.</p></details>
+</div>
+
+<div class="card" data-category="nutrients">
+<span class="tag">Soil Property</span>
+<h3>Organic Carbon</h3>
+<p>An important indicator of organic matter in soil.</p>
+<details><summary>Learn more</summary><p>Organic carbon supports soil structure, biological activity and nutrient cycling. Crop residues and suitable organic amendments can help maintain it.</p></details>
+</div>
+
+<div class="card" data-category="testing">
+<span class="tag">Testing Method</span>
+<h3>Soil Sample Collection</h3>
+<p>Correct sampling is the first step toward a useful soil test.</p>
+<details><summary>Learn more</summary><p>Collect representative samples from several locations in a uniform field, using clean tools. Avoid unusual spots such as manure heaps, field edges and waterlogged patches. Follow your laboratory's sampling instructions.</p></details>
+</div>
+
+<div class="card" data-category="testing">
+<span class="tag">Testing Method</span>
+<h3>Laboratory Soil Testing</h3>
+<p>Professional analysis of soil nutrients and properties.</p>
+<details><summary>Learn more</summary><p>Laboratories may test pH, electrical conductivity, organic carbon and available nutrients. The report should include units and interpretation for your crop and region.</p></details>
+</div>
+
+<div class="card" data-category="testing">
+<span class="tag">Government Service</span>
+<h3>Soil Health Card</h3>
+<p>A government programme that provides soil-test-based nutrient information.</p>
+<details><summary>Learn more</summary><p>Farmers can explore the Soil Health Card programme and related services through the official portal.</p><a href="https://soilhealth.dac.gov.in/" target="_blank">Official Portal →</a></details>
+</div>
+
+<div class="card" data-category="health">
+<span class="tag">Soil Improvement</span>
+<h3>Compost & Organic Matter</h3>
+<p>Organic amendments can support soil structure and biological activity.</p>
+<details><summary>Learn more</summary><p>Well-decomposed compost can add organic matter. Use suitable, mature materials and consider nutrient contributions when planning fertilizer use.</p></details>
+</div>
+
+<div class="card" data-category="health">
+<span class="tag">Soil Improvement</span>
+<h3>Crop Rotation</h3>
+<p>Growing different crops in a planned sequence.</p>
+<details><summary>Learn more</summary><p>Suitable crop rotations can support soil health, diversify production and interrupt some pest and disease cycles.</p></details>
+</div>
+
+<div class="card" data-category="health">
+<span class="tag">Soil Conservation</span>
+<h3>Cover Crops</h3>
+<p>Plants grown to protect and improve soil between main crops.</p>
+<details><summary>Learn more</summary><p>Cover crops can reduce erosion, protect the soil surface and contribute biomass. Choose species suited to the local climate and cropping system.</p></details>
+</div>
+
+</div>
+
+<div class="notice">
+<strong>Important:</strong><br>
+Do not decide fertilizer or soil amendment quantities from appearance alone. Use a representative laboratory soil test and follow recommendations from a qualified local agricultural expert or KVK.
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 AGROVERSE | Healthy Soil, Better Farming 🌱</p>
+</footer>
+
+<script>
+const search=document.getElementById("search");
+const cards=document.querySelectorAll(".card");
+const buttons=document.querySelectorAll(".filters button");
+let selected="all";
+
+function filterCards(){
+ const term=search.value.toLowerCase();
+ cards.forEach(card=>{
+  const category=card.dataset.category;
+  const matchesCategory=selected==="all"||category===selected;
+  const matchesSearch=card.innerText.toLowerCase().includes(term);
+  card.style.display=matchesCategory&&matchesSearch?"block":"none";
+ });
+}
+
+search.addEventListener("input",filterCards);
+
+buttons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  selected=button.dataset.filter;
+  buttons.forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  filterCards();
+ });
+});
+</script>
+
+</body>
+</html>
