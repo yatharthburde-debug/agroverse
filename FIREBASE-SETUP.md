@@ -11,7 +11,7 @@ Firebase Console → Authentication → Sign-in method → Email/Password → En
 Use the email verification and password-reset flows. Configure an appropriate support/contact and privacy policy before public registration.
 
 ## 3. Create Firestore
-Firebase Console → Firestore Database → Create database. Review region/data residency and costs with the project owner. Open Rules and publish the contents of `firestore.rules` from this repository.
+Firebase Console → Firestore Database → Create database. Review region/data residency and costs with the project owner. Publish the Firestore rules and composite indexes from this repository (`firestore.rules` and `firestore.indexes.json`). The indexes support the ordered public Community and Marketplace feeds.
 
 The rules ensure each authenticated user can access only:
 - `users/{their UID}` (their own farmer profile)
@@ -30,7 +30,7 @@ Run `npx firebase-tools login` and `npx firebase-tools use --add` first to selec
 cd functions
 npm install
 cd ..
-npx firebase-tools deploy --only functions,firestore:rules
+npx firebase-tools deploy --only functions,firestore
 ```
 
 The moderator console is `admin.html`. It does not grant moderator rights by itself. An authorized project owner must assign the `moderator: true` custom claim to selected staff using the protected Admin SDK script in `functions/set-moderator.js`. Authenticate the owner machine with Application Default Credentials, keep service-account credentials outside this repository, and never paste them into chat. Example after securely configuring ADC: `node functions/set-moderator.js FIREBASE_AUTH_UID`. Use `node functions/set-moderator.js FIREBASE_AUTH_UID false` to remove moderator access. Run `npm install` inside `functions/` before running this script so the Firebase Admin SDK is available. The user must sign out and sign in again after a claim change.
