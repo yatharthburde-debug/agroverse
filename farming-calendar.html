@@ -74,6 +74,7 @@ footer{text-align:center;background:#103f26;color:white;padding:25px;margin-top:
 
 <h2 class="section-title" style="margin-top:38px">📅 Month-wise Farming Calendar</h2>
 <input class="search" id="search" placeholder="Search month or crop..." onkeyup="filterCalendar()">
+<p id="calendarCount" aria-live="polite" style="margin:0 0 12px;color:#526158;font-weight:bold"></p>
 <div style="overflow-x:auto">
 <table id="calendar">
 <thead><tr><th>Month</th><th>Season / Activity</th><th>Common Crops & Farm Planning</th></tr></thead>
@@ -135,11 +136,27 @@ footer{text-align:center;background:#103f26;color:white;padding:25px;margin-top:
 
 <script>
 function filterCalendar(){
-const value=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll("#calendar tbody tr").forEach(row=>{
-row.style.display=row.innerText.toLowerCase().includes(value)?"":"none";
+const value=document.getElementById("search").value.trim().toLowerCase();
+const rows=Array.from(document.querySelectorAll("#calendar tbody tr"));
+let visible=0;
+rows.forEach(row=>{
+const match=row.innerText.toLowerCase().includes(value);
+row.style.display=match?"":"none";
+if(match) visible++;
 });
+document.getElementById("calendarCount").textContent="Showing "+visible+" of "+rows.length+" months";
+let empty=document.getElementById("calendarNoResults");
+if(!empty){
+empty=document.createElement("p");
+empty.id="calendarNoResults";
+empty.className="note";
+empty.textContent="No matching month or crop found. Try another search.";
+empty.style.display="none";
+document.getElementById("calendar").parentElement.insertAdjacentElement("afterend",empty);
 }
+empty.style.display=visible?"none":"block";
+}
+filterCalendar();
 </script>
 
 <script>
