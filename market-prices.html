@@ -253,27 +253,43 @@ async function loadPrices() {
 
   try {
     const url = API_URL + "?state=Maharashtra&limit=100";
-    const response = await fetch(url);
+    const response = await fetch(url, { headers: { "Accept": "application/json" } });
+    const result = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      throw new Error("API returned HTTP " + response.status);
+      throw new Error(result?.error?.message || "API returned HTTP " + response.status);
     }
 
-    const result = await response.json();
+    // The documented API response is an envelope: { data: [...], meta: {...} }.
     const records = Array.isArray(result.data)
       ? result.data
-      : Array.isArray(result.records)
-        ? result.records
+      : Array.isArray(result.data?.records)
+        ? result.data.records
         : [];
 
     if (!records.length) {
-      throw new Error("No mandi records were returned.");
+      throw new Error(result?.meta?.note || "No mandi records were returned for Maharashtra.");
     }
 
-    allPrices = records;
+    // Normalize common Agmarknet field-name variations before displaying records.
+    allPrices = records.map(item => ({
+      ...item,
+      commodity: item.commodity ?? item.commodity_name ?? item.crop ?? "—",
+      market: item.market ?? item.market_name ?? "—",
+      district: item.district ?? item.district_name ?? "—",
+      variety: item.variety ?? item.variety_name ?? "",
+      arrival_date: item.arrival_date ?? item.date ?? item.report_date ?? "—",
+      min_price: item.min_price ?? item.minprice ?? item.minPrice,
+      max_price: item.max_price ?? item.maxprice ?? item.maxPrice,
+      modal_price: item.modal_price ?? item.modalprice ?? item.modalPrice
+    }));
+
     renderPrices();
+    const sourceNote = result?.meta?.source ? " Source: " + result.meta.source + "." : "";
+    const freshnessNote = result?.meta?.retrieved_at ? " Retrieved: " + result.meta.retrieved_at + "." : "";
     status.textContent =
-      "Data loaded from the mandi API. Check each record's reported date before using it.";
+      "Mandi records loaded. Check each reported date before using prices." +
+      sourceNote + freshnessNote;
   } catch (error) {
     allPrices = [];
     tbody.innerHTML =
