@@ -97,7 +97,7 @@ except Exception as exc:
 try:
     worker_text = (ROOT / "sw.js").read_text(encoding="utf-8")
     import re
-    match = re.search(r"const\\s+APP_FILES\\s*=\\s*\\[(.*?)\\];", worker_text, re.S)
+    match = re.search(r"const\s+APP_FILES\s*=\s*\[(.*?)\];", worker_text, re.S)
     if not match:
         errors.append("sw.js: APP_FILES cache list not found")
     else:
