@@ -22,7 +22,8 @@ This file records what is present in the repository and what still needs an exte
 - [x] Marketplace catalogue supports search/category filtering and Firebase seller submissions pending trusted moderation; no checkout.
 - [x] Shared All Resources navigation link added across the pages.
 - [x] Moderator console frontend and trusted Firebase callable functions added for pending community/marketplace review; moderator access requires a server-side custom claim.
-- [x] Account deletion callable added to remove the signed-in user's profile, farm-record subcollection and Auth identity.
+- [x] Account deletion callable added to remove the signed-in user's profile, farm-record subcollection, community posts, marketplace listings and Auth identity.
+- [x] Farmer Account can import a validated JSON backup from the device-only Farm Dashboard into the signed-in cloud account after confirmation.
 - [x] Privacy/data information draft page added for owner/legal review.
 - [x] Firestore owner-update rules hardened so users cannot change their own pending submissions to approved.
 - [x] README and this status document explain feature limitations.
