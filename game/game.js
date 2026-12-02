@@ -284,11 +284,49 @@ window.worldlineExitBuilding=()=>{
   const status=document.querySelector('#lifeStatus');if(status)status.textContent='You are back outside in Nagpur Metro.';
 };
 
+
+// NAMED CITIZENS — scheduled NPC prototype with nearby interaction.
+const namedCitizenData=[
+ {name:'Aarav Deshmukh',job:'Auto mechanic',home:[-92,-48],work:[-72,-62],route:[-82,-55],shirt:0x347b8b,lines:['Garage mein repairs aur servicing ka kaam chalta hai.','Subah market khulne se pehle workshop pahunchta hoon.']},
+ {name:'Meera Kulkarni',job:'Cafe owner',home:[95,-52],work:[76,-70],route:[88,-62],shirt:0xc66b42,lines:['Dharampeth mein mera chhota cafe hai.','Local farmers se fresh produce lena pasand karti hoon.']},
+ {name:'Sameer Khan',job:'Market trader',home:[-142,90],work:[-120,72],route:[-132,82],shirt:0x67804c,lines:['Sadar bazaar mein subah se dukaan lagti hai.','Aaj market mein naya stock aaya hai.']},
+ {name:'Kavita Wankhede',job:'Farm manager',home:[-305,280],work:[-285,260],route:[-295,270],shirt:0xd0b75f,lines:['Green Valley farm mein paani ka schedule dekhna hota hai.','Fasal ki dekhbhal roz ka kaam hai.']},
+ {name:'Ananya Rao',job:'Software engineer',home:[68,112],work:[190,-180],route:[130,-28],shirt:0x8a6d9f,lines:['MIHAN business park mein software ka kaam karti hoon.','Office ke baad kabhi lake ke paas walk karti hoon.']}
+];
+const namedCitizens=[];
+for(const data of namedCitizenData){
+ const npc=new THREE.Group();
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.52,4,8),new THREE.MeshStandardMaterial({color:data.shirt,roughness:.9}));
+ torso.position.y=1.05;npc.add(torso);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.18,12,10),npcMat);head.position.y=1.68;npc.add(head);
+ const markerMesh=new THREE.Mesh(new THREE.SphereGeometry(.12,8,8),new THREE.MeshBasicMaterial({color:0x64e6ff}));
+ markerMesh.position.y=2.15;npc.add(markerMesh);
+ npc.position.set(data.home[0],0,data.home[1]);npc.userData={data};scene.add(npc);namedCitizens.push(npc);
+}
+window.worldlineShowCitizen=(citizen)=>{
+ const ui=document.querySelector('#citizenDialogue');if(!ui)return;
+ const data=citizen.userData.data,hour=(clock%150)/150*24;
+ ui.hidden=false;ui.innerHTML='<strong style="color:#64e6ff">'+data.name+'</strong><br><span style="color:#a9c3ce">'+data.job+'</span><br>'+data.lines[Math.floor(hour/12)%data.lines.length];
+};
+window.worldlineTalkToNearest=()=>{
+ if(driving){notify('Vehicle se utariye, phir F dabakar baat karein.');return}
+ let nearest=null,best=7;
+ for(const npc of namedCitizens){const d=player.position.distanceTo(npc.position);if(d<best){best=d;nearest=npc}}
+ if(nearest)window.worldlineShowCitizen(nearest);else notify('Kisi resident ke paas jaakar F dabayein.');
+};
+
 let clock=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;clock+=dt;
 const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stickY;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stickX;
 if(driving){const accel=(gas||keys.KeyW||keys.ArrowUp?1:0)-(brake||keys.KeyS||keys.ArrowDown?1:0);speed+=accel*18*dt;speed*=Math.pow(.985,dt*60);speed=Math.max(-13,Math.min(48,speed));const steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)+stickX;heading+=steer*dt*(.9+Math.abs(speed)*.035)*Math.sign(speed||1);car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);document.querySelector('#mode').textContent='DRIVING'}else{const mag=Math.min(1,Math.hypot(forward,side));if(mag>.03){walkHeading=Math.atan2(side,forward)+camYaw;const v=(run||keys.ShiftLeft?8:4.2)*dt;player.position.x+=Math.sin(walkHeading)*v*mag;player.position.z+=Math.cos(walkHeading)*v*mag;player.rotation.y=walkHeading;legs.forEach((l,i)=>l.rotation.x=Math.sin(clock*10+i*Math.PI)*.55*mag)}document.querySelector('#mode').textContent='ON FOOT'}
 const target=driving?car.position:player.position;const yaw=camYaw+(driving?0:0);const dist=camDist;const camOffset=new THREE.Vector3(Math.sin(yaw)*Math.cos(camPitch),Math.sin(camPitch)+.16,Math.cos(yaw)*Math.cos(camPitch)).multiplyScalar(-dist);if(driving){camOffset.set(-Math.sin(heading)*dist*.8,dist*.42,-Math.cos(heading)*dist*.8);camOffset.applyAxisAngle(new THREE.Vector3(0,1,0),camYaw*.35)}camera.position.lerp(new THREE.Vector3(target.x+camOffset.x,target.y+camOffset.y+2,target.z+camOffset.z),1-Math.pow(.001,dt));camera.lookAt(target.x,target.y+1.15,target.z);
 
+// Residents commute between home, work and leisure locations during the day.
+for(const npc of namedCitizens){
+ const data=npc.userData.data,phase=(clock%150)/150*24;
+ const dest=phase<7?data.home:phase<17?data.work:phase<21?data.route:data.home;
+ const dx=dest[0]-npc.position.x,dz=dest[1]-npc.position.z,dist=Math.hypot(dx,dz);
+ if(dist>.8){const step=Math.min(dist,1.7*dt);npc.position.x+=dx/dist*step;npc.position.z+=dz/dist*step;npc.rotation.y=Math.atan2(dx,dz)}
+}
 // Move pedestrians along sidewalks and circulate ambient traffic.
 for(const npc of pedestrians){
   const pace=2.1*dt*npc.userData.direction;
