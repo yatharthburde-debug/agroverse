@@ -41,6 +41,11 @@ This file records what is present in the repository and what still needs an exte
 - [x] **Static QA pass:** Previously checked the 23 existing HTML pages for manifest/service-worker setup and balanced section tags; the new account page was separately checked for signup/login/reset controls, per-user record paths, owner-only rules, home link and offline cache entry. Full browser/device QA remains outstanding. External API uptime, accessibility with assistive technology and real-device rendering still need final human testing.
 - [ ] **External activation & device test:** Deploy Firebase Cloud Functions and Firestore rules, assign trusted moderator claims, configure Firebase web app values in account/community/marketplace/admin pages, deploy Cloudflare Worker and set its endpoint, review the privacy notice, then test account/community/marketplace flows on supported devices.
 
+## Latest automated verification
+
+- [x] GitHub Actions run `46870450917` completed successfully on 2 December 2026. The run passed the static website QA check (duplicate IDs and local links), Firebase Functions JavaScript syntax check, and Cloudflare Worker module syntax check. See: https://github.com/yatharthburde-debug/agroverse/actions/runs/46870450917
+- [ ] This automated pass does not replace Firebase/Cloudflare deployment, API integration checks, browser testing, accessibility review or testing with real user accounts.
+
 ## Important safety and accuracy rules
 
 - Crop guides are educational starting points. Check local climate, variety, soil, water, market and KVK/agricultural university advice before investing.
