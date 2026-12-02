@@ -58,7 +58,7 @@ exports.moderateContent = onCall({ region: REGION, enforceAppCheck: false }, asy
   return { ok: true, status: decision };
 });
 
-exports.deleteMyAccount = onCall({ region: REGION, enforceAppCheck: false }, async request => {
+async function deleteMatching(query) {\n  while (true) {\n    const snap = await query.limit(400).get();\n    if (snap.empty) return;\n    const batch = db.batch();\n    snap.docs.forEach(doc => batch.delete(doc.ref));\n    await batch.commit();\n  }\n}\n\nexports.deleteMyAccount = onCall({ region: REGION, enforceAppCheck: false }, async request => {
   const user = requireUser(request);
   const uid = user.uid;
   await db.recursiveDelete(db.collection("users").doc(uid));
