@@ -20,11 +20,11 @@ The rules ensure each authenticated user can access only:
 Community and marketplace collections are deliberately denied until their moderation, seller verification, abuse prevention and transaction design are ready.
 
 ## 4. Add the web app configuration
-Firebase Console → Project settings → Your apps → Web app. Copy the public web-app configuration values (apiKey, authDomain, projectId, appId) into the `firebaseConfig` object at the top of `account.html`, replacing all `YOUR_...` placeholders. Firebase web config is not a server secret, but security must come from Authentication and Firestore Rules. Never put service-account private keys in browser code or GitHub.
+Firebase Console → Project settings → Your apps → Web app. Copy the public web-app configuration values (apiKey, authDomain, projectId, appId) into the `firebaseConfig` objects in `account.html`, `community.html`, `marketplace.html` and `admin.html`, replacing all `YOUR_...` placeholders. Use the same Firebase project for all four pages. Firebase web config is not a server secret, but security must come from Authentication and Firestore Rules. Never put service-account private keys in browser code or GitHub.
 
 ## 5. Deploy trusted backend functions
 
-The `functions/` folder contains callable functions for listing pending content, approving/rejecting submissions, and deleting the signed-in user's profile and farm records. Configure Firebase CLI for the project, then from the repository root run:
+Run `npx firebase-tools login` and `npx firebase-tools use --add` first to select the intended Firebase project. The `functions/` folder contains callable functions for listing pending content, approving/rejecting submissions, and deleting the signed-in user's profile and farm records. Configure Firebase CLI for the project, then from the repository root run:
 
 ```bash
 cd functions
@@ -33,7 +33,7 @@ cd ..
 npx firebase-tools deploy --only functions,firestore:rules
 ```
 
-The moderator console is `admin.html`. It does not grant moderator rights by itself. An authorized project owner must assign the `moderator: true` custom claim to selected staff using the protected Admin SDK script in `scripts/set-moderator.js`. Keep service-account credentials outside this repository and never paste them into chat.
+The moderator console is `admin.html`. It does not grant moderator rights by itself. An authorized project owner must assign the `moderator: true` custom claim to selected staff using the protected Admin SDK script in `scripts/set-moderator.js`. Authenticate the owner machine with Application Default Credentials, keep service-account credentials outside this repository, and never paste them into chat. Example after securely configuring ADC: `node scripts/set-moderator.js FIREBASE_AUTH_UID`. Use `node scripts/set-moderator.js FIREBASE_AUTH_UID false` to remove moderator access. The user must sign out and sign in again after a claim change.
 
 ## 6. Test before inviting users
 Use a test account and verify: sign up, email verification, login, logout, password reset, profile save, record add/list/delete, and that a second account cannot read or modify the first account's records. Check mobile and desktop. Do not use real farmer personal data until privacy, consent, data retention, deletion and support processes are ready.
