@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agriculture Encyclopedia | AGROVERSE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f5;color:#26372b}
+header{background:#123d2b;color:white;padding:22px 7%}
+header h1{margin:0;color:#b9edc4}
+nav{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:55px 7%;background:#e4f2e7}
+.hero h2{font-size:34px;color:#174d31;margin:0 0 12px}
+.hero p{max-width:700px;line-height:1.7;color:#53675a}
+.container{padding:35px 7%}
+.search{width:100%;padding:15px;border:1px solid #ccd9ce;border-radius:10px;font-size:16px;margin-bottom:20px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}
+.filters button{padding:10px 15px;border:1px solid #cbd9ce;border-radius:20px;background:white;color:#17623a;cursor:pointer}
+.filters button.active{background:#17623a;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:white;padding:23px;border-radius:14px;border:1px solid #e1e9e2}
+.card h3{color:#17623a;margin-top:0}
+.tag{display:inline-block;background:#e2f3e6;color:#17623a;padding:6px 10px;border-radius:20px;font-size:12px}
+.card p{line-height:1.6;color:#607064}
+.card details{margin-top:12px;color:#17623a;cursor:pointer}
+.card details p{color:#607064}
+footer{text-align:center;padding:25px;background:#123d2b;color:white}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AGROVERSE 🌱</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="crops.html">Crop Library</a>
+<a href="knowledge.html">Knowledge Center</a>
+<a href="tools.html">Farm Tools</a>
+<a href="weather.html">Weather</a>
+<a href="news.html">News</a>
+<a href="research.html">Research</a>
+<a href="academy.html">Academy</a>
+<a href="schemes.html">Schemes</a>
+<a href="encyclopedia.html">Encyclopedia</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Agriculture Encyclopedia</h2>
+<p>Explore a growing knowledge library of crops, plants, farming systems and agricultural practices from around the world.</p>
+</section>
+
+<main class="container">
+
+<input class="search" id="search" placeholder="Search plants, crops or farming topics...">
+
+<div class="filters">
+<button class="active" data-filter="all">All Topics</button>
+<button data-filter="fruits">Fruits</button>
+<button data-filter="vegetables">Vegetables</button>
+<button data-filter="spices">Spices</button>
+<button data-filter="cereals">Cereals</button>
+<button data-filter="pulses">Pulses</button>
+<button data-filter="oilseeds">Oilseeds</button>
+<button data-filter="methods">Farming Methods</button>
+</div>
+
+<div class="grid" id="grid">
+
+<div class="card" data-category="fruits">
+<span class="tag">Fruit Crop</span>
+<h3>Mango</h3>
+<p>A tropical fruit crop cultivated in many warm regions.</p>
+<details><summary>Learn more</summary><p>Mango trees generally grow well in warm climates and well-drained soil. Variety, climate and orchard management influence flowering and fruit quality.</p></details>
+</div>
+
+<div class="card" data-category="fruits">
+<span class="tag">Fruit Crop</span>
+<h3>Watermelon</h3>
+<p>A warm-season fruit crop with high water content.</p>
+<details><summary>Learn more</summary><p>Watermelon grows best in warm conditions and well-drained soil. Irrigation, pollination and balanced nutrition are important for crop development.</p></details>
+</div>
+
+<div class="card" data-category="fruits">
+<span class="tag">Fruit Crop</span>
+<h3>Banana</h3>
+<p>A tropical fruit crop grown in warm and humid regions.</p>
+<details><summary>Learn more</summary><p>Banana requires suitable moisture, drainage and nutrients. Planting material and variety selection are important.</p></details>
+</div>
+
+<div class="card" data-category="vegetables">
+<span class="tag">Vegetable</span>
+<h3>Tomato</h3>
+<p>A widely cultivated vegetable used in many cuisines.</p>
+<details><summary>Learn more</summary><p>Tomato production depends on variety, temperature, irrigation and plant protection. Good drainage helps maintain healthy roots.</p></details>
+</div>
+
+<div class="card" data-category="vegetables">
+<span class="tag">Vegetable</span>
+<h3>Potato</h3>
+<p>An important tuber crop and food source worldwide.</p>
+<details><summary>Learn more</summary><p>Potato grows best in suitable cool conditions and loose, well-drained soil. Healthy certified seed tubers support crop establishment.</p></details>
+</div>
+
+<div class="card" data-category="vegetables">
+<span class="tag">Vegetable</span>
+<h3>Onion</h3>
+<p>An important bulb crop used around the world.</p>
+<details><summary>Learn more</summary><p>Onion cultivation requires suitable varieties, careful water management and proper curing after harvest.</p></details>
+</div>
+
+<div class="card" data-category="spices">
+<span class="tag">Spice Crop</span>
+<h3>Turmeric</h3>
+<p>A rhizome crop valued for its colour, flavour and curcumin.</p>
+<details><summary>Learn more</summary><p>Turmeric generally grows in warm, humid conditions. Healthy rhizomes, suitable soil moisture and good drainage are important.</p></details>
+</div>
+
+<div class="card" data-category="spices">
+<span class="tag">Spice Crop</span>
+<h3>Ginger</h3>
+<p>A rhizome crop used as a spice and food ingredient.</p>
+<details><summary>Learn more</summary><p>Ginger prefers warm, humid conditions and loose soil rich in organic matter. Waterlogging should be avoided.</p></details>
+</div>
+
+<div class="card" data-category="spices">
+<span class="tag">Spice Crop</span>
+<h3>Black Pepper</h3>
+<p>A climbing spice crop grown in tropical climates.</p>
+<details><summary>Learn more</summary><p>Black pepper is a perennial vine that generally needs a warm, humid environment and suitable support trees or structures.</p></details>
+</div>
+
+<div class="card" data-category="cereals">
+<span class="tag">Cereal</span>
+<h3>Wheat</h3>
+<p>A major cereal crop used for flour and food products.</p>
+<details><summary>Learn more</summary><p>Wheat is commonly grown as a cool-season crop. Variety selection, timely sowing and balanced nutrient management are important.</p></details>
+</div>
+
+<div class="card" data-category="cereals">
+<span class="tag">Cereal</span>
+<h3>Rice</h3>
+<p>A staple food crop for a large part of the world's population.</p>
+<details><summary>Learn more</summary><p>Rice can be cultivated in different water and soil conditions depending on the production system and variety.</p></details>
+</div>
+
+<div class="card" data-category="cereals">
+<span class="tag">Cereal</span>
+<h3>Maize</h3>
+<p>A versatile cereal used for food, feed and industry.</p>
+<details><summary>Learn more</summary><p>Maize needs suitable temperature, sunlight, moisture and nutrients. It is used in food, animal feed and industrial products.</p></details>
+</div>
+
+<div class="card" data-category="pulses">
+<span class="tag">Pulse Crop</span>
+<h3>Tur / Pigeon Pea</h3>
+<p>An important pulse crop and source of plant protein.</p>
+<details><summary>Learn more</summary><p>Pigeon pea is widely cultivated in India. It can tolerate some dry conditions and contributes to soil fertility through biological nitrogen fixation.</p></details>
+</div>
+
+<div class="card" data-category="pulses">
+<span class="tag">Pulse Crop</span>
+<h3>Chickpea</h3>
+<p>A major pulse crop also known as gram or chana.</p>
+<details><summary>Learn more</summary><p>Chickpea is generally grown in cool, relatively dry conditions. Well-drained soil and suitable varieties support good growth.</p></details>
+</div>
+
+<div class="card" data-category="oilseeds">
+<span class="tag">Oilseed Crop</span>
+<h3>Soybean</h3>
+<p>An important oilseed and protein-rich crop.</p>
+<details><summary>Learn more</summary><p>Soybean is commonly grown during the rainy season in India. Timely sowing, drainage and appropriate plant population are important.</p></details>
+</div>
+
+<div class="card" data-category="oilseeds">
+<span class="tag">Oilseed Crop</span>
+<h3>Groundnut</h3>
+<p>An oilseed and food legume crop.</p>
+<details><summary>Learn more</summary><p>Groundnut produces pods underground. Loose soil, suitable moisture and proper crop management support pod development.</p></details>
+</div>
+
+<div class="card" data-category="methods">
+<span class="tag">Farming Method</span>
+<h3>Organic Farming</h3>
+<p>A farming approach focused on ecological processes and approved organic inputs.</p>
+<details><summary>Learn more</summary><p>Organic systems use practices such as composting, crop rotation, biological pest management and soil conservation.</p></details>
+</div>
+
+<div class="card" data-category="methods">
+<span class="tag">Farming Method</span>
+<h3>Hydroponics</h3>
+<p>Growing plants without traditional soil, using a nutrient solution.</p>
+<details><summary>Learn more</summary><p>Hydroponic systems deliver water and dissolved nutrients to plant roots. Water quality, nutrient balance and hygiene are important.</p></details>
+</div>
+
+<div class="card" data-category="methods">
+<span class="tag">Farming Method</span>
+<h3>Agroforestry</h3>
+<p>Integrating trees with crops or livestock on the same land.</p>
+<details><summary>Learn more</summary><p>Agroforestry can diversify farm products, support biodiversity and help protect soil when suitable tree and crop combinations are selected.</p></details>
+</div>
+
+</div>
+</main>
+
+<footer>
+<p>© 2026 AGROVERSE | Explore Agriculture 🌱</p>
+</footer>
+
+<script>
+const search=document.getElementById("search");
+const cards=document.querySelectorAll(".card");
+const buttons=document.querySelectorAll(".filters button");
+let selected="all";
+
+function filterCards(){
+ const term=search.value.toLowerCase();
+ cards.forEach(card=>{
+  const category=card.dataset.category;
+  const matchesCategory=selected==="all"||category===selected;
+  const matchesSearch=card.innerText.toLowerCase().includes(term);
+  card.style.display=matchesCategory&&matchesSearch?"block":"none";
+ });
+}
+
+search.addEventListener("input",filterCards);
+
+buttons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  selected=button.dataset.filter;
+  buttons.forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  filterCards();
+ });
+});
+</script>
+
+</body>
+</html>
