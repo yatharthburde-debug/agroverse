@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Disease & Pest Library | AGROVERSE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f5;color:#26372b}
+header{background:#123d2b;color:white;padding:22px 7%}
+header h1{margin:0;color:#b9edc4}
+nav{display:flex;flex-wrap:wrap;gap:15px;margin-top:16px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:50px 7%;background:#e4f2e7}
+.hero h2{font-size:32px;color:#174d31;margin:0 0 12px}
+.hero p{max-width:750px;line-height:1.7;color:#53675a}
+.container{padding:35px 7%}
+.search{width:100%;padding:15px;border:1px solid #ccd9ce;border-radius:10px;font-size:16px;margin-bottom:20px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}
+.filters button{padding:10px 14px;border:1px solid #cbd9ce;border-radius:20px;background:white;color:#17623a;cursor:pointer}
+.filters button.active{background:#17623a;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:white;padding:23px;border-radius:14px;border:1px solid #e1e9e2}
+.card h3{color:#17623a;margin-top:0}
+.tag{display:inline-block;background:#e2f3e6;color:#17623a;padding:6px 10px;border-radius:20px;font-size:12px}
+.card p{line-height:1.6;color:#607064}
+.card details{margin-top:12px;color:#17623a;cursor:pointer}
+.card details p{color:#607064}
+.notice{background:#fff5dc;border-left:4px solid #d49b2e;padding:17px;border-radius:8px;line-height:1.6;margin-top:28px}
+footer{text-align:center;padding:25px;background:#123d2b;color:white}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AGROVERSE 🌱</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="crops.html">Crop Library</a>
+<a href="knowledge.html">Knowledge Center</a>
+<a href="tools.html">Farm Tools</a>
+<a href="weather.html">Weather</a>
+<a href="news.html">News</a>
+<a href="research.html">Research</a>
+<a href="academy.html">Academy</a>
+<a href="encyclopedia.html">Encyclopedia</a>
+<a href="disease-library.html">Disease Library</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Crop Disease & Pest Library</h2>
+<p>Learn about common crop diseases, insect pests, symptoms and integrated crop protection practices. Build your agricultural knowledge with AGROVERSE.</p>
+</section>
+
+<main class="container">
+<input class="search" id="search" placeholder="Search crop, disease, pest or symptom...">
+
+<div class="filters">
+<button class="active" data-filter="all">All</button>
+<button data-filter="cotton">Cotton</button>
+<button data-filter="tur">Tur</button>
+<button data-filter="soybean">Soybean</button>
+<button data-filter="vegetables">Vegetables</button>
+<button data-filter="fruits">Fruits</button>
+<button data-filter="management">IPM</button>
+</div>
+
+<div class="grid">
+
+<div class="card" data-category="cotton">
+<span class="tag">Cotton • Insect Pest</span>
+<h3>Pink Bollworm</h3>
+<p>Important cotton pest that affects developing cotton bolls.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Possible signs include damaged developing bolls and affected flowers. Monitor crops regularly, use locally recommended pheromone-based monitoring, remove crop residues after harvest and follow current university or agriculture department advice.</p>
+</details>
+</div>
+
+<div class="card" data-category="cotton">
+<span class="tag">Cotton • Insect Pest</span>
+<h3>Whitefly</h3>
+<p>A sap-sucking insect that can weaken cotton plants.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Look for small white insects on leaf undersides, yellowing and sticky honeydew. Monitor populations, conserve beneficial insects and follow locally approved integrated pest management recommendations.</p>
+</details>
+</div>
+
+<div class="card" data-category="cotton">
+<span class="tag">Cotton • Insect Pest</span>
+<h3>Thrips</h3>
+<p>Tiny insects that feed on tender plant tissues.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Leaves may show silvery patches, curling or a rough appearance. Inspect young leaves regularly and seek local agricultural guidance if damage increases.</p>
+</details>
+</div>
+
+<div class="card" data-category="cotton">
+<span class="tag">Cotton • Disease</span>
+<h3>Bacterial Blight</h3>
+<p>A bacterial disease that can affect leaves, stems and bolls.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Angular leaf spots, dark lesions and affected plant tissues may occur. Use healthy seed, suitable resistant varieties where available and recommended sanitation practices.</p>
+</details>
+</div>
+
+<div class="card" data-category="tur">
+<span class="tag">Tur • Insect Pest</span>
+<h3>Pod Borer</h3>
+<p>A caterpillar pest that can damage flowers and developing pods.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Monitor flowers and pods for feeding damage and caterpillars. Regular scouting, biological control conservation and locally recommended IPM practices are useful.</p>
+</details>
+</div>
+
+<div class="card" data-category="tur">
+<span class="tag">Tur • Disease</span>
+<h3>Fusarium Wilt</h3>
+<p>A soil-associated fungal disease that affects plant water movement.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Plants may show yellowing, wilting and uneven crop growth. Use healthy seed, suitable resistant varieties and crop rotation recommended for the local area.</p>
+</details>
+</div>
+
+<div class="card" data-category="soybean">
+<span class="tag">Soybean • Disease</span>
+<h3>Yellow Mosaic Disease</h3>
+<p>A viral disease associated with whitefly transmission.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Leaves may show irregular yellow and green patches. Use suitable resistant varieties, monitor whiteflies and remove severely affected plants where advised by local experts.</p>
+</details>
+</div>
+
+<div class="card" data-category="soybean">
+<span class="tag">Soybean • Insect Pest</span>
+<h3>Stem Fly</h3>
+<p>An insect pest that damages soybean stems.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Plants may show yellowing, wilting or internal stem damage. Inspect the crop and use locally recommended integrated management practices.</p>
+</details>
+</div>
+
+<div class="card" data-category="vegetables">
+<span class="tag">Vegetables • Disease</span>
+<h3>Tomato Early Blight</h3>
+<p>A fungal disease commonly affecting tomato leaves.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Older leaves may develop brown spots with concentric rings. Maintain good airflow, avoid prolonged leaf wetness and use recommended crop protection advice.</p>
+</details>
+</div>
+
+<div class="card" data-category="vegetables">
+<span class="tag">Vegetables • Insect Pest</span>
+<h3>Fruit Borer</h3>
+<p>A caterpillar pest that damages tomato and other vegetable fruits.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Look for entry holes and damaged fruits. Regular scouting, removal of affected fruits and locally recommended biological management can help.</p>
+</details>
+</div>
+
+<div class="card" data-category="fruits">
+<span class="tag">Fruits • Disease</span>
+<h3>Mango Anthracnose</h3>
+<p>A fungal disease affecting mango leaves, flowers and fruits.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Dark spots and fruit lesions may appear, especially in humid conditions. Orchard sanitation, canopy airflow and locally recommended disease management are important.</p>
+</details>
+</div>
+
+<div class="card" data-category="fruits">
+<span class="tag">Fruits • Insect Pest</span>
+<h3>Fruit Fly</h3>
+<p>A pest that damages several fruit crops.</p>
+<details><summary>Learn symptoms and management</summary>
+<p>Infested fruits may soften and rot. Collect and safely dispose of fallen infested fruits, monitor using recommended traps and follow crop-specific local guidance.</p>
+</details>
+</div>
+
+<div class="card" data-category="management">
+<span class="tag">Integrated Pest Management</span>
+<h3>Regular Crop Scouting</h3>
+<p>Observe crops at regular intervals to identify problems early.</p>
+<details><summary>Learn more</summary>
+<p>Check different areas of the field, inspect leaf undersides and record pest levels, symptoms and crop growth. Correct identification should come before choosing a control method.</p>
+</details>
+</div>
+
+<div class="card" data-category="management">
+<span class="tag">Integrated Pest Management</span>
+<h3>Biological Control</h3>
+<p>Use natural enemies and biological approaches as part of crop protection.</p>
+<details><summary>Learn more</summary>
+<p>Predators, parasitoids and approved microbial products can support pest management. Protect beneficial organisms and use only products suitable for the crop and target pest.</p>
+</details>
+</div>
+
+<div class="card" data-category="management">
+<span class="tag">Integrated Pest Management</span>
+<h3>Crop Rotation</h3>
+<p>Change crop families across seasons to help manage certain pests and diseases.</p>
+<details><summary>Learn more</summary>
+<p>Choose rotations based on local soil, climate and pest biology. Rotation is not equally effective against every pest or disease.</p>
+</details>
+</div>
+
+</div>
+
+<div class="notice">
+<strong>Important:</strong> This library is for agricultural education and preliminary identification only. Similar symptoms can have different causes. Confirm the problem with a qualified agricultural expert or local KVK before taking action. Always follow approved product labels and local regulations.
+</div>
+</main>
+
+<footer>
+<p>© 2026 AGROVERSE | Smarter Crop Protection 🌱</p>
+</footer>
+
+<script>
+const search=document.getElementById("search");
+const cards=document.querySelectorAll(".card");
+const buttons=document.querySelectorAll(".filters button");
+let selected="all";
+
+function filterCards(){
+ const term=search.value.toLowerCase();
+ cards.forEach(card=>{
+  const category=card.dataset.category;
+  const matchesCategory=selected==="all"||category===selected;
+  const matchesSearch=card.innerText.toLowerCase().includes(term);
+  card.style.display=matchesCategory&&matchesSearch?"block":"none";
+ });
+}
+
+search.addEventListener("input",filterCards);
+
+buttons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  selected=button.dataset.filter;
+  buttons.forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  filterCards();
+ });
+});
+</script>
+
+</body>
+</html>
