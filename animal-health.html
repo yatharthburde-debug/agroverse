@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d2b">
+<meta name="description" content="AGROVERSE livestock health library: educational information about common cattle, buffalo, goat, sheep and poultry diseases, warning signs and prevention.">
+<link rel="manifest" href="./manifest.json">
+<title>Livestock & Animal Health Library | AGROVERSE</title>
+<style>
+:root{--green:#176b3a;--dark:#123d2b;--light:#eaf5ed;--ink:#26382c;--muted:#647469;--line:#dce8de}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f8f5;color:var(--ink);line-height:1.6}
+header{background:#fff;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 12px #0000000b}
+.logo{font-size:23px;font-weight:900;color:var(--green);text-decoration:none}nav{display:flex;gap:13px;flex-wrap:wrap}nav a{font-size:14px;text-decoration:none;color:#34533d;font-weight:600}
+.hero{background:linear-gradient(120deg,#103d28,#27864c);color:white;text-align:center;padding:58px 6%}.hero h1{font-size:clamp(30px,5vw,44px);margin:0 0 12px}.hero p{max-width:760px;margin:auto;color:#e2f0e5}
+.container{max-width:1120px;margin:auto;padding:34px 18px}
+.alert{background:#fff2dc;border-left:5px solid #c38a24;padding:17px 19px;border-radius:10px;margin-bottom:24px}
+.alert strong{color:#704a0a}
+.controls{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:22px 0}
+input,select{width:100%;padding:13px;border:1px solid #cddbd0;border-radius:9px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 18px #173b2408}
+.card h2{font-size:20px;color:var(--dark);margin:8px 0}
+.card p{margin:8px 0;color:#536459}.tag{display:inline-block;background:var(--light);color:var(--green);font-size:12px;font-weight:700;border-radius:20px;padding:4px 10px}
+.card details{border-top:1px solid var(--line);margin-top:12px;padding-top:11px}
+summary{cursor:pointer;color:var(--green);font-weight:700}
+.count{font-weight:700;color:var(--muted);margin:0 0 14px}
+.section{margin-top:38px}.section h2{color:var(--dark)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px}
+footer{background:var(--dark);color:#e5f1e7;text-align:center;padding:25px;margin-top:40px}
+@media(max-width:650px){.controls{grid-template-columns:1fr}header{padding:14px 5%}nav{gap:9px}.container{padding:25px 14px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">🌱 AGROVERSE</a>
+<nav>
+<a href="index.html">Home</a><a href="crops.html">Crop Library</a><a href="disease-library.html">Crop Diseases</a><a href="ai-assistant.html">AI Assistant</a><a href="index.html#all-pages">All Resources</a>
+</nav>
+</header>
+<section class="hero">
+<h1>🐄 Livestock & Animal Health Library</h1>
+<p>Learn about common animal-health problems, general warning signs and prevention principles for cattle, buffalo, goats, sheep and poultry.</p>
+</section>
+<main class="container">
+<div class="alert"><strong>Important veterinary safety note:</strong> This page is educational, not a diagnosis or treatment guide. Similar signs can have different causes. Contact a qualified veterinarian or local government animal-health service for diagnosis, vaccination plans and treatment. Do not give medicines or injections based only on this page.</div>
+<div class="controls">
+<input id="search" type="search" placeholder="Search a disease, animal or sign..." aria-label="Search animal health topics">
+<select id="species" aria-label="Filter by animal group">
+<option value="all">All animal groups</option><option value="cattle">Cattle & Buffalo</option><option value="goat">Goats & Sheep</option><option value="poultry">Poultry</option><option value="general">General animal care</option>
+</select>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="library">
+<article class="card" data-species="cattle" data-search="foot and mouth disease cattle buffalo fever mouth foot blisters lameness drooling">
+<span class="tag">Cattle & Buffalo</span><h2>Foot-and-Mouth Disease (FMD)</h2>
+<p>A highly contagious viral disease affecting cloven-hoofed animals.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> fever, mouth or foot lesions, excessive salivation, reluctance to walk and reduced milk yield.</p><p><b>Prevention:</b> follow the local veterinary vaccination programme, restrict animal movement during suspected outbreaks, clean equipment and isolate affected animals under veterinary guidance.</p></details>
+</article>
+<article class="card" data-species="cattle" data-search="lumpy skin disease cattle buffalo skin nodules fever swelling insects">
+<span class="tag">Cattle & Buffalo</span><h2>Lumpy Skin Disease (LSD)</h2>
+<p>A viral cattle disease that can spread through biting insects and animal movement.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> fever, firm skin nodules, swollen lymph nodes, reduced appetite and milk production.</p><p><b>Prevention:</b> discuss vaccination with a veterinarian, reduce insect breeding sites, use approved vector-control measures and report suspected cases promptly.</p></details>
+</article>
+<article class="card" data-species="cattle" data-search="mastitis udder inflammation milk cattle buffalo swelling pain clots">
+<span class="tag">Cattle & Buffalo</span><h2>Mastitis</h2>
+<p>Inflammation of the udder, often associated with infection and milking hygiene.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> a hot, swollen or painful udder, abnormal milk, reduced yield or fever.</p><p><b>Prevention:</b> maintain clean dry bedding, hygienic milking routines and equipment cleaning. A veterinarian should examine abnormal milk or an unwell animal.</p></details>
+</article>
+<article class="card" data-species="cattle" data-search="haemorrhagic septicemia HS cattle buffalo fever breathing swelling monsoon">
+<span class="tag">Cattle & Buffalo</span><h2>Haemorrhagic Septicaemia (HS)</h2>
+<p>A serious bacterial disease that can cause rapidly worsening illness, especially in susceptible animals.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> sudden fever, depression, swelling around the throat or neck and breathing difficulty.</p><p><b>Prevention:</b> ask the local veterinarian about seasonal vaccination and herd-health planning. Suspected cases need urgent veterinary attention.</p></details>
+</article>
+<article class="card" data-species="cattle" data-search="black quarter blackleg cattle buffalo lameness swollen muscle fever">
+<span class="tag">Cattle & Buffalo</span><h2>Black Quarter (Blackleg)</h2>
+<p>An acute bacterial disease that can affect young cattle and cause severe illness.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> sudden fever, lameness, painful swelling in large muscles and rapid deterioration.</p><p><b>Prevention:</b> discuss locally recommended vaccination and safe carcass disposal with veterinary authorities. Treat any suspected case as urgent.</p></details>
+</article>
+<article class="card" data-species="cattle" data-search="brucellosis cattle buffalo zoonotic abortion infertility retained placenta">
+<span class="tag">Cattle & Buffalo</span><h2>Brucellosis</h2>
+<p>A bacterial disease that can affect reproduction and can also infect people.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> abortions, reproductive problems or reduced fertility; some infected animals show few obvious signs.</p><p><b>Prevention:</b> use veterinary testing and official control guidance. Avoid handling birth materials without protection, do not consume unpasteurised milk and seek medical advice after possible exposure.</p></details>
+</article>
+<article class="card" data-species="goat" data-search="PPR peste des petits ruminants goat sheep fever mouth sores diarrhea nasal discharge">
+<span class="tag">Goats & Sheep</span><h2>Peste des Petits Ruminants (PPR)</h2>
+<p>A contagious viral disease of sheep and goats.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> fever, discharge from eyes or nose, mouth sores, diarrhoea and breathing problems.</p><p><b>Prevention:</b> follow the government vaccination programme, quarantine new arrivals and seek veterinary help quickly if several animals become ill.</p></details>
+</article>
+<article class="card" data-species="goat" data-search="enterotoxaemia goat sheep overeating sudden illness clostridial">
+<span class="tag">Goats & Sheep</span><h2>Enterotoxaemia</h2>
+<p>A serious toxin-associated disease linked to certain gut bacteria.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> sudden illness, loss of coordination, digestive signs or unexpected deaths.</p><p><b>Prevention:</b> discuss vaccination with a veterinarian and avoid sudden major feed changes. Any sudden death needs professional investigation.</p></details>
+</article>
+<article class="card" data-species="goat" data-search="goat pox sheep pox skin lesions fever scabs">
+<span class="tag">Goats & Sheep</span><h2>Goat Pox & Sheep Pox</h2>
+<p>Viral diseases that can spread through close contact and contaminated materials.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> fever, skin lesions or scabs, swollen areas and reduced appetite.</p><p><b>Prevention:</b> isolate suspected animals, clean shared equipment and ask local veterinary authorities about vaccination and outbreak rules.</p></details>
+</article>
+<article class="card" data-species="goat" data-search="foot rot sheep goat lameness hoof infection wet ground">
+<span class="tag">Goats & Sheep</span><h2>Foot Rot</h2>
+<p>A hoof problem often associated with infection and persistently wet or dirty conditions.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> limping, reluctance to walk and unpleasant-smelling or damaged hoof tissue.</p><p><b>Prevention:</b> keep resting areas as dry as practical, inspect hooves and obtain veterinary advice for persistent lameness.</p></details>
+</article>
+<article class="card" data-species="poultry" data-search="Newcastle disease poultry chicken respiratory nervous signs green droppings">
+<span class="tag">Poultry</span><h2>Newcastle Disease</h2>
+<p>A contagious viral disease that can affect poultry flocks.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> respiratory illness, diarrhoea, nervous-system signs and sudden changes in flock health.</p><p><b>Prevention:</b> use a veterinarian-designed vaccination plan, maintain strict biosecurity and report unusual flock illness.</p></details>
+</article>
+<article class="card" data-species="poultry" data-search="infectious bursal disease Gumboro poultry chicken young birds">
+<span class="tag">Poultry</span><h2>Infectious Bursal Disease (Gumboro)</h2>
+<p>A viral poultry disease that particularly affects young birds.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> depression, ruffled feathers, diarrhoea and increased flock illness.</p><p><b>Prevention:</b> maintain clean housing, suitable downtime between flocks and a vaccination programme based on local veterinary advice.</p></details>
+</article>
+<article class="card" data-species="poultry" data-search="fowl pox poultry chicken skin scabs mouth lesions">
+<span class="tag">Poultry</span><h2>Fowl Pox</h2>
+<p>A viral disease that may affect the skin or mouth and throat of birds.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> wart-like scabs on unfeathered skin or lesions inside the mouth.</p><p><b>Prevention:</b> control mosquitoes where practical, maintain flock hygiene and ask a veterinarian about vaccination.</p></details>
+</article>
+<article class="card" data-species="poultry" data-search="coccidiosis poultry chicken bloody droppings intestinal parasite">
+<span class="tag">Poultry</span><h2>Coccidiosis</h2>
+<p>An intestinal disease caused by microscopic parasites and favoured by contaminated damp litter.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> diarrhoea, poor growth, weakness and reduced feed intake.</p><p><b>Prevention:</b> keep litter dry, avoid overcrowding and seek veterinary diagnosis; several diseases can cause similar signs.</p></details>
+</article>
+<article class="card" data-species="poultry" data-search="avian influenza bird flu poultry wild birds sudden deaths biosecurity">
+<span class="tag">Poultry</span><h2>Avian Influenza (Bird Flu)</h2>
+<p>A serious viral disease of birds that may have public-health implications.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> sudden unusual deaths, severe respiratory signs, swelling or a rapid decline in flock health.</p><p><b>Prevention:</b> do not handle sick or dead birds. Keep people and pets away, avoid moving birds or products and contact government veterinary or animal-health authorities immediately.</p></details>
+</article>
+<article class="card" data-species="general" data-search="vaccination schedule quarantine new animals isolation hygiene biosecurity">
+<span class="tag">General animal care</span><h2>Vaccination & Biosecurity</h2>
+<p>Prevention plans should be designed for the species, age, location and local disease risks.</p>
+<details><summary>Good herd and flock practices</summary><p>Ask a local veterinarian for the current vaccination schedule. Quarantine newly purchased animals, keep records, clean housing and equipment, provide safe water and feed, and seek advice before moving animals during an outbreak.</p></details>
+</article>
+<article class="card" data-species="general" data-search="parasites ticks worms fleas lice animal health hygiene">
+<span class="tag">General animal care</span><h2>External & Internal Parasites</h2>
+<p>Ticks, mites, lice and internal worms can affect animal comfort, growth and productivity.</p>
+<details><summary>Monitoring & prevention</summary><p>Observe body condition, coat, skin, appetite and manure. Use veterinary guidance for testing and parasite control; product choice and timing depend on the animal and local conditions. Do not use livestock products on people or other species.</p></details>
+</article>
+</div>
+<p id="empty" style="display:none;text-align:center;padding:25px">No matching animal-health topics found.</p>
+<section class="section">
+<h2>When to contact a veterinarian urgently</h2>
+<div class="steps">
+<div class="step"><strong>Sudden deaths or many sick animals</strong><p>Contact veterinary authorities promptly and avoid moving animals.</p></div>
+<div class="step"><strong>Breathing difficulty or collapse</strong><p>Seek urgent veterinary attention; do not force-feed or give unprescribed medicines.</p></div>
+<div class="step"><strong>Abortions or unusual lesions</strong><p>Use protective hygiene and ask a veterinarian about safe handling and testing.</p></div>
+<div class="step"><strong>Possible disease that can spread to people</strong><p>Avoid direct contact with affected animals or materials and follow public-health advice.</p></div>
+</div>
+</section>
+<div class="alert" style="margin-top:28px"><strong>Remember:</strong> Vaccination schedules, notifiable-disease rules and veterinary recommendations can change by state and outbreak situation. Follow the latest advice from your local veterinary officer, Krishi Vigyan Kendra where relevant, or government animal husbandry department.</div>
+</main>
+<footer>AGROVERSE · Animal Health Learning Library · Learn • Observe • Ask a Veterinarian</footer>
+<script>
+const search=document.getElementById("search");
+const species=document.getElementById("species");
+const cards=[...document.querySelectorAll("#library .card")];
+function filterLibrary(){
+ const q=search.value.trim().toLowerCase(),group=species.value;let visible=0;
+ cards.forEach(card=>{
+  const matchGroup=group==="all"||card.dataset.species===group;
+  const matchText=(card.innerText+" "+card.dataset.search).toLowerCase().includes(q);
+  const show=matchGroup&&matchText;card.style.display=show?"":"none";if(show)visible++;
+ });
+ document.getElementById("count").textContent="Showing "+visible+" of "+cards.length+" topics.";
+ document.getElementById("empty").style.display=visible?"none":"block";
+}
+search.addEventListener("input",filterLibrary);species.addEventListener("change",filterLibrary);filterLibrary();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("AGROVERSE offline support:",error)));}
+</script>
+</body>
+</html>
