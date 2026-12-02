@@ -53,12 +53,17 @@ footer{text-align:center;background:#123d2b;color:white;padding:25px;margin-top:
 <main class="container">
 <input class="search" id="search" type="text" placeholder="Search crops...">
 
-<div class="filters">
+<div class="filters" aria-label="Filter crops by category">
 <button class="active" onclick="filterCrop('All',this)">All Crops</button>
 <button onclick="filterCrop('Cereal',this)">Cereals</button>
 <button onclick="filterCrop('Pulse',this)">Pulses</button>
+<button onclick="filterCrop('Oilseed',this)">Oilseeds</button>
 <button onclick="filterCrop('Commercial',this)">Commercial</button>
 <button onclick="filterCrop('Fruit',this)">Fruits</button>
+<button onclick="filterCrop('Vegetable',this)">Vegetables</button>
+<button onclick="filterCrop('Spice',this)">Spices</button>
+<button onclick="filterCrop('Fibre',this)">Fibre</button>
+<button onclick="filterCrop('Plantation',this)">Plantation</button>
 </div>
 
 <div class="grid" id="cropGrid">
@@ -158,16 +163,65 @@ footer{text-align:center;background:#123d2b;color:white;padding:25px;margin-top:
 
 <script>
 const search = document.getElementById("search");
-const cards = document.querySelectorAll(".card");
+const cropGrid = document.getElementById("cropGrid");
 let selectedCategory = "All";
 
+// India-wide starter entries. Suitability and exact practices must be checked locally.
+const additionalCrops = [
+ {name:"Pearl Millet (Bajra)",category:"Cereal",type:"Millet",scientific:"Cenchrus americanus",climate:"Warm, semi-arid conditions; locally adapted varieties are important.",soil:"Well-drained soils; tolerates relatively low rainfall better than many cereals.",care:"Avoid waterlogging; use local sowing windows and monitor downy mildew and shoot fly."},
+ {name:"Finger Millet (Ragi)",category:"Cereal",type:"Millet",scientific:"Eleusine coracana",climate:"Warm conditions; grown in varied rainfall zones with suitable varieties.",soil:"Well-drained soils; performance depends on variety and moisture.",care:"Use healthy seed, timely weeding and locally recommended nutrient management."},
+ {name:"Sorghum (Jowar)",category:"Cereal",type:"Millet",scientific:"Sorghum bicolor",climate:"Warm crop grown in rainy and post-rainy seasons in suitable regions.",soil:"Well-drained medium to deep soils, depending on production system.",care:"Choose season-specific varieties and monitor shoot fly, grain mould and moisture stress."},
+ {name:"Barley",category:"Cereal",type:"Cereal",scientific:"Hordeum vulgare",climate:"Cool-season cereal; heat near grain filling can reduce performance.",soil:"Well-drained soils; local soil salinity and drainage conditions matter.",care:"Use regionally recommended varieties and sowing dates."},
+ {name:"Green Gram (Moong)",category:"Pulse",type:"Pulse",scientific:"Vigna radiata",climate:"Warm conditions; short-duration varieties are available for different seasons.",soil:"Well-drained soils; avoid prolonged waterlogging.",care:"Use healthy seed, suitable rhizobial inoculant where recommended and monitor yellow mosaic symptoms."},
+ {name:"Black Gram (Urad)",category:"Pulse",type:"Pulse",scientific:"Vigna mungo",climate:"Warm and humid to sub-humid growing conditions, depending on season.",soil:"Well-drained loam to clay loam soils.",care:"Avoid standing water and use locally recommended varieties and seed health practices."},
+ {name:"Lentil (Masoor)",category:"Pulse",type:"Pulse",scientific:"Lens culinaris",climate:"Cool-season crop, commonly grown in post-monsoon and winter systems.",soil:"Well-drained soils; waterlogging is harmful.",care:"Timely sowing and monitoring for wilt and rust are important."},
+ {name:"Field Pea",category:"Pulse",type:"Pulse",scientific:"Pisum sativum",climate:"Cool-season crop; heat during flowering can affect pod set.",soil:"Well-drained loam soils are generally suitable.",care:"Use locally adapted varieties and monitor powdery mildew and pod pests."},
+ {name:"Groundnut",category:"Oilseed",type:"Oilseed",scientific:"Arachis hypogaea",climate:"Warm frost-free season with suitable rainfall distribution.",soil:"Loose, friable, well-drained soil supports pegging and pod development.",care:"Avoid waterlogging; use healthy seed and locally recommended disease management."},
+ {name:"Mustard",category:"Oilseed",type:"Oilseed",scientific:"Brassica juncea",climate:"Cool, relatively dry growing period.",soil:"Well-drained loam to clay loam soils.",care:"Monitor aphids and Alternaria; sow at locally recommended time."},
+ {name:"Sesame (Til)",category:"Oilseed",type:"Oilseed",scientific:"Sesamum indicum",climate:"Warm conditions; sensitive to prolonged waterlogging.",soil:"Well-drained light to medium soils.",care:"Ensure drainage and select varieties suited to local rainfall and season."},
+ {name:"Sunflower",category:"Oilseed",type:"Oilseed",scientific:"Helianthus annuus",climate:"Adaptable to several seasons where temperature and water are suitable.",soil:"Well-drained soils; avoid prolonged saturation.",care:"Pollination, bird management and locally recommended spacing matter."},
+ {name:"Tomato",category:"Vegetable",type:"Vegetable",scientific:"Solanum lycopersicum",climate:"Moderate temperatures; extreme heat or cold can affect flowering and fruit set.",soil:"Well-drained fertile soil.",care:"Use healthy seedlings, rotate crop families and monitor fruit borer and blight symptoms."},
+ {name:"Onion",category:"Vegetable",type:"Vegetable",scientific:"Allium cepa",climate:"Season and day-length adapted varieties are essential for bulb development.",soil:"Friable, well-drained soil.",care:"Choose regionally recommended varieties and manage thrips, weeds and leaf diseases."},
+ {name:"Chilli",category:"Vegetable",type:"Vegetable",scientific:"Capsicum annuum",climate:"Warm frost-free conditions; extreme weather can affect fruit set.",soil:"Well-drained loam soils.",care:"Use healthy seedlings and monitor thrips, mites and virus symptoms."},
+ {name:"Okra (Bhindi)",category:"Vegetable",type:"Vegetable",scientific:"Abelmoschus esculentus",climate:"Warm-season crop sensitive to frost.",soil:"Well-drained loam to sandy loam soils.",care:"Harvest regularly and monitor sucking pests and fruit borers."},
+ {name:"Potato",category:"Vegetable",type:"Tuber crop",scientific:"Solanum tuberosum",climate:"Cool growing conditions are generally preferred; heat affects tuber formation.",soil:"Loose, well-drained soil.",care:"Use healthy seed tubers, earth up as recommended and monitor late blight."},
+ {name:"Turmeric",category:"Spice",type:"Spice",scientific:"Curcuma longa",climate:"Warm, humid growing season with adequate moisture.",soil:"Loose, fertile, well-drained soil.",care:"Use healthy rhizomes, mulch suitably and avoid waterlogging."},
+ {name:"Ginger",category:"Spice",type:"Spice",scientific:"Zingiber officinale",climate:"Warm humid conditions with suitable shade and rainfall.",soil:"Rich, friable and well-drained soil.",care:"Use healthy seed rhizomes and monitor rhizome rot."},
+ {name:"Garlic",category:"Spice",type:"Spice",scientific:"Allium sativum",climate:"Cooler growing period is preferred by many production systems.",soil:"Well-drained, friable soil.",care:"Use healthy cloves and locally adapted varieties; avoid excess irrigation near maturity."},
+ {name:"Jute",category:"Fibre",type:"Fibre crop",scientific:"Corchorus capsularis / C. olitorius",climate:"Warm humid conditions with suitable rainfall.",soil:"Fertile alluvial soils are common in traditional growing areas.",care:"Select species and variety suited to local water and retting conditions."},
+ {name:"Sugarcane",category:"Commercial",type:"Commercial crop",scientific:"Saccharum officinarum (cultivated hybrids)",climate:"Long warm growing season; water availability is a major planning factor.",soil:"Deep, fertile, well-drained soils.",care:"Assess irrigation supply, crop duration and local mill or market access before planting."},
+ {name:"Mango",category:"Fruit",type:"Fruit",scientific:"Mangifera indica",climate:"Tropical and subtropical climates; flowering response varies by region and cultivar.",soil:"Deep, well-drained soils.",care:"Use healthy grafted planting material and monitor flowering, fruit fly and anthracnose."},
+ {name:"Banana",category:"Fruit",type:"Fruit",scientific:"Musa spp.",climate:"Warm, frost-free conditions with adequate water and wind protection.",soil:"Deep, fertile, well-drained soil.",care:"Use clean planting material and manage drainage, nutrition and bunch support."},
+ {name:"Papaya",category:"Fruit",type:"Fruit",scientific:"Carica papaya",climate:"Warm frost-free conditions; sensitive to waterlogging and strong winds.",soil:"Well-drained soil.",care:"Use healthy seed/planting material and monitor virus symptoms and mites."},
+ {name:"Citrus",category:"Fruit",type:"Fruit",scientific:"Citrus spp.",climate:"Varies by species and cultivar; frost and extreme heat can limit production.",soil:"Well-drained soil; avoid salinity and waterlogging.",care:"Use certified disease-free planting material and monitor citrus psyllid and canker."},
+ {name:"Tea",category:"Plantation",type:"Plantation crop",scientific:"Camellia sinensis",climate:"Humid conditions; rainfall, elevation and temperature requirements are region-specific.",soil:"Acidic, well-drained soils rich in organic matter are common in tea regions.",care:"Commercial suitability depends strongly on local climate, slope, labour and processing access."}
+];
+
+additionalCrops.forEach(crop => {
+ const article = document.createElement("article");
+ article.className = "card";
+ article.dataset.category = crop.category;
+ const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = crop.type;
+ const title = document.createElement("h2"); title.textContent = crop.name;
+ const summary = document.createElement("p"); summary.textContent = "Explore the crop's growing conditions and key planning points.";
+ const details = document.createElement("details");
+ const summaryDetails = document.createElement("summary"); summaryDetails.textContent = "Explore Crop";
+ details.appendChild(summaryDetails);
+ [["Scientific name",crop.scientific],["Climate",crop.climate],["Soil",crop.soil],["Care",crop.care]].forEach(([label,value]) => {
+  const p=document.createElement("p"), b=document.createElement("b");
+  b.textContent=label+": "; p.append(b,document.createTextNode(value)); details.appendChild(p);
+ });
+ article.append(tag,title,summary,details); cropGrid.appendChild(article);
+});
+
 function updateCrops(){
- let query = search.value.toLowerCase();
+ const query = search.value.toLowerCase();
+ const cards = cropGrid.querySelectorAll(".card");
  let visible = 0;
  cards.forEach(card => {
-  let matchesCategory = selectedCategory === "All" || card.dataset.category === selectedCategory;
-  let matchesSearch = card.innerText.toLowerCase().includes(query);
-  let show = matchesCategory && matchesSearch;
+  const matchesCategory = selectedCategory === "All" || card.dataset.category === selectedCategory;
+  const matchesSearch = card.innerText.toLowerCase().includes(query);
+  const show = matchesCategory && matchesSearch;
   card.style.display = show ? "block" : "none";
   if(show) visible++;
  });
@@ -181,6 +235,7 @@ function filterCrop(category,button){
  updateCrops();
 }
 search.addEventListener("input",updateCrops);
+updateCrops();
 </script>
 
 
