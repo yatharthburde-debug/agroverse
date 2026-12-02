@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d2b"><link rel="manifest" href="./manifest.json">
+<title>Farmer Account | AGROVERSE</title>
+<style>
+:root{--g:#176b3a;--d:#103d28;--bg:#f3f8f2;--line:#dce8dc}*{box-sizing:border-box}body{margin:0;font:16px system-ui,Arial;background:var(--bg);color:#20372a}.wrap{max-width:900px;margin:30px auto;padding:18px}.top,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}.top h1{color:var(--d);margin:0 0 6px}.muted{color:#68796c;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}label{display:block;font-weight:650;font-size:14px;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd9ce;border-radius:9px;font:inherit}button,.btn{border:0;border-radius:9px;padding:12px 17px;background:var(--g);color:white;font-weight:700;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#eaf5eb;color:var(--d)}button.danger{background:#9b3030}.hidden{display:none!important}.notice{padding:12px;background:#fff7df;border:1px solid #f0dda4;border-radius:9px;margin:12px 0}.record{padding:13px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.record strong{color:var(--d)}a{color:var(--g)}#status{white-space:pre-wrap}
+</style></head><body><main class="wrap">
+<div class="top"><a href="./index.html">← AGROVERSE Home</a><h1>🌱 Farmer Personal Account</h1><p class="muted">Create your own account and keep farm details and records private to your signed-in account.</p></div>
+<div class="notice" id="setupNotice">Account service is not configured yet. Email login will work after an authorized adult completes the Firebase setup in FIREBASE-SETUP.md. Do not enter a password until setup is complete.</div>
+<section class="panel" id="authPanel"><h2>Email Login / Create Account</h2>
+<div class="grid"><div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div><div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div></div>
+<button id="signup">Create account</button><button id="login" class="secondary">Login</button><button id="reset" class="secondary">Reset password</button><p class="muted" id="authMessage" role="status"></p></section>
+<section class="panel hidden" id="profilePanel"><div class="grid"><div><h2>My Farmer Profile</h2><p id="signedIn" class="muted"></p></div><div style="text-align:right"><button id="logout" class="secondary">Log out</button></div></div>
+<div class="grid"><div><label for="fullName">Farmer name</label><input id="fullName" maxlength="80"></div><div><label for="phone">Phone (optional)</label><input id="phone" maxlength="20"></div><div><label for="village">Village / town</label><input id="village" maxlength="100"></div><div><label for="district">District</label><input id="district" maxlength="100"></div><div><label for="state">State</label><input id="state" maxlength="100" value="Maharashtra"></div><div><label for="land">Total farm area (acres)</label><input id="land" type="number" min="0" step="0.01"></div></div><button id="saveProfile">Save profile</button>
+</section>
+<section class="panel hidden" id="recordsPanel"><h2>My Farm Records</h2><p class="muted">Crop activities, expenses, income, harvests and notes. Only your signed-in account can read these records.</p>
+<div class="grid"><div><label for="kind">Record type</label><select id="kind"><option>Activity</option><option>Expense</option><option>Income</option><option>Harvest</option><option>Soil Test</option></select></div><div><label for="recordDate">Date</label><input id="recordDate" type="date"></div><div><label for="crop">Crop / enterprise</label><input id="crop" maxlength="100" placeholder="Cotton, Tur, Dairy..."></div><div><label for="plot">Field / plot</label><input id="plot" maxlength="100" placeholder="Field 1"></div><div><label for="amount">Amount (₹, optional)</label><input id="amount" type="number" min="0" step="0.01"></div></div>
+<label for="notes">Details / notes</label><textarea id="notes" rows="3" maxlength="1200" placeholder="Work done, input, quantity, harvest, buyer, etc."></textarea><button id="addRecord">Add farm record</button><h3>Saved records</h3><div id="records"><p class="muted">Login to view your records.</p></div></section>
+</main>
+<script type="module">
+const firebaseConfig = {
+  apiKey: "YOUR_FIREBASE_WEB_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_FIREBASE_APP_ID"
+};
+const configured = !Object.values(firebaseConfig).some(v => String(v).startsWith("YOUR_"));
+const setupNotice=document.getElementById("setupNotice"),authMessage=document.getElementById("authMessage");
+let auth,db,authApi,dbApi,currentUser=null;
+const $=id=>document.getElementById(id);
+function say(t){authMessage.textContent=t}
+if(configured){
+ try{
+  const [appMod,authMod,dbMod]=await Promise.all([
+   import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
+   import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js"),
+   import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js")
+  ]);
+  const app=appMod.initializeApp(firebaseConfig);auth=authMod.getAuth(app);db=dbMod.getFirestore(app);authApi=authMod;dbApi=dbMod;
+  setupNotice.classList.add("hidden");
+  authMod.onAuthStateChanged(auth,async user=>{currentUser=user;$("authPanel").classList.toggle("hidden",!!user);$("profilePanel").classList.toggle("hidden",!user);$("recordsPanel").classList.toggle("hidden",!user);if(user){$("signedIn").textContent="Signed in: "+user.email;await loadProfile();await loadRecords();}});
+ }catch(e){say("Firebase setup error: "+e.message)}
+}else{
+ for(const id of ["signup","login","reset"])$(id).disabled=true;
+}
+$("signup").onclick=async()=>{if(!configured)return;try{const cred=await authApi.createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);await dbApi.setDoc(dbApi.doc(db,"users",cred.user.uid),{email:cred.user.email,createdAt:dbApi.serverTimestamp()},{merge:true});say("Account created. Check your email for verification.");await authApi.sendEmailVerification(cred.user);}catch(e){say(e.message)}};
+$("login").onclick=async()=>{try{await authApi.signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);say("Login successful.")}catch(e){say(e.message)}};
+$("reset").onclick=async()=>{try{await authApi.sendPasswordResetEmail(auth,$("email").value.trim());say("Password reset email sent if this address is registered.")}catch(e){say(e.message)}};
+$("logout").onclick=()=>authApi.signOut(auth);
+async function loadProfile(){const ref=dbApi.doc(db,"users",currentUser.uid);const snap=await dbApi.getDoc(ref);const p=snap.exists()?snap.data():{};for(const [id,key] of [["fullName","fullName"],["phone","phone"],["village","village"],["district","district"],["state","state"],["land","landAcres"]])$(id).value=p[key]??"";}
+$("saveProfile").onclick=async()=>{try{const p={fullName:$("fullName").value.trim(),phone:$("phone").value.trim(),village:$("village").value.trim(),district:$("district").value.trim(),state:$("state").value.trim(),landAcres:Number($("land").value)||0,updatedAt:dbApi.serverTimestamp()};await dbApi.setDoc(dbApi.doc(db,"users",currentUser.uid),p,{merge:true});say("Farmer profile saved.")}catch(e){say(e.message)}};
+$("recordDate").value=new Date().toLocaleDateString("en-CA");
+$("addRecord").onclick=async()=>{try{const data={type:$("kind").value,date:$("recordDate").value,crop:$("crop").value.trim(),plot:$("plot").value.trim(),amount:Number($("amount").value)||0,notes:$("notes").value.trim(),createdAt:dbApi.serverTimestamp()};if(!data.date||(!data.crop&&!data.notes))throw Error("Date and crop or notes are required.");await dbApi.addDoc(dbApi.collection(db,"users",currentUser.uid,"farmRecords"),data);$("notes").value="";$("amount").value="";await loadRecords();}catch(e){say(e.message)}};
+async function loadRecords(){const q=dbApi.query(dbApi.collection(db,"users",currentUser.uid,"farmRecords"),dbApi.orderBy("date","desc"),dbApi.limit(100));const snap=await dbApi.getDocs(q);const host=$("records");host.replaceChildren();if(snap.empty){host.textContent="No records yet.";return;}snap.forEach(docSnap=>{const r=docSnap.data(),el=document.createElement("article");el.className="record";const title=document.createElement("strong");title.textContent=r.date+" · "+r.type+" · "+(r.crop||"Farm");const details=document.createElement("p");details.textContent=[r.plot,r.amount?"₹"+r.amount:"",r.notes].filter(Boolean).join(" — ");const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=async()=>{if(confirm("Delete this record?")){await dbApi.deleteDoc(dbApi.doc(db,"users",currentUser.uid,"farmRecords",docSnap.id));await loadRecords()}};el.append(title,details,del);host.append(el);});}
+</script></body></html>
