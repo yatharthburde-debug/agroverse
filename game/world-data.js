@@ -15,7 +15,6 @@ export const WORLDLINE_WORLD = {
         { name: "Amravati", status: "planned" },
         { name: "Wardha", status: "planned" }
       ]},
-      { name: "Delhi", status: "planned", cities: [{ name: "New Delhi", status: "planned" }] },
       { name: "Karnataka", status: "planned", cities: [{ name: "Bengaluru", status: "planned" }, { name: "Mysuru", status: "planned" }] },
       { name: "Telangana", status: "planned", cities: [{ name: "Hyderabad", status: "planned" }] },
       { name: "Tamil Nadu", status: "planned", cities: [{ name: "Chennai", status: "planned" }, { name: "Coimbatore", status: "planned" }] },
@@ -35,7 +34,6 @@ export const WORLDLINE_WORLD = {
       { name: "Chhattisgarh", status: "planned", cities: [{ name: "Raipur", status: "planned" }] },
       { name: "Himachal Pradesh", status: "planned", cities: [{ name: "Shimla", status: "planned" }] },
       { name: "Uttarakhand", status: "planned", cities: [{ name: "Dehradun", status: "planned" }] },
-      { name: "Jammu and Kashmir", status: "planned", cities: [{ name: "Srinagar", status: "planned" }] },
       { name: "Andhra Pradesh", status: "planned", cities: [{ name: "Visakhapatnam", status: "planned" }] },
       { name: "Arunachal Pradesh", status: "planned", cities: [{ name: "Itanagar", status: "planned" }] },
       { name: "Manipur", status: "planned", cities: [{ name: "Imphal", status: "planned" }] },
