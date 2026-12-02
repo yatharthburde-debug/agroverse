@@ -90,6 +90,7 @@ let records=[];
 function safeLoad(){try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(value)?value.filter(validRecord):[];}catch(e){return [];}}
 function validRecord(r){return r&&typeof r==="object"&&["Activity","Expense","Income"].includes(r.type)&&typeof r.crop==="string"&&typeof r.notes==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(Number(r.amount||0))&&Number(r.amount||0)>=0;}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(records));$("backupStatus").textContent="Saved locally on this device.";}catch(e){$("backupStatus").textContent="Could not save. Export a backup or free browser storage space.";}}
+function localDate(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function money(n){return "₹"+Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
 function render(){
  const income=records.filter(r=>r.type==="Income").reduce((s,r)=>s+Number(r.amount||0),0);
@@ -110,7 +111,7 @@ function render(){
   item.append(top,meta,notes,remove);box.append(item);
  });
 }
-$("recordDate").value=new Date().toISOString().slice(0,10);
+$("recordDate").value=localDate();
 $("recordForm").addEventListener("submit",e=>{
  e.preventDefault();const type=$("recordType").value,amountRaw=$("recordAmount").value,amount=amountRaw===""?0:Number(amountRaw);
  if(!Number.isFinite(amount)||amount<0){$("backupStatus").textContent="Enter a valid non-negative amount.";return;}
