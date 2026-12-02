@@ -679,7 +679,7 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
           <span class="card-tag">Crop Science</span>
           <h3>Crop Knowledge</h3>
           <p>Explore crop varieties, cultivation methods, growth stages and agricultural practices.</p>
-          <a href="organic-farming.html" class="card-link">Explore Organic Farming →</a>
+          <a href="crops.html" class="card-link">Open Crop Library →</a>
         </div>
       </article>
 
@@ -690,7 +690,7 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
           <span class="card-tag">Sustainability</span>
           <h3>Organic Farming</h3>
           <p>Discover composting, natural fertilizers, soil-friendly practices and sustainability.</p>
-          <a href="#about" class="card-link">Explore Topic →</a>
+          <a href="organic-farming.html" class="card-link">Open Organic Farming →</a>
         </div>
       </article>
 
@@ -701,7 +701,7 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
           <span class="card-tag">Soil Science</span>
           <h3>Soil Health</h3>
           <p>Understand soil properties, nutrients, fertility, testing and soil management.</p>
-          <a href="#about" class="card-link">Explore Topic →</a>
+          <a href="soil-health.html" class="card-link">Open Soil Health →</a>
         </div>
       </article>
 
@@ -712,7 +712,7 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
           <span class="card-tag">Plant Health</span>
           <h3>Plant Protection</h3>
           <p>Learn about plant diseases, pests, prevention and integrated crop protection.</p>
-          <a href="#about" class="card-link">Explore Topic →</a>
+          <a href="disease-library.html" class="card-link">Open Disease Library →</a>
         </div>
       </article>
 
@@ -723,7 +723,7 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
           <span class="card-tag">Innovation</span>
           <h3>Smart Farming</h3>
           <p>Discover precision agriculture, sensors, automation and modern farm technology.</p>
-          <a href="#about" class="card-link">Explore Topic →</a>
+          <a href="machinery.html" class="card-link">Open Smart Farming →</a>
         </div>
       </article>
 
@@ -734,7 +734,7 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
           <span class="card-tag">Future Technology</span>
           <h3>AI in Agriculture</h3>
           <p>Explore artificial intelligence, agricultural data and emerging digital solutions.</p>
-          <a href="#about" class="card-link">Explore Topic →</a>
+          <a href="ai-assistant.html" class="card-link">Open AI Assistant →</a>
         </div>
       </article>
 
@@ -929,6 +929,12 @@ function searchTopics() {
 
   document.getElementById("noResults").style.display =
     visible === 0 ? "block" : "none";
+
+  const directorySearch = document.getElementById("resourceSearch");
+  if (directorySearch) {
+    directorySearch.value = query;
+    searchResources();
+  }
 }
 
 document.getElementById("searchInput")
