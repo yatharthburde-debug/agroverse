@@ -138,6 +138,7 @@ footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:
 <label>Total cultivation cost (₹)</label><input type="number" id="farmCost" min="0" step="any" placeholder="Example: 40000">
 <button onclick="profitCalc()">Calculate</button><div class="result" id="profitResult"></div>
 
+</section>
 <section class="card">
 <h2>💧 Soil Moisture Calculator</h2>
 <p>Calculate soil moisture from wet and oven-dry soil weights. Enter net soil weights after subtracting the empty container weight.</p>
@@ -149,6 +150,19 @@ footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:
 <div class="result" id="soilMoistureResult"></div>
 <p><small>Drying should be performed using an appropriate supervised laboratory method. Do not heat soil at home or use an open flame.</small></p>
 </section>
+<section class="card">
+<h2>🌱 Field Plant-Stand Calculator</h2>
+<p>Estimate the plant population per hectare from a measured sample area. Compare it with your own target population to calculate stand percentage.</p>
+<label>Sample area (square metres)</label>
+<input type="number" id="standArea" min="0" step="any" placeholder="Example: 10">
+<label>Live plants counted in sample</label>
+<input type="number" id="standCount" min="0" step="1" placeholder="Example: 85">
+<label>Target population (plants per hectare, optional)</label>
+<input type="number" id="standTarget" min="0" step="1" placeholder="Example: 90000">
+<button onclick="standCalc()">Calculate</button>
+<div class="result" id="standResult"></div>
+</section>
+
 </div>
 
 <div class="note">
@@ -223,6 +237,17 @@ function soilMoistureCalc(){
  const dryBasis=(water/dry)*100;
  const wetBasis=(water/wet)*100;
  show("soilMoistureResult","Water lost: "+water.toFixed(2)+" g<br>Moisture (dry-weight basis): "+dryBasis.toFixed(2)+"%<br>Moisture (wet-weight basis): "+wetBasis.toFixed(2)+"%");
+}
+function standCalc(){
+ const area=get("standArea"),count=get("standCount"),target=Number(document.getElementById("standTarget").value);
+ if(!Number.isFinite(area)||area<=0||!Number.isInteger(count)||count<0)return show("standResult","Enter a positive sample area and a whole-number plant count.");
+ const population=(count/area)*10000;
+ let message="Estimated live plant population: "+Math.round(population).toLocaleString("en-IN")+" plants per hectare.";
+ if(document.getElementById("standTarget").value.trim()!==""){
+   if(!Number.isFinite(target)||target<=0)return show("standResult","Target population must be a positive number.");
+   message+="<br>Compared with your target: "+(population/target*100).toFixed(1)+"% of target.";
+ }
+ show("standResult",message+" Sample several representative places in the field and avoid unusual field edges.");
 }
 function profitCalc(){
  const qty=get("harvestQty"),price=get("salePrice"),cost=get("farmCost");
