@@ -75,6 +75,20 @@ function sign(textLabel,x,z,color=0x123b49){
 }
 sign('NOVA CITY',0,38);sign('OLD TOWN',105,105,0x59402b);sign('GREEN VALLEY',-155,105,0x244b32);sign('INDUSTRIAL ZONE',155,-155,0x39434b);
 
+// Green Valley agricultural expansion: crop rows, irrigation and an original tractor prop.
+const farmGroup=new THREE.Group();farmGroup.position.set(-285,0,260);scene.add(farmGroup);
+const soilMat=new THREE.MeshStandardMaterial({color:0x765536,roughness:1});
+const cropMat=new THREE.MeshStandardMaterial({color:0x5f9b43,roughness:1});
+const waterMat=new THREE.MeshStandardMaterial({color:0x3f9eb1,roughness:.25,metalness:.1});
+box(farmGroup,0,-.04,0,150,.12,118,soilMat,false);
+for(let row=-5;row<=5;row++){const z=row*9;box(farmGroup,0,.035,z,132,.05,.32,new THREE.MeshStandardMaterial({color:0x9a7548}),false);for(let x=-62;x<=62;x+=5){const crop=new THREE.Group();const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.06,.75,5),cropMat);stem.position.y=.42;crop.add(stem);const leaf=new THREE.Mesh(new THREE.SphereGeometry(.22,6,5),cropMat);leaf.scale.set(1.6,.45,.7);leaf.position.y=.72;crop.add(leaf);crop.position.set(x,.04,z+(Math.random()-.5)*1.4);farmGroup.add(crop)}}
+box(farmGroup,0,.02,55,135,.08,2,waterMat,false);
+const tractor=new THREE.Group();const tractorGreen=new THREE.MeshStandardMaterial({color:0x3d873e,roughness:.55});const tractorYellow=new THREE.MeshStandardMaterial({color:0xe4bd3f,roughness:.6});
+box(tractor,0,.85,0,1.7,.8,2.7,tractorGreen);box(tractor,0,1.55,-.35,1.25,.9,1.3,mats.glass);box(tractor,0,1.28,1.15,1.5,.18,.55,tractorYellow);
+for(const x of [-.95,.95]){for(const z of [-.8,.85]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(z>0?.55:.38,z>0?.55:.38,.28,16),wheelMat);wheel.rotation.z=Math.PI/2;wheel.position.set(x,z>0?.58:.42,z);tractor.add(wheel)}}
+tractor.position.set(-320,.02,290);tractor.rotation.y=-.3;scene.add(tractor);
+const barnMat=new THREE.MeshStandardMaterial({color:0x9b5537,roughness:1});box(farmGroup,48,3,-42,14,6,12,barnMat);
+sign('GREEN VALLEY FARMS',-285,195,0x244b32);
 let clock=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;clock+=dt;
 const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stickY;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stickX;
 if(driving){const accel=(gas||keys.KeyW||keys.ArrowUp?1:0)-(brake||keys.KeyS||keys.ArrowDown?1:0);speed+=accel*18*dt;speed*=Math.pow(.985,dt*60);speed=Math.max(-13,Math.min(48,speed));const steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)+stickX;heading+=steer*dt*(.9+Math.abs(speed)*.035)*Math.sign(speed||1);car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);document.querySelector('#mode').textContent='DRIVING'}else{const mag=Math.min(1,Math.hypot(forward,side));if(mag>.03){walkHeading=Math.atan2(side,forward)+camYaw;const v=(run||keys.ShiftLeft?8:4.2)*dt;player.position.x+=Math.sin(walkHeading)*v*mag;player.position.z+=Math.cos(walkHeading)*v*mag;player.rotation.y=walkHeading;legs.forEach((l,i)=>l.rotation.x=Math.sin(clock*10+i*Math.PI)*.55*mag)}document.querySelector('#mode').textContent='ON FOOT'}
