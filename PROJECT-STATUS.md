@@ -7,7 +7,7 @@ This file records what is present in the repository and what still needs an exte
 ## Completed in the website
 
 - [x] Premium green-and-white static website structure and responsive page layouts.
-- [x] Home resource directory links to all 21 other HTML pages.
+- [x] Home resource directory links to all 22 other HTML pages.
 - [x] Global Crop Library with 71 crop entries, search and category filters.
 - [x] Bharat Agri Lab with an India crop explorer (51 entries), gravimetric soil-moisture calculator, low-cost farming ideas and an introductory Indian agriculture heritage section.
 - [x] Organic Farming Lab with crop-specific learning priorities, including turmeric, and safer integrated crop-protection guidance.
@@ -31,7 +31,7 @@ This file records what is present in the repository and what still needs an exte
 - [x] **Marketplace catalogue:** Search and category filtering work. Seller accounts, verified live listings and checkout require the final production setup below.
 - [x] **Local Farm Dashboard:** A device-only farm diary, income/expense summary, CSV export and JSON backup/restore are available. This is not a secure account or cloud sync.
 - [x] **Static QA pass:** Checked all 23 HTML pages for manifest/service-worker setup and balanced section tags; checked internal page links and the home resource directory. External API uptime, accessibility with assistive technology and real-device rendering still need final human testing.
-- [ ] **One final production activation & device test:** An authorized adult must provision and approve the backend services (live AI, shared community, marketplace and secure accounts). Then verify installation, updates, offline navigation and live pages on supported devices before calling AGROVERSE fully launched.
+- [ ] **One final production activation & device test:** An authorized adult must provision and approve the backend services (live AI, shared community, marketplace, Firebase account activation and payment/checkout if later approved). Then verify installation, updates, offline navigation and live pages on supported devices before calling AGROVERSE fully launched.
 
 ## Important safety and accuracy rules
 
