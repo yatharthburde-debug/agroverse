@@ -57,9 +57,24 @@ export default {
       return json({ error: "AI binding is not configured. Check the Worker AI binding." }, 503);
     }
 
+    const declaredLength = Number(request.headers.get("Content-Length") || 0);
+    if (declaredLength > 20000) {
+      return json({ error: "Request is too large. Please shorten the conversation and try again." }, 413);
+    }
+
+    let rawBody;
+    try {
+      rawBody = await request.text();
+    } catch {
+      return json({ error: "Request body could not be read." }, 400);
+    }
+    if (rawBody.length > 20000) {
+      return json({ error: "Request is too large. Please shorten the conversation and try again." }, 413);
+    }
+
     let body;
     try {
-      body = await request.json();
+      body = JSON.parse(rawBody);
     } catch {
       return json({ error: "Request must contain valid JSON." }, 400);
     }
