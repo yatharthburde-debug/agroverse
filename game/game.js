@@ -33,6 +33,48 @@ let pointerDown=false,px=0,py=0;renderer.domElement.addEventListener('pointerdow
 addEventListener('wheel',e=>camDist=Math.max(4,Math.min(18,camDist+e.deltaY*.01)),{passive:true});
 const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');let stickId=null;stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(stickId);moveStick(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===stickId)moveStick(e)});function moveStick(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.min(42,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);stickX=Math.cos(a)*len/42;stickY=Math.sin(a)*len/42;nub.style.left='calc(50% + '+stickX*35+'px)';nub.style.top='calc(50% + '+stickY*35+'px)'}function resetStick(){stickId=null;stickX=stickY=0;nub.style.left='50%';nub.style.top='50%'}stick.addEventListener('pointerup',resetStick);stick.addEventListener('pointercancel',resetStick);
 function hold(id,fn){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();fn(true)});['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,()=>fn(false)))}hold('gas',v=>gas=v);hold('brake',v=>brake=v);hold('run',v=>run=v);document.querySelector('#enter').addEventListener('click',toggleVehicle);
+
+// Living city layer: lightweight pedestrian and traffic simulation.
+const npcMat = new THREE.MeshStandardMaterial({color:0xd7b18b,roughness:.9});
+const npcShirts = [0x347b8b,0xc66b42,0x67804c,0x8a6d9f,0xd0b75f].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.9}));
+const pedestrians=[];
+for(let i=0;i<24;i++){
+  const npc=new THREE.Group();
+  const torsoNpc=new THREE.Mesh(new THREE.CapsuleGeometry(.25,.48,4,8),npcShirts[i%npcShirts.length]);torsoNpc.position.y=1.02;npc.add(torsoNpc);
+  const headNpc=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),npcMat);headNpc.position.y=1.62;npc.add(headNpc);
+  const side=i%2?1:-1, lane=Math.floor(i/2)%8, roadIndex=(lane-4)*52;
+  npc.position.set(roadIndex+side*11,0,(Math.floor(i/16)*2-1)*((i*37)%420));
+  npc.userData={axis:i%3===0?'x':'z',direction:i%2?1:-1,phase:i*.7};
+  scene.add(npc);pedestrians.push(npc);
+}
+const traffic=[];
+const trafficColors=[0xe8e8e2,0xc94e3c,0x263c56,0xd5ad42,0x4e8a75,0x25282d];
+for(let i=0;i<12;i++){
+  const vehicle=new THREE.Group();
+  const paint=new THREE.MeshStandardMaterial({color:trafficColors[i%trafficColors.length],metalness:.35,roughness:.45});
+  box(vehicle,0,.62,0,1.85,.65,3.5,paint);
+  box(vehicle,0,1.12,-.2,1.5,.55,1.65,mats.glass);
+  const trafficWheelMat=new THREE.MeshStandardMaterial({color:0x111820});
+  for(const x of [-.94,.94])for(const z of [-1.1,1.1]){
+    const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.18,12),trafficWheelMat);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.3,z);vehicle.add(wheel);
+  }
+  const lane=(i%5-2)*52, direction=i%2?1:-1;
+  vehicle.position.set(lane+ (i%3===0?3:-3),0,(i*71)%850-425);
+  vehicle.rotation.y=direction>0?0:Math.PI;
+  vehicle.userData={direction,lane,speed:7+(i%4)*2};
+  scene.add(vehicle);traffic.push(vehicle);
+}
+// Original district signboards identify areas of the expanding fictional Indian-inspired map.
+function sign(textLabel,x,z,color=0x123b49){
+  const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');
+  ctx.fillStyle='#'+color.toString(16).padStart(6,'0');ctx.fillRect(0,0,512,128);
+  ctx.strokeStyle='#70eaff';ctx.lineWidth=5;ctx.strokeRect(4,4,504,120);
+  ctx.fillStyle='#ffffff';ctx.font='bold 42px Arial';ctx.textAlign='center';ctx.fillText(textLabel,256,80);
+  const texture=new THREE.CanvasTexture(c);const board=new THREE.Mesh(new THREE.PlaneGeometry(12,3),new THREE.MeshBasicMaterial({map:texture,transparent:true,side:THREE.DoubleSide}));
+  board.position.set(x,5,z);scene.add(board);return board;
+}
+sign('NOVA CITY',0,38);sign('OLD TOWN',105,105,0x59402b);sign('GREEN VALLEY',-155,105,0x244b32);sign('INDUSTRIAL ZONE',155,-155,0x39434b);
+
 let clock=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;clock+=dt;
 const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stickY;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stickX;
 if(driving){const accel=(gas||keys.KeyW||keys.ArrowUp?1:0)-(brake||keys.KeyS||keys.ArrowDown?1:0);speed+=accel*18*dt;speed*=Math.pow(.985,dt*60);speed=Math.max(-13,Math.min(48,speed));const steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)+stickX;heading+=steer*dt*(.9+Math.abs(speed)*.035)*Math.sign(speed||1);car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);document.querySelector('#mode').textContent='DRIVING'}else{const mag=Math.min(1,Math.hypot(forward,side));if(mag>.03){walkHeading=Math.atan2(side,forward)+camYaw;const v=(run||keys.ShiftLeft?8:4.2)*dt;player.position.x+=Math.sin(walkHeading)*v*mag;player.position.z+=Math.cos(walkHeading)*v*mag;player.rotation.y=walkHeading;legs.forEach((l,i)=>l.rotation.x=Math.sin(clock*10+i*Math.PI)*.55*mag)}document.querySelector('#mode').textContent='ON FOOT'}
