@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d2b">
+<meta name="description" content="Bharat Agri Lab by AGROVERSE: soil moisture calculator, India crop explorer, low-cost farming jugaad and agriculture heritage.">
+<title>Bharat Agri Lab | AGROVERSE</title>
+<style>
+:root{--g:#176b3a;--d:#103d28;--p:#f3f8f2;--m:#68796d;--b:#dfe9df}*{box-sizing:border-box}body{margin:0;font:16px/1.6 Arial,sans-serif;color:#20372a;background:#fff}a{color:var(--g)}header{background:#fff;border-bottom:1px solid var(--b);padding:15px 5%;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}.logo{font-weight:900;font-size:23px;color:var(--d);text-decoration:none}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px;font-weight:700}.hero{background:linear-gradient(120deg,#103d28,#267a45);color:white;padding:65px 5%}.hero div,.wrap{max-width:1120px;margin:auto}.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:8px 0}.hero p{max-width:760px;color:#e0eee3}.tag{letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:800;color:#b9e6a5}.wrap{padding:38px 18px}.intro{max-width:800px;color:var(--m)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}.card{border:1px solid var(--b);border-radius:15px;padding:22px;background:#fff;box-shadow:0 8px 24px #123d2809}.card h2,.card h3{color:var(--d);margin-top:0}.section-title{margin:10px 0 5px;color:var(--d);font-size:30px}.muted{color:var(--m);font-size:14px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-weight:700;font-size:14px}.field input,.field select{width:100%;padding:12px;border:1px solid #cbd9ce;border-radius:9px;font:inherit}.btn{background:var(--g);color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer}.result{background:#edf7ed;border-left:4px solid var(--g);padding:14px;border-radius:8px;margin-top:14px;min-height:50px}.notice{background:#fff6df;border-left:4px solid #d6a43b;padding:13px;border-radius:8px;margin-top:14px;font-size:14px}.pill{display:inline-block;background:#eaf5eb;color:var(--g);padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700;margin:3px}.crop{border:1px solid var(--b);padding:15px;border-radius:12px}.crop h3{margin:4px 0}.crop p{font-size:14px;margin:7px 0;color:#53665a}.filters{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:18px 0}.filters input,.filters select{padding:12px;border:1px solid #cbd9ce;border-radius:9px;font:inherit;width:100%}.history li,.jugaad li{margin:10px 0}.credit{background:#103d28;color:white;padding:28px 5%;text-align:center}.credit p{color:#d7e8da;margin:6px}footer{background:#092b1b;color:#d7e8da;padding:24px 5%;text-align:center;font-size:13px}@media(max-width:600px){header{position:static}.filters{grid-template-columns:1fr}.wrap{padding:28px 15px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">🌱 AGROVERSE</a><nav><a href="index.html">Home</a><a href="crops.html">Crop Library</a><a href="soil-health.html">Soil Health</a><a href="ai-assistant.html">AI Assistant</a></nav></header>
+<section class="hero"><div><span class="tag">Science • India • Local Wisdom</span><h1>Bharat Agri Lab</h1><p>A practical learning lab for Indian agriculture: calculate soil moisture, explore crops from different regions, learn low-cost farming adaptations and discover India's agricultural heritage.</p><span class="pill">Made for learners and farmers across India</span></div></section>
+<main>
+<section class="wrap" id="soil"><span class="tag">01 / Soil science calculator</span><h2 class="section-title">Soil Moisture by Weight</h2><p class="intro">Weigh the same soil sample when moist and after it has been properly dried. The calculator estimates gravimetric soil moisture on a dry-weight basis.</p>
+<div class="grid">
+<div class="card"><h3>Enter sample weights</h3>
+<div class="field"><label for="wet">Moist soil weight (grams)</label><input id="wet" type="number" min="0" step="any" placeholder="Example: 120"></div>
+<div class="field"><label for="dry">Dried soil weight (grams)</label><input id="dry" type="number" min="0" step="any" placeholder="Example: 100"></div>
+<button class="btn" id="calc">Calculate moisture</button><div class="result" id="moistureResult" aria-live="polite">Your result will appear here.</div></div>
+<div class="card"><h3>Formula used</h3><p><strong>Soil moisture (%) = [(Moist weight − Dry weight) ÷ Dry weight] × 100</strong></p><p class="muted">Example: moist soil = 120 g; dry soil = 100 g. Water lost = 20 g. Moisture = (20 ÷ 100) × 100 = 20%.</p><div class="notice"><strong>Important:</strong> This gives gravimetric moisture content, not a direct irrigation instruction. A standard lab method dries soil to constant mass in a controlled oven (commonly around 105°C). Heating and lab drying should only be done in a properly equipped supervised laboratory. Do not heat soil at home or use an open flame. For field decisions, soil type, root depth, crop stage and field capacity also matter.</div></div>
+</div>
+</section>
+<section class="wrap" id="crops" style="background:#f6faf5;max-width:none"><div style="max-width:1120px;margin:auto"><span class="tag">02 / Crop diversity of India</span><h2 class="section-title">India Crop Explorer</h2><p class="intro">Explore crops grown in different Indian agro-climatic regions. A crop grown less commonly in your area may sometimes be trialled, but success depends on climate, season, water, soil, variety and local pest pressure.</p>
+<div class="filters"><input id="cropSearch" type="search" placeholder="Search crop or use (e.g. millets, spice, fibre)"><select id="regionFilter"><option value="all">All regions</option><option>Himalayan & North</option><option>Indo-Gangetic Plains</option><option>Western & Arid</option><option>Central & Deccan</option><option>Eastern & North-East</option><option>Coastal & Islands</option></select></div><div class="grid" id="cropGrid"></div><p class="muted" id="cropCount" aria-live="polite"></p>
+<div class="notice"><strong>Trying a crop outside its usual region?</strong> Start with a small learning plot, check local seasonal temperature and day length, confirm water availability and drainage, choose a suitable variety, and keep records. Compare results before expanding. Some crops need special altitude, chilling, humidity or photoperiod conditions and may not be practical everywhere. Ask the nearest KVK or agricultural university before investing.</div>
+</div></section>
+<section class="wrap" id="jugaad"><span class="tag">03 / Desi Jugaad & local knowledge</span><h2 class="section-title">Low-cost Farming Ideas</h2><p class="intro">A place for practical, locally adaptable ideas—especially when farmers cannot easily access expensive equipment. Jugaad should be tested safely, measured and improved, not treated as a guaranteed solution.</p>
+<div class="grid">
+<div class="card"><h3>🌾 Mulch from local biomass</h3><p>Use clean, suitable crop residues as surface mulch where appropriate. It can reduce direct soil evaporation and help protect the soil surface. Keep diseased residues out of the mulch system.</p></div>
+<div class="card"><h3>💧 Rainwater planning</h3><p>Map where rainwater flows, identify safe storage or infiltration opportunities and protect soil from runoff. Design depends on slope, soil and local water rules.</p></div>
+<div class="card"><h3>🌱 Seedling shade corner</h3><p>Create a simple ventilated nursery shade using locally available reusable materials. Avoid blocking airflow or making the nursery too dark.</p></div>
+<div class="card"><h3>♻️ Composting with records</h3><p>Separate biodegradable farm residues and maintain a managed compost process. Record ingredients, moisture and maturity; do not apply unfinished or contaminated material to crops.</p></div>
+<div class="card"><h3>🧪 Low-cost observation kit</h3><p>Keep a notebook, measuring tape, clean sample bags, labels and a basic weighing scale. Consistent records can make farm experiments more useful.</p></div>
+<div class="card"><h3>🛠️ Repair, reuse, adapt</h3><p>Document safe repairs and adaptations for non-powered tools, storage and nursery equipment. Any electrical or powered-machine modification needs a qualified adult or technician.</p></div>
+</div>
+<h3 style="margin-top:30px;color:#103d28">How every community idea will be documented</h3><p>Problem → local material → method → estimated cost → safety check → small trial → observations → result → limits. AGROVERSE will label farmer experiences separately from scientifically validated recommendations.</p>
+</section>
+<section class="wrap history" style="background:#f6faf5;max-width:none"><div style="max-width:1120px;margin:auto"><span class="tag">04 / Agriculture heritage</span><h2 class="section-title">India's Farming Story</h2><p class="intro">Agriculture in India is a long story of local adaptation, water management, crop diversity, knowledge exchange and scientific change.</p><ul>
+<li><strong>Ancient and early historic communities:</strong> farming systems developed around local rainfall, rivers, soils, seeds and seasonal knowledge.</li>
+<li><strong>Traditional water wisdom:</strong> tanks, stepwells, johads, ahar-pyne channels, kuhls and other regional systems show how communities adapted water management to local landscapes.</li>
+<li><strong>Regional crop traditions:</strong> millets, pulses, rice, wheat, oilseeds, spices, fruits and fibre crops became part of different food and farming cultures.</li>
+<li><strong>Colonial period:</strong> land-revenue policies, commercial cropping and changes in trade affected many rural farming communities.</li>
+<li><strong>Post-independence science:</strong> agricultural universities, research institutions, irrigation development and improved varieties changed production systems.</li>
+<li><strong>Green Revolution era:</strong> improved wheat and rice production strengthened food security in important regions, while also raising long-term questions about water, soil and input use.</li>
+<li><strong>Today's transition:</strong> climate resilience, soil health, biodiversity, digital tools, precision farming and farmer-led innovation are important areas of learning.</li>
+</ul><p class="muted">This is an introductory timeline, not a complete history. Future editions will add state-wise traditions, named innovators, primary sources and references.</p></div></section>
+<section class="wrap"><span class="tag">05 / How we learn</span><h2 class="section-title">AGROVERSE Research Promise</h2><div class="grid"><div class="card"><h3>Evidence first</h3><p>Show the source, date and region behind technical recommendations. Separate verified research from ideas that still need testing.</p></div><div class="card"><h3>India-wide, not one-state only</h3><p>Build crop and practice information for all Indian states and agro-climatic zones, then expand carefully with reliable references.</p></div><div class="card"><h3>Affordable knowledge</h3><p>Explain practical alternatives for low-resource situations without promising that one workaround fits every farm.</p></div></div></section>
+</main>
+<section class="credit"><strong>AGROVERSE</strong><p>Concept, learning vision and project initiative by</p><h2 style="margin:5px 0">Aryan Dattaji Burde</h2><p>Science student • Agriculture learner • Young project creator</p><p style="font-size:12px">A student-led learning project. Content is educational and should be checked against local expert guidance before farm use.</p></section>
+<footer>© 2026 AGROVERSE · Bharat Agri Lab · Learn • Experiment • Grow</footer>
+<script>
+const crops=[
+["Rice","Eastern & North-East","Food grain","Warm, humid growing season; water management and suitable variety are important."],
+["Wheat","Indo-Gangetic Plains","Food grain","Cooler growing period; sowing window and heat near maturity matter."],
+["Maize","Central & Deccan","Cereal","Adaptable crop; rainfall timing, drainage and variety selection matter."],
+["Pearl millet (Bajra)","Western & Arid","Millet","Known for adaptation to hot, dry conditions; avoid waterlogging."],
+["Finger millet (Ragi)","Central & Deccan","Millet","Important in parts of southern and central India; variety and rainfall matter."],
+["Sorghum (Jowar)","Central & Deccan","Millet","Rainfed and post-rainy systems exist; soil moisture at sowing is important."],
+["Barley","Himalayan & North","Cereal","Cool-season crop; local winter length and variety suitability matter."],
+["Chickpea (Chana)","Central & Deccan","Pulse","Often grown in post-rainy season; drainage and residual soil moisture matter."],
+["Pigeon pea (Tur)","Central & Deccan","Pulse","Long-duration varieties need a suitable growing season and drainage."],
+["Lentil (Masoor)","Indo-Gangetic Plains","Pulse","Cool-season pulse; avoid excess water and choose locally suitable varieties."],
+["Green gram (Moong)","Western & Arid","Pulse","Short-duration options exist; heat and rainfall timing affect success."],
+["Black gram (Urad)","Eastern & North-East","Pulse","Warm-season pulse; drainage and disease management are important."],
+["Mustard","Indo-Gangetic Plains","Oilseed","Cool-season oilseed; timely sowing and balanced nutrition matter."],
+["Groundnut","Western & Arid","Oilseed","Loose, well-drained soil helps pegging and pod development."],
+["Sesame (Til)","Western & Arid","Oilseed","Sensitive to waterlogging; suitable rainfall timing is important."],
+["Soybean","Central & Deccan","Oilseed","Warm rainy-season crop; drainage and timely sowing matter."],
+["Cotton","Central & Deccan","Fibre","Long warm season; soil depth, drainage and pest monitoring matter."],
+["Jute","Eastern & North-East","Fibre","Warm humid conditions support traditional jute-growing areas."],
+["Sugarcane","Central & Deccan","Cash crop","Long-duration, water-demanding crop; assess reliable water availability first."],
+["Tea","Eastern & North-East","Plantation","Needs suitable humid climate, rainfall and often specific elevation/soil conditions."],
+["Coffee","Coastal & Islands","Plantation","Suitable microclimate, shade and rainfall pattern are important."],
+["Coconut","Coastal & Islands","Horticulture","Warm humid coastal conditions are favourable; water and wind exposure matter."],
+["Arecanut","Coastal & Islands","Horticulture","Humid conditions and reliable water are important."],
+["Apple","Himalayan & North","Fruit","Many cultivars need winter chilling; lowland suitability is limited."],
+["Mango","Western & Arid","Fruit","Warm climate crop with region-specific flowering and fruiting patterns."],
+["Banana","Coastal & Islands","Fruit","Warm conditions and steady moisture with good drainage are important."],
+["Pineapple","Eastern & North-East","Fruit","Warm humid conditions and well-drained soil are useful."],
+["Turmeric","Central & Deccan","Spice","Warm growing season, moisture and loose well-drained soil are important."],
+["Ginger","Eastern & North-East","Spice","Warm humid conditions, shade management and drainage matter."],
+["Saffron","Himalayan & North","High-value spice","Highly specific cool-season and elevation requirements; not a general-purpose crop."],
+["Black pepper","Coastal & Islands","Spice","Humid tropical conditions and support trees are commonly used."]
+];
+const grid=document.getElementById("cropGrid"),search=document.getElementById("cropSearch"),region=document.getElementById("regionFilter");
+function renderCrops(){const q=search.value.toLowerCase().trim(),r=region.value;const found=crops.filter(c=>(r==="all"||c[1]===r)&&c.join(" ").toLowerCase().includes(q));grid.innerHTML=found.map(c=>'<article class="crop"><span class="pill">'+c[1]+'</span><h3>'+c[0]+'</h3><span class="muted">'+c[2]+'</span><p>'+c[3]+'</p></article>').join("");document.getElementById("cropCount").textContent=found.length+" crops shown from the starter India-wide learning catalogue."}
+search.addEventListener("input",renderCrops);region.addEventListener("change",renderCrops);renderCrops();
+document.getElementById("calc").addEventListener("click",()=>{const wet=Number(document.getElementById("wet").value),dry=Number(document.getElementById("dry").value),out=document.getElementById("moistureResult");if(!Number.isFinite(wet)||!Number.isFinite(dry)||wet<=0||dry<=0){out.textContent="Enter positive weights in grams.";return}if(wet<dry){out.textContent="Moist soil weight cannot be less than dried soil weight. Check your readings.";return}const water=wet-dry,pct=water/dry*100;out.innerHTML="<strong>Estimated gravimetric moisture: "+pct.toFixed(2)+"%</strong><br>Water lost: "+water.toFixed(2)+" g<br>Dry soil: "+dry.toFixed(2)+" g";});
+</script>
+</body></html>
