@@ -105,6 +105,10 @@ Ask about crops grown anywhere in the world, soils, irrigation, pests, diseases,
 <script>
 const messages = document.getElementById("messages");
 const input = document.getElementById("question");
+const sendButton = document.getElementById("send");
+// Set this to the deployed Worker URL after the backend is deployed.
+const AI_API_URL = ""; 
+const chatHistory = [];
 
 function addMessage(text, type){
   const div = document.createElement("div");
@@ -112,6 +116,7 @@ function addMessage(text, type){
   div.textContent = text;
   messages.appendChild(div);
   messages.scrollTop = messages.scrollHeight;
+  return div;
 }
 
 const agricultureKnowledge = [
@@ -229,15 +234,43 @@ function getAnswer(question){
     (context.length ? "\n\n" + context.join("\n\n") : "") +
     "\n\n🌍 GLOBAL GUIDANCE: This is an offline educational knowledge base, not a live AI diagnosis or real-time country database. Agricultural practices differ by location, climate, soil, variety and law. Confirm field decisions with your local agricultural extension service and current official guidance.";
 }
-function sendQuestion(){
+async function sendQuestion(){
   const question = input.value.trim();
-  if(!question) return;
+  if(!question || sendButton.disabled) return;
 
   addMessage(question, "user");
   input.value = "";
+  sendButton.disabled = true;
+  sendButton.textContent = "Thinking...";
+  const thinking = addMessage("Thinking...", "bot");
 
-  const answer = getAnswer(question);
-  addMessage(answer, "bot");
+  try {
+    if (AI_API_URL.trim()) {
+      chatHistory.push({ role: "user", content: question });
+      const response = await fetch(AI_API_URL.replace(/\\/$/, "") + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: chatHistory.slice(-8) })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.answer) {
+        throw new Error(data.error || "Live AI service could not answer.");
+      }
+      thinking.textContent = data.answer;
+      chatHistory.push({ role: "assistant", content: data.answer });
+      if (chatHistory.length > 8) chatHistory.splice(0, chatHistory.length - 8);
+    } else {
+      thinking.textContent = getAnswer(question) +
+        "\n\n⚙️ Live AI backend is prepared but not deployed yet. The assistant is using its offline knowledge until the backend URL is configured.";
+    }
+  } catch (error) {
+    thinking.textContent = "Live AI is currently unavailable. Showing the offline agriculture guide instead.\n\n" +
+      getAnswer(question) + "\n\nConnection note: " + error.message;
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "Send";
+    messages.scrollTop = messages.scrollHeight;
+  }
 }
 
 document.getElementById("send").addEventListener("click", sendQuestion);
