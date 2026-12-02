@@ -197,5 +197,6 @@ function filterLibrary(){
 search.addEventListener("input",filterLibrary);species.addEventListener("change",filterLibrary);filterLibrary();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("AGROVERSE offline support:",error)));}
 </script>
+<script src="./assets/quick-nav.js" defer></script>
 </body>
 </html>
