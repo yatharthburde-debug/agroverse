@@ -47,7 +47,8 @@ footer{text-align:center;background:#123d2b;color:white;padding:25px;margin-top:
 
 <section class="hero">
 <h1>Global Crop Library</h1>
-<p>Explore crop information, cultivation practices and farming knowledge.</p>
+<p>Explore crop information, cultivation practices and farming knowledge from across India.</p>
+<p style="max-width:850px;margin:12px auto 0;font-size:14px">Important: Crop entries are educational starting points, not a guarantee that every crop will succeed in every district. Check local climate, water, soil test, variety availability, market access and KVK or agriculture department advice before investing.</p>
 </section>
 
 <main class="container">
@@ -66,6 +67,7 @@ footer{text-align:center;background:#123d2b;color:white;padding:25px;margin-top:
 <button onclick="filterCrop('Plantation',this)">Plantation</button>
 </div>
 
+<p id="cropResultCount" aria-live="polite" style="margin:0 0 16px;color:#536358;font-weight:bold"></p>
 <div class="grid" id="cropGrid">
 
 <article class="card" data-category="Commercial">
@@ -237,6 +239,7 @@ function updateCrops(){
   card.style.display = show ? "block" : "none";
   if(show) visible++;
  });
+ document.getElementById("cropResultCount").textContent = `Showing ${visible} of ${cards.length} crops`;
  document.getElementById("noResults").style.display = visible ? "none" : "block";
 }
 
