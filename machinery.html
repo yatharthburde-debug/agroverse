@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agriculture Machinery Guide | AGROVERSE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f5;color:#26372b}
+header{background:#123d2b;color:white;padding:22px 7%}
+header h1{margin:0;color:#b9edc4}
+nav{display:flex;flex-wrap:wrap;gap:15px;margin-top:16px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:50px 7%;background:#e4f2e7}
+.hero h2{font-size:32px;color:#174d31;margin:0 0 12px}
+.hero p{max-width:750px;line-height:1.7;color:#53675a}
+.container{padding:35px 7%}
+.search{width:100%;padding:15px;border:1px solid #ccd9ce;border-radius:10px;font-size:16px;margin-bottom:20px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}
+.filters button{padding:10px 14px;border:1px solid #cbd9ce;border-radius:20px;background:white;color:#17623a;cursor:pointer}
+.filters button.active{background:#17623a;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:white;padding:23px;border-radius:14px;border:1px solid #e1e9e2}
+.card h3{color:#17623a;margin-top:0}
+.tag{display:inline-block;background:#e2f3e6;color:#17623a;padding:6px 10px;border-radius:20px;font-size:12px}
+.card p{line-height:1.6;color:#607064}
+.card details{margin-top:12px;color:#17623a;cursor:pointer}
+.card details p{color:#607064}
+.notice{background:#fff5dc;border-left:4px solid #d49b2e;padding:17px;border-radius:8px;line-height:1.6;margin-top:28px}
+footer{text-align:center;padding:25px;background:#123d2b;color:white}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AGROVERSE 🌱</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="crops.html">Crop Library</a>
+<a href="knowledge.html">Knowledge Center</a>
+<a href="tools.html">Farm Tools</a>
+<a href="weather.html">Weather</a>
+<a href="news.html">News</a>
+<a href="academy.html">Academy</a>
+<a href="schemes.html">Schemes</a>
+<a href="market-prices.html">Market Prices</a>
+<a href="machinery.html">Machinery</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Agriculture Equipment & Machinery</h2>
+<p>Explore modern agricultural machines, their uses, basic functions and the farm operations they support.</p>
+</section>
+
+<main class="container">
+<input class="search" id="search" placeholder="Search machinery or equipment...">
+
+<div class="filters">
+<button class="active" data-filter="all">All</button>
+<button data-filter="tractors">Tractors</button>
+<button data-filter="tillage">Tillage</button>
+<button data-filter="sowing">Sowing</button>
+<button data-filter="spraying">Spraying</button>
+<button data-filter="harvesting">Harvesting</button>
+<button data-filter="irrigation">Irrigation</button>
+</div>
+
+<div class="grid">
+
+<div class="card" data-category="tractors">
+<span class="tag">Tractors</span>
+<h3>Agricultural Tractor</h3>
+<p>A multipurpose power machine used for pulling and operating farm implements.</p>
+<details><summary>Learn more</summary><p>Tractors are used for field preparation, transport, sowing and operating compatible implements. Choose power and size according to land, soil and farm operations.</p></details>
+</div>
+
+<div class="card" data-category="tillage">
+<span class="tag">Tillage</span>
+<h3>Rotavator</h3>
+<p>A tractor-mounted implement used for soil preparation and breaking soil clods.</p>
+<details><summary>Learn more</summary><p>Rotavators use rotating blades to work the soil. Proper settings and suitable soil conditions help avoid excessive soil pulverization.</p></details>
+</div>
+
+<div class="card" data-category="tillage">
+<span class="tag">Tillage</span>
+<h3>Disc Plough</h3>
+<p>A soil-working implement with curved discs.</p>
+<details><summary>Learn more</summary><p>Disc ploughs are used for primary tillage in different soil conditions. Correct adjustment and tractor compatibility are important.</p></details>
+</div>
+
+<div class="card" data-category="tillage">
+<span class="tag">Tillage</span>
+<h3>Cultivator</h3>
+<p>An implement used for soil loosening and intercultural operations.</p>
+<details><summary>Learn more</summary><p>Cultivators can be used for seedbed preparation and weed control between crop rows, depending on their design.</p></details>
+</div>
+
+<div class="card" data-category="sowing">
+<span class="tag">Sowing</span>
+<h3>Seed Drill</h3>
+<p>Places seeds in rows at controlled spacing and depth.</p>
+<details><summary>Learn more</summary><p>Seed drills help achieve more uniform seed placement. Calibration should match crop seed size, target seed rate and row spacing.</p></details>
+</div>
+
+<div class="card" data-category="sowing">
+<span class="tag">Sowing</span>
+<h3>Zero Till Drill</h3>
+<p>A sowing machine designed to plant seeds with minimal soil disturbance.</p>
+<details><summary>Learn more</summary><p>Zero till drills can help establish crops without conventional full-field tillage. Residue and soil conditions affect machine performance.</p></details>
+</div>
+
+<div class="card" data-category="spraying">
+<span class="tag">Spraying</span>
+<h3>Knapsack Sprayer</h3>
+<p>A portable sprayer used for applying suitable crop protection or nutrient products.</p>
+<details><summary>Learn more</summary><p>Use the correct nozzle and follow the product label. Wear the recommended protective equipment and avoid spraying in unsuitable weather.</p></details>
+</div>
+
+<div class="card" data-category="spraying">
+<span class="tag">Spraying</span>
+<h3>Power Sprayer</h3>
+<p>A motor-powered sprayer used in orchards and other crop systems.</p>
+<details><summary>Learn more</summary><p>Power sprayers provide pressurized liquid application. Select suitable equipment for the crop canopy and follow safety instructions.</p></details>
+</div>
+
+<div class="card" data-category="harvesting">
+<span class="tag">Harvesting</span>
+<h3>Combine Harvester</h3>
+<p>A machine that combines reaping, threshing and grain separation.</p>
+<details><summary>Learn more</summary><p>Combine harvesters are used for crops such as wheat and rice. Settings should be adjusted for crop and field conditions to reduce grain losses.</p></details>
+</div>
+
+<div class="card" data-category="harvesting">
+<span class="tag">Harvesting</span>
+<h3>Reaper</h3>
+<p>A machine used to cut standing crops during harvest.</p>
+<details><summary>Learn more</summary><p>Reapers cut crops and arrange them for collection or further processing. Machine selection depends on crop and field layout.</p></details>
+</div>
+
+<div class="card" data-category="harvesting">
+<span class="tag">Harvesting</span>
+<h3>Thresher</h3>
+<p>Separates grains from harvested crop material.</p>
+<details><summary>Learn more</summary><p>Threshers are available for different crops. Correct machine settings help reduce grain breakage and losses.</p></details>
+</div>
+
+<div class="card" data-category="irrigation">
+<span class="tag">Irrigation</span>
+<h3>Drip Irrigation System</h3>
+<p>Delivers water near plant roots through emitters and pipes.</p>
+<details><summary>Learn more</summary><p>Drip systems can improve water application efficiency. Filtration, pressure management and periodic maintenance are important.</p></details>
+</div>
+
+<div class="card" data-category="irrigation">
+<span class="tag">Irrigation</span>
+<h3>Sprinkler System</h3>
+<p>Applies water through sprinklers that distribute droplets over crops.</p>
+<details><summary>Learn more</summary><p>Sprinklers can suit different crops and field shapes. Wind, pressure and spacing affect water distribution.</p></details>
+</div>
+
+<div class="card" data-category="irrigation">
+<span class="tag">Irrigation</span>
+<h3>Solar Water Pump</h3>
+<p>Uses solar energy to operate a water pumping system.</p>
+<details><summary>Learn more</summary><p>Solar pumps can support irrigation where suitable water sources and system capacity are available. Pump selection should consider water requirement and total pumping head.</p></details>
+</div>
+
+</div>
+
+<div class="notice">
+<strong>Machinery Safety:</strong><br>
+Read the operator manual, use protective equipment, keep guards in place and switch off machinery before maintenance. Only trained operators should use agricultural machinery.
+</div>
+</main>
+
+<footer>
+<p>© 2026 AGROVERSE | Modern Farming Technology 🌱</p>
+</footer>
+
+<script>
+const search=document.getElementById("search");
+const cards=document.querySelectorAll(".card");
+const buttons=document.querySelectorAll(".filters button");
+let selected="all";
+
+function filterCards(){
+ const term=search.value.toLowerCase();
+ cards.forEach(card=>{
+  const category=card.dataset.category;
+  const matchesCategory=selected==="all"||category===selected;
+  const matchesSearch=card.innerText.toLowerCase().includes(term);
+  card.style.display=matchesCategory&&matchesSearch?"block":"none";
+ });
+}
+search.addEventListener("input",filterCards);
+buttons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  selected=button.dataset.filter;
+  buttons.forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  filterCards();
+ });
+});
+</script>
+
+</body>
+</html>
