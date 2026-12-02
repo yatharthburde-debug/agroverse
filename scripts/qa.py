@@ -52,10 +52,51 @@ for page, parser in audits.items():
             if target_parser and unquote(parts.fragment) not in target_parser.ids:
                 errors.append(f"{page.name}: missing anchor '{parts.fragment}' in '{target.name}'")
 
+# Validate Firebase deployment configuration and required feed indexes.
+import json
+
+for config_name in ("firebase.json", "firestore.indexes.json", "manifest.json"):
+    config_path = ROOT / config_name
+    try:
+        json.loads(config_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append(f"{config_name}: invalid or unreadable JSON: {exc}")
+
+try:
+    firebase_config = json.loads((ROOT / "firebase.json").read_text(encoding="utf-8"))
+    if firebase_config.get("firestore", {}).get("rules") != "firestore.rules":
+        errors.append("firebase.json: Firestore rules deployment path is missing")
+    if firebase_config.get("firestore", {}).get("indexes") != "firestore.indexes.json":
+        errors.append("firebase.json: Firestore indexes deployment path is missing")
+    index_config = json.loads((ROOT / "firestore.indexes.json").read_text(encoding="utf-8"))
+    required_indexes = {"communityPosts", "marketListings"}
+    present_indexes = {
+        item.get("collectionGroup")
+        for item in index_config.get("indexes", [])
+        if any(field.get("fieldPath") == "status" for field in item.get("fields", []))
+        and any(field.get("fieldPath") == "createdAt" for field in item.get("fields", []))
+    }
+    missing_indexes = required_indexes - present_indexes
+    if missing_indexes:
+        errors.append("firestore.indexes.json: missing status/createdAt feed indexes for " + ", ".join(sorted(missing_indexes)))
+except Exception as exc:
+    errors.append(f"Firebase configuration audit failed: {exc}")
+
+rules_path = ROOT / "firestore.rules"
+try:
+    rules_text = rules_path.read_text(encoding="utf-8")
+    if "allow read, write: if true" in rules_text or "allow read,write:if true" in rules_text:
+        errors.append("firestore.rules: public unrestricted access rule detected")
+    for required in ("function owner(uid)", "function validProfile(data)", "function validFarmRecord(data)", "request.resource.data.diff(resource.data).affectedKeys().hasOnly"):
+        if required not in rules_text:
+            errors.append(f"firestore.rules: required security control missing: {required}")
+except Exception as exc:
+    errors.append(f"firestore.rules: unable to audit rules: {exc}")
+
 if errors:
     print("AGROVERSE QA failed:")
     for item in errors:
         print(" - " + item)
     sys.exit(1)
 
-print(f"AGROVERSE QA passed: {len(HTML_FILES)} HTML pages; no duplicate IDs or broken local links.")
+print(f"AGROVERSE QA passed: {len(HTML_FILES)} HTML pages, local links, JSON configs, Firestore indexes and baseline security controls.")
