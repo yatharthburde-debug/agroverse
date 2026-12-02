@@ -169,6 +169,59 @@ for(let i=0;i<24;i++){
   if(i%4===0){const h=4+(i%4);box(scene,x,h/2,z,9,h,9,new THREE.MeshStandardMaterial({color:townPalette[i%townPalette.length],roughness:.95}))}
 }
 
+
+// INDIA EXPANSION — Nagpur-inspired playable landmarks and neighborhood anchors.
+const indiaStone = new THREE.MeshStandardMaterial({color:0xb99a70,roughness:.94});
+const indiaWhite = new THREE.MeshStandardMaterial({color:0xe0d6c3,roughness:.88});
+const indiaAccent = new THREE.MeshStandardMaterial({color:0x9d5138,roughness:.85});
+const indiaGlass = new THREE.MeshStandardMaterial({color:0x477d8b,metalness:.2,roughness:.28});
+function indianBlock(label,x,z,w,d,h,wall=indiaStone){
+  const g=new THREE.Group();g.position.set(x,0,z);
+  box(g,0,h/2,0,w,h,d,wall);
+  box(g,0,h+.35,0,w+.8,.7,d+.8,indiaAccent,false);
+  box(g,0,2.1,d/2+.06,w*.26,3.8,.12,indiaGlass,false);
+  scene.add(g);sign(label,x,z+d/2+3,0x69452f);return g;
+}
+indianBlock('SITABULDI MARKET',-72,-62,28,20,12,indiaWhite);
+indianBlock('ZERO MILE PLAZA',-28,-88,22,18,19,indiaStone);
+indianBlock('DHARAMPETH',76,-70,30,22,16,indiaWhite);
+indianBlock('MIHAN BUSINESS PARK',190,-180,48,32,28,indiaGlass);
+indianBlock('SADAR BAZAAR',-120,72,34,24,11,indiaStone);
+indianBlock('CIVIL LINES',82,94,38,28,17,indiaWhite);
+// Futala-inspired lake, promenade and public garden.
+const lakeMat=new THREE.MeshStandardMaterial({color:0x368fa4,roughness:.22,metalness:.08});
+const lake=new THREE.Mesh(new THREE.CircleGeometry(43,48),lakeMat);lake.rotation.x=-Math.PI/2;lake.position.set(145,.015,105);scene.add(lake);
+const promenadeMat=new THREE.MeshStandardMaterial({color:0xd0c2a6,roughness:.9});
+for(let i=0;i<36;i++){const a=i/36*Math.PI*2;box(scene,145+Math.cos(a)*49,.12,105+Math.sin(a)*49,3,.22,3,promenadeMat,false)}
+sign('FUTALA LAKE PROMENADE',145,155,0x24566a);
+const gardenMat=new THREE.MeshStandardMaterial({color:0x376c43,roughness:1});
+for(let i=0;i<14;i++){const a=i/14*Math.PI*2;tree(-155+Math.cos(a)*32,-115+Math.sin(a)*25,.85)}
+sign('AMBAZARI GARDEN',-155,-145,0x285b3b);
+// Small Indian street-market stalls and auto-rickshaw props.
+const stallColors=[0xc65e38,0xd3a43f,0x477c67,0x547e9c];
+for(let i=0;i<8;i++){
+  const x=-95+(i%4)*12,z=18+Math.floor(i/4)*13;
+  box(scene,x,1.5,z,8,3,6,new THREE.MeshStandardMaterial({color:stallColors[i%stallColors.length],roughness:.85}));
+  box(scene,x,3.2,z,9,.35,7,indiaAccent,false);
+}
+function makeAuto(x,z,color){
+  const g=new THREE.Group(),paint=new THREE.MeshStandardMaterial({color,roughness:.65});
+  box(g,0,.62,0,1.55,.85,2.35,paint);
+  box(g,0,1.22,-.12,1.25,.55,1.25,indiaGlass);
+  const rubber=new THREE.MeshStandardMaterial({color:0x171a1c});
+  for(const wx of [-.78,.78])for(const wz of [-.72,.72]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.14,12),rubber);wh.rotation.z=Math.PI/2;wh.position.set(wx,.25,wz);g.add(wh)}
+  g.position.set(x,0,z);scene.add(g);return g;
+}
+makeAuto(-12,70,0xe1b52f);makeAuto(14,76,0x2f8b59);makeAuto(38,70,0xe1b52f);
+// Teleport is an in-prototype fast-travel/debug convenience, not a claim of a finished transit network.
+window.worldlineTravelTo=(x,z,label)=>{
+  const destination=new THREE.Vector3(x,0,z);
+  if(driving){car.position.copy(destination);speed=0}
+  else player.position.copy(destination);
+  camera.position.set(x,8,z-12);camera.lookAt(x,1,z);
+  notify('Arrived: '+label);
+};
+
 let clock=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;clock+=dt;
 const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stickY;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stickX;
 if(driving){const accel=(gas||keys.KeyW||keys.ArrowUp?1:0)-(brake||keys.KeyS||keys.ArrowDown?1:0);speed+=accel*18*dt;speed*=Math.pow(.985,dt*60);speed=Math.max(-13,Math.min(48,speed));const steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)+stickX;heading+=steer*dt*(.9+Math.abs(speed)*.035)*Math.sign(speed||1);car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);document.querySelector('#mode').textContent='DRIVING'}else{const mag=Math.min(1,Math.hypot(forward,side));if(mag>.03){walkHeading=Math.atan2(side,forward)+camYaw;const v=(run||keys.ShiftLeft?8:4.2)*dt;player.position.x+=Math.sin(walkHeading)*v*mag;player.position.z+=Math.cos(walkHeading)*v*mag;player.rotation.y=walkHeading;legs.forEach((l,i)=>l.rotation.x=Math.sin(clock*10+i*Math.PI)*.55*mag)}document.querySelector('#mode').textContent='ON FOOT'}
