@@ -26,6 +26,8 @@ jobs:
           node-version: "20"
       - name: Check website links and HTML IDs
         run: python scripts/qa.py
+      - name: Check inline JavaScript in website pages
+        run: python scripts/check_inline_js.py
       - name: Check Firebase Functions syntax
         run: node --check functions/index.js
       - name: Check Cloudflare Worker module syntax
