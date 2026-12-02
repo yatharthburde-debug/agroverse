@@ -33,7 +33,7 @@ cd ..
 npx firebase-tools deploy --only functions,firestore:rules
 ```
 
-The moderator console is `admin.html`. It does not grant moderator rights by itself. An authorized project owner must assign the `moderator: true` custom claim to selected staff using the protected Admin SDK script in `scripts/set-moderator.js`. Authenticate the owner machine with Application Default Credentials, keep service-account credentials outside this repository, and never paste them into chat. Example after securely configuring ADC: `node scripts/set-moderator.js FIREBASE_AUTH_UID`. Use `node scripts/set-moderator.js FIREBASE_AUTH_UID false` to remove moderator access. The user must sign out and sign in again after a claim change.
+The moderator console is `admin.html`. It does not grant moderator rights by itself. An authorized project owner must assign the `moderator: true` custom claim to selected staff using the protected Admin SDK script in `functions/set-moderator.js`. Authenticate the owner machine with Application Default Credentials, keep service-account credentials outside this repository, and never paste them into chat. Example after securely configuring ADC: `node functions/set-moderator.js FIREBASE_AUTH_UID`. Use `node functions/set-moderator.js FIREBASE_AUTH_UID false` to remove moderator access. The user must sign out and sign in again after a claim change.
 
 ## 6. Test before inviting users
 Use a test account and verify: sign up, email verification, login, logout, password reset, profile save, record add/list/delete, and that a second account cannot read or modify the first account's records. Check mobile and desktop. Do not use real farmer personal data until privacy, consent, data retention, deletion and support processes are ready.
