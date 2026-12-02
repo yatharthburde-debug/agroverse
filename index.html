@@ -564,6 +564,32 @@ footer {
     font-size: 29px;
   }
 }
+
+/* AGROVERSE responsive and accessibility refinements */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{min-width:320px;overflow-x:hidden;line-height:1.55}
+img,svg,video,iframe{max-width:100%}
+a,button,input,select,textarea{overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;max-width:100%}
+table{max-width:100%}
+pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:768px){
+  body{font-size:15px}
+  header{padding-left:5%!important;padding-right:5%!important}
+  nav{display:flex;flex-wrap:wrap;gap:10px!important}
+  .container,.content,.main,.hero,.section,.page-content{max-width:100%;padding-left:5%!important;padding-right:5%!important}
+  h1{font-size:clamp(25px,6vw,36px)}
+  h2{font-size:clamp(21px,5vw,29px)}
+  [class*="grid"],[class*="cards"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+}
+@media(max-width:480px){
+  nav a{font-size:13px}
+  button{max-width:100%;white-space:normal}
+  input,select,textarea{width:100%;min-width:0}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+}
+
 </style>
 </head>
 
