@@ -13,7 +13,7 @@ AGROVERSE is an agriculture learning and planning website built with HTML, CSS a
 - **Disease & Pest Library** — educational crop-health information and integrated management principles.
 - **Livestock & Animal Health** — educational cattle, buffalo, goat, sheep and poultry health topics, warning signs and prevention.
 - **Soil Health** — soil types, testing, nutrients, pH, organic matter and soil-care topics.
-- **Farm Tools** — seed-rate, fertilizer-quantity, irrigation-volume, yield, plant-spacing, land-area, rainfall, germination, farm-profit, soil-moisture, plant-stand and harvest-loss calculators.
+- **Farm Tools** — seed-rate, fertilizer-quantity, irrigation-volume, yield, plant-spacing, land-area, rainfall, germination, farm-profit, soil-moisture, plant-stand, harvest-loss and pest-scouting observation calculators.
 - **Bharat Agri Lab** — wet- and dry-weight soil-moisture calculations.
 - **Weather & Farming Calendar** — weather information and seasonal planning.
 - **Market Prices** — market-information display and links to official market resources.
