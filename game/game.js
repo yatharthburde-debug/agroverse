@@ -108,6 +108,67 @@ scene.add(group);sign(label,x,z+5.8,color);}
 storefront('CITY MARKET',22,22,0x27576a);storefront('AUTO SHOWROOM',38,22,0x6a3f30);
 storefront('FARM SUPPLIES',22,42,0x315b35);storefront('CITY BANK',38,42,0x33445e);
 storefront('POLICE STATION',-22,22,0x344d68);storefront('CITY COURT',-38,22,0x5a4a38);
+
+// Expanded WORLDLINE map: distinct city, coastal, airport, industrial and small-town regions.
+// All names and layouts are original; these are inspired by the scale and variety of open-world games.
+const regionSigns = [
+  ['MUMBAI COAST',-430,-410,0x14536b],
+  ['NAGPUR METRO',0,0,0x123b49],
+  ['SAONER TOWN',-420,330,0x59402b],
+  ['PORT AZURE',420,330,0x174c63],
+  ['SUNSET BEACH',420,-410,0x236b79],
+  ['DUSTY CREEK',-420,-120,0x6b512f],
+  ['SKYWAY AIRPORT',300,-300,0x34445f]
+];
+for(const [label,x,z,color] of regionSigns) sign(label,x,z,color);
+const waterMatWorld=new THREE.MeshStandardMaterial({color:0x287e9a,roughness:.28,metalness:.12});
+const sandMatWorld=new THREE.MeshStandardMaterial({color:0xc9b17c,roughness:1});
+const runwayMat=new THREE.MeshStandardMaterial({color:0x303940,roughness:.95});
+const markMat=new THREE.MeshBasicMaterial({color:0xe8e5d6});
+// Coastal waterfront and beach strip.
+box(scene,0,-.08,-535,1160,.12,90,waterMatWorld,false);
+box(scene,0,-.015,-478,1160,.08,26,sandMatWorld,false);
+for(let x=-500;x<=500;x+=42){box(scene,x,.1,-465,1.4,.12,5,new THREE.MeshStandardMaterial({color:0xe4d2a3}),false)}
+// Airport district with runway, taxi lane, terminal and control tower.
+box(scene,330,.015,-300,190,.1,32,runwayMat,false);
+for(let x=245;x<=415;x+=18)box(scene,x,.08,-300,8,.025,.35,markMat,false);
+box(scene,330,4,-270,76,8,20,shopWall);
+box(scene,330,15,-290,8,22,8,new THREE.MeshStandardMaterial({color:0x75858b,roughness:.7}));
+box(scene,330,27,-290,10,2,10,shopGlass);
+sign('INTERNATIONAL AIRPORT',330,-255,0x34445f);
+// Port and industrial estate: warehouses, cranes and container stacks.
+const portX=420,portZ=330;
+for(let i=0;i<5;i++){
+  const x=portX-55+i*27;
+  box(scene,x,5,portZ,22,10,24,new THREE.MeshStandardMaterial({color:[0x9b6847,0x657d86,0xb18a54][i%3],roughness:.85}));
+  for(let j=0;j<3;j++)box(scene,x-5+j*5,1.5,portZ+15,4,3,7,new THREE.MeshStandardMaterial({color:[0xb74e3c,0x3d7188,0xd0a64e][(i+j)%3]}));
+}
+for(let i=0;i<3;i++){const crane=new THREE.Group();box(crane,0,12,0,1.4,24,1.4,lampMat);box(crane,9,24,0,20,1.2,1.2,tractorYellow);box(crane,17,18,0,.8,12,.8,lampMat);crane.position.set(360+i*48,0,285);scene.add(crane)}
+// Saoner-style small town: compact homes, a bus stand and a local market square.
+const townPalette=[0xd1b18b,0xb96e4d,0x9ba77e,0xd6c9a7];
+for(let i=0;i<18;i++){
+  const x=-455+(i%6)*18,z=300+Math.floor(i/6)*24;
+  const h=5+(i%3)*1.5;
+  box(scene,x,h/2,z,13,h,12,new THREE.MeshStandardMaterial({color:townPalette[i%townPalette.length],roughness:.9}));
+  box(scene,x,h+1,z,14,1.2,13,new THREE.MeshStandardMaterial({color:i%2?0x884d37:0x5b5146}),false);
+  box(scene,x,h*.42,z+6.1,2.2,2.5,.16,shopGlass,false);
+}
+box(scene,-405,.08,385,52,.16,28,side,false);
+storefront('TOWN MARKET',-405,370,0x75502f);
+// A rural highway connects the regional hubs and small settlements.
+road(0,-440,22,300);road(0,440,22,300);
+for(let i=0;i<10;i++){
+  const x=-300+i*66;
+  box(scene,x,.08,-440,5,.08,2.2,new THREE.MeshStandardMaterial({color:0xe0d6b5}),false);
+}
+// Additional green belts and small roadside settlements make the world feel less like one endless grid.
+for(let i=0;i<24;i++){
+  const x=-470+(i*41)%940,z=-390+((i*67)%780);
+  if(Math.abs(x)<170&&Math.abs(z)<170)continue;
+  if(i%3===0)tree(x,z,1.1);
+  if(i%4===0){const h=4+(i%4);box(scene,x,h/2,z,9,h,9,new THREE.MeshStandardMaterial({color:townPalette[i%townPalette.length],roughness:.95}))}
+}
+
 let clock=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;clock+=dt;
 const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stickY;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stickX;
 if(driving){const accel=(gas||keys.KeyW||keys.ArrowUp?1:0)-(brake||keys.KeyS||keys.ArrowDown?1:0);speed+=accel*18*dt;speed*=Math.pow(.985,dt*60);speed=Math.max(-13,Math.min(48,speed));const steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)+stickX;heading+=steer*dt*(.9+Math.abs(speed)*.035)*Math.sign(speed||1);car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);document.querySelector('#mode').textContent='DRIVING'}else{const mag=Math.min(1,Math.hypot(forward,side));if(mag>.03){walkHeading=Math.atan2(side,forward)+camYaw;const v=(run||keys.ShiftLeft?8:4.2)*dt;player.position.x+=Math.sin(walkHeading)*v*mag;player.position.z+=Math.cos(walkHeading)*v*mag;player.rotation.y=walkHeading;legs.forEach((l,i)=>l.rotation.x=Math.sin(clock*10+i*Math.PI)*.55*mag)}document.querySelector('#mode').textContent='ON FOOT'}
@@ -134,7 +195,7 @@ scene.background.copy(daySky).lerp(nightSky,nightBlend);scene.fog.color.copy(sce
 lampGlow.emissiveIntensity=nightBlend*2.2;
 rain.visible=(Math.floor(clock/65)%3)===2;
 if(rain.visible){const arr=rainGeo.attributes.position.array;for(let i=0;i<300;i++){arr[i*3+1]-=24*dt;if(arr[i*3+1]<0){arr[i*3]=(Math.random()-.5)*180;arr[i*3+1]=45+Math.random()*15;arr[i*3+2]=(Math.random()-.5)*180}}rainGeo.attributes.position.needsUpdate=true}
-const distCity=Math.hypot(target.x,target.z);document.querySelector('#loc').textContent=distCity<150?'NOVA CITY':distCity<330?'OUTER DISTRICT':'GREEN VALLEY';document.querySelector('#task').textContent=driving?'Cruise through the districts. Explore at your own pace.':'Explore the city. Walk to the teal vehicle and press E to drive.';
+const distCity=Math.hypot(target.x,target.z);const px=target.x,pz=target.z;let region='OUTER HIGHWAY';if(px>250&&pz>220)region='PORT AZURE';else if(px>220&&pz< -220)region='SKYWAY AIRPORT';else if(pz< -430)region='SUNSET BEACH';else if(px< -300&&pz>220)region='SAONER TOWN';else if(px< -300&&pz< -260)region='MUMBAI COAST';else if(px< -300&&pz<0)region='DUSTY CREEK';else if(Math.hypot(px,pz)<155)region='NAGPUR METRO';else if(px< -150&&pz>100)region='GREEN VALLEY';document.querySelector('#loc').textContent=region;document.querySelector('#task').textContent=driving?'Cruise through the districts. Explore at your own pace.':'Explore the city. Walk to the teal vehicle and press E to drive.';
 renderer.render(scene,camera)}
 for(let i=0;i<4;i++){progress.style.width=((i+1)*24)+'%';loadtext.textContent=['GENERATING TERRAIN','BUILDING CITY BLOCKS','PLACING VEHICLES','PREPARING CONTROLS'][i];await new Promise(r=>setTimeout(r,120))}
 camera.position.set(0,7,-12);camera.lookAt(0,0,0);document.querySelector('#loading').classList.add('hide');document.querySelector('#startHint').textContent='WASD TO MOVE · FIND THE TEAL CAR · PRESS E TO DRIVE';requestAnimationFrame(animate);
