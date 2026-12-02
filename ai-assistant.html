@@ -247,7 +247,7 @@ async function sendQuestion(){
   try {
     if (AI_API_URL.trim()) {
       chatHistory.push({ role: "user", content: question });
-      const response = await fetch(AI_API_URL.replace(/\\/$/, "") + "/chat", {
+      const response = await fetch((AI_API_URL.endsWith("/") ? AI_API_URL.slice(0, -1) : AI_API_URL) + "/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: chatHistory.slice(-8) })
