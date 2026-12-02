@@ -1,4 +1,4 @@
-const CACHE_NAME = "agroverse-shell-v2";
+const CACHE_NAME = "agroverse-shell-v3";
 const APP_FILES = [
   "./",
   "./index.html",
