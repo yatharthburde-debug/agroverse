@@ -27,6 +27,9 @@ This file records what is present in the repository and what still needs an exte
 - [x] Privacy/data information draft page added for owner/legal review.
 - [x] Firestore owner-update rules hardened so users cannot change their own pending submissions to approved.
 - [x] README and this status document explain feature limitations.
+- [x] Added a dependency-free static QA script (`scripts/qa.py`) to detect duplicate HTML IDs and broken local file/anchor links.
+- [x] Added a GitHub Actions quality workflow for website-link checks and JavaScript syntax checks on pushes and pull requests.
+- [x] Hardened the live AI Worker with a 20 KB request-body limit before JSON parsing.
 - [x] Web app manifest and service worker are present. The offline cache list includes all 24 HTML pages and the cache version is updated. The new account page is also included in the cache and registers the app shell.
 
 ## Not live / still pending
