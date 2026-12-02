@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agroverse | AI Agriculture Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7f3;color:#24372b}
+header{background:white;padding:17px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;box-shadow:0 2px 10px #0001}
+.logo{font-size:25px;font-weight:bold;color:#176b3a}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#34533d;font-size:14px}
+.hero{background:linear-gradient(120deg,#104b2d,#27864c);color:white;text-align:center;padding:48px 20px}
+.hero h1{font-size:36px;margin:0 0 12px}
+.hero p{line-height:1.6}
+.container{max-width:900px;margin:30px auto;padding:0 16px}
+.chatbox{background:white;border-radius:15px;overflow:hidden;box-shadow:0 5px 22px #00000012}
+.chat-header{background:#176b3a;color:white;padding:18px}
+.chat-header h2{margin:0;font-size:20px}
+.chat-header p{margin:7px 0 0;font-size:13px}
+.messages{height:390px;overflow-y:auto;padding:20px;background:#f9fbf9}
+.message{padding:13px 15px;border-radius:12px;margin-bottom:13px;max-width:85%;line-height:1.55;white-space:pre-wrap}
+.bot{background:#e8f4eb;color:#244a31}
+.user{background:#176b3a;color:white;margin-left:auto}
+.input-area{display:flex;padding:15px;gap:10px;border-top:1px solid #eee}
+input{flex:1;min-width:0;padding:14px;border:1px solid #d5e1d7;border-radius:9px;font-size:15px}
+button{background:#176b3a;color:white;border:0;border-radius:9px;padding:13px 19px;cursor:pointer;font-weight:bold}
+button:hover{background:#104b2d}
+.suggestions{padding:15px 18px 20px}
+.suggestions p{font-size:13px;color:#637368}
+.suggestion{background:#eaf5ed;color:#176b3a;padding:9px 12px;margin:4px;border-radius:20px;font-size:12px}
+.note{background:#fff5df;padding:17px;border-radius:10px;margin-top:20px;line-height:1.6;color:#6a5422}
+footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:35px}
+@media(max-width:600px){.hero h1{font-size:29px}.input-area{flex-wrap:wrap}.input-area button{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌱 AGROVERSE</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="crops.html">Crops</a>
+<a href="knowledge.html">Knowledge</a>
+<a href="tools.html">Farm Tools</a>
+<a href="weather.html">Weather</a>
+<a href="news.html">News</a>
+<a href="community.html">Community</a>
+<a href="marketplace.html">Marketplace</a>
+<a href="research.html">Research</a>
+<a href="ai-assistant.html">AI Assistant</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>🤖 AI Agriculture Assistant</h1>
+<p>Your digital farming knowledge companion</p>
+</section>
+
+<main class="container">
+
+<div class="chatbox">
+<div class="chat-header">
+<h2>🌱 Agroverse Assistant</h2>
+<p>Basic agriculture information demo</p>
+</div>
+
+<div class="messages" id="messages">
+<div class="message bot">Hello! Welcome to Agroverse. 🌱
+
+You can ask me about:
+• Crops
+• Soil health
+• Organic farming
+• Irrigation
+• Plant nutrition
+• Agriculture technologies
+
+What would you like to learn today?</div>
+</div>
+
+<div class="input-area">
+<input id="question" type="text" placeholder="Ask an agriculture question..." maxlength="500">
+<button id="send">Send</button>
+</div>
+
+<div class="suggestions">
+<p>Try asking:</p>
+<button class="suggestion" data-question="How can I improve soil health?">Soil Health</button>
+<button class="suggestion" data-question="What is organic farming?">Organic Farming</button>
+<button class="suggestion" data-question="Tell me about drip irrigation">Drip Irrigation</button>
+<button class="suggestion" data-question="What is crop rotation?">Crop Rotation</button>
+<button class="suggestion" data-question="Tell me about cotton farming">Cotton Farming</button>
+</div>
+</div>
+
+<div class="note">
+<strong>Important:</strong> This is an offline demonstration assistant using predefined answers. It is not connected to a live AI model and cannot diagnose crop diseases or recommend exact pesticide and fertilizer doses. Verify farm decisions with local agricultural experts and soil-test results.
+</div>
+
+</main>
+
+<footer>
+<h3>🌱 AGROVERSE</h3>
+<p>Knowledge • Innovation • Sustainable Agriculture</p>
+<p>© 2026 AGROVERSE. All Rights Reserved.</p>
+</footer>
+
+<script>
+const messages = document.getElementById("messages");
+const input = document.getElementById("question");
+
+function addMessage(text, type){
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function getAnswer(question){
+  const q = question.toLowerCase();
+
+  if(q.includes("soil") || q.includes("mitti")){
+    return "SOIL HEALTH 🌱\n\n• Get a soil test to understand nutrient levels and pH.\n• Add suitable organic matter to improve soil structure.\n• Avoid unnecessary fertilizer application.\n• Maintain soil moisture and prevent erosion.\n\nThe best treatment depends on your soil test report.";
+  }
+
+  if(q.includes("organic")){
+    return "ORGANIC FARMING 🌿\n\nOrganic farming focuses on natural nutrient cycles, compost, crop rotation, biodiversity and biological pest management.\n\nChoose practices according to your crop, soil and local conditions.";
+  }
+
+  if(q.includes("irrigation") || q.includes("water") || q.includes("drip")){
+    return "IRRIGATION 💧\n\nDrip irrigation delivers water close to plant roots. It can help reduce water loss and improve water-use efficiency.\n\nCheck soil moisture, crop stage and local weather before irrigation.";
+  }
+
+  if(q.includes("rotation") || q.includes("crop cycle")){
+    return "CROP ROTATION 🌾\n\nCrop rotation means growing different crops in sequence on the same land.\n\nIt can support soil health, diversify production and help interrupt some pest and disease cycles.\n\nChoose crops suited to your region and soil.";
+  }
+
+  if(q.includes("cotton")){
+    return "COTTON FARMING 🌱\n\nImportant cotton management topics include:\n• Suitable variety selection\n• Timely sowing\n• Soil testing and balanced nutrition\n• Regular field monitoring\n• Integrated pest management\n• Timely harvesting\n\nLocal recommendations depend on your region and crop condition.";
+  }
+
+  if(q.includes("fertilizer") || q.includes("nutrient")){
+    return "PLANT NUTRITION 🧪\n\nPlants need nutrients such as nitrogen, phosphorus and potassium, along with secondary and micronutrients.\n\nUse a soil test and crop-specific recommendations to select suitable fertilizer sources and quantities.";
+  }
+
+  if(q.includes("disease") || q.includes("pest")){
+    return "CROP HEALTH 🔍\n\nStart by observing affected leaves, stems and plant growth. Note how many plants are affected and whether symptoms are spreading.\n\nCorrect identification is important before choosing any treatment. Consult a local agriculture expert for diagnosis.";
+  }
+
+  if(q.includes("hello") || q.includes("hi")){
+    return "Hello! 🌱 Welcome to Agroverse. Ask me an agriculture question about crops, soil, irrigation or farming methods.";
+  }
+
+  return "Thanks for your question! 🌱\n\nI am currently a basic demo assistant with limited predefined answers.\n\nTry asking about soil health, organic farming, cotton, irrigation, crop rotation, fertilizer or plant health.";
+}
+
+function sendQuestion(){
+  const question = input.value.trim();
+  if(!question) return;
+
+  addMessage(question, "user");
+  input.value = "";
+
+  const answer = getAnswer(question);
+  addMessage(answer, "bot");
+}
+
+document.getElementById("send").addEventListener("click", sendQuestion);
+
+input.addEventListener("keydown", function(event){
+  if(event.key === "Enter") sendQuestion();
+});
+
+document.querySelectorAll(".suggestion").forEach(button => {
+  button.addEventListener("click", function(){
+    input.value = button.dataset.question;
+    sendQuestion();
+  });
+});
+</script>
+
+</body>
+</html>
