@@ -47,7 +47,7 @@ footer{text-align:center;background:#123d2b;color:white;padding:25px;margin-top:
 
 <section class="hero">
 <h1>Global Crop Library</h1>
-<p>Explore crop information, cultivation practices and farming knowledge from across India.</p>
+<p>Explore crop information, growing conditions and practical planning notes for crops from India and around the world.</p>
 <p style="max-width:850px;margin:12px auto 0;font-size:14px">Important: Crop entries are educational starting points, not a guarantee that every crop will succeed in every district. Check local climate, water, soil test, variety availability, market access and KVK or agriculture department advice before investing.</p>
 </section>
 
@@ -65,6 +65,8 @@ footer{text-align:center;background:#123d2b;color:white;padding:25px;margin-top:
 <button onclick="filterCrop('Spice',this)">Spices</button>
 <button onclick="filterCrop('Fibre',this)">Fibre</button>
 <button onclick="filterCrop('Plantation',this)">Plantation</button>
+<button onclick="filterCrop('Fodder',this)">Fodder</button>
+<button onclick="filterCrop('Medicinal',this)">Medicinal & Aromatic</button>
 </div>
 
 <p id="cropResultCount" aria-live="polite" style="margin:0 0 16px;color:#536358;font-weight:bold"></p>
@@ -181,7 +183,7 @@ const search = document.getElementById("search");
 const cropGrid = document.getElementById("cropGrid");
 let selectedCategory = "All";
 
-// India-wide starter entries. Suitability and exact practices must be checked locally.
+// India and international starter entries. Suitability and exact practices must be checked locally.
 const additionalCrops = [
  {name:"Pearl Millet (Bajra)",category:"Cereal",type:"Millet",scientific:"Cenchrus americanus",climate:"Warm, semi-arid conditions; locally adapted varieties are important.",soil:"Well-drained soils; tolerates relatively low rainfall better than many cereals.",care:"Avoid waterlogging; use local sowing windows and monitor downy mildew and shoot fly."},
  {name:"Finger Millet (Ragi)",category:"Cereal",type:"Millet",scientific:"Eleusine coracana",climate:"Warm conditions; grown in varied rainfall zones with suitable varieties.",soil:"Well-drained soils; performance depends on variety and moisture.",care:"Use healthy seed, timely weeding and locally recommended nutrient management."},
@@ -233,7 +235,15 @@ const additionalCrops = [
  {name:"Faba Bean",category:"Pulse",type:"Pulse",scientific:"Vicia faba",climate:"Cool to mild conditions; heat during flowering can reduce pod set.",soil:"Moist, well-drained loam soils.",care:"Use locally adapted seed and monitor chocolate spot and aphids."},
  {name:"Cowpea",category:"Pulse",type:"Pulse",scientific:"Vigna unguiculata",climate:"Warm conditions; many types tolerate heat better than cool-season pulses.",soil:"Well-drained soils; avoid prolonged waterlogging.",care:"Choose grain, vegetable or fodder type and monitor pod borers and sucking pests."},
  {name:"Cocoa",category:"Plantation",type:"Plantation crop",scientific:"Theobroma cacao",climate:"Humid tropical conditions with warm temperatures, shade and reliable moisture.",soil:"Deep, fertile, well-drained soils rich in organic matter.",care:"Highly climate-sensitive; verify local rainfall, shade, pollination and fermentation-market access."},
- {name:"Vanilla",category:"Spice",type:"Spice crop",scientific:"Vanilla planifolia",climate:"Warm humid tropical conditions with filtered shade.",soil:"Loose, organic-matter-rich and well-drained growing medium.",care:"Requires support, pollination management and careful curing; confirm skilled labour and buyer access."}
+ {name:"Vanilla",category:"Spice",type:"Spice crop",scientific:"Vanilla planifolia",climate:"Warm humid tropical conditions with filtered shade.",soil:"Loose, organic-matter-rich and well-drained growing medium.",care:"Requires support, pollination management and careful curing; confirm skilled labour and buyer access."},
+ {name:"Lucerne (Alfalfa)",category:"Fodder",type:"Fodder legume",scientific:"Medicago sativa",climate:"Best adapted to suitable cool to mild seasons; heat and humidity affect persistence.",soil:"Deep, well-drained soils; strongly acidic or waterlogged soils are unsuitable.",care:"Plan frequent cutting, irrigation and locally appropriate livestock feeding practices."},
+ {name:"Berseem",category:"Fodder",type:"Fodder legume",scientific:"Trifolium alexandrinum",climate:"Cool-season fodder crop commonly grown in suitable subtropical regions.",soil:"Fertile, moist but well-drained soils.",care:"Use locally recommended varieties and cutting intervals; introduce forage safely into animal diets."},
+ {name:"Napier Grass",category:"Fodder",type:"Fodder grass",scientific:"Cenchrus purpureus",climate:"Warm conditions with adequate moisture; growth slows in cold weather.",soil:"Fertile, well-drained soils with suitable moisture.",care:"Use clean planting slips and harvest at locally recommended stage for fodder quality."},
+ {name:"Fodder Sorghum",category:"Fodder",type:"Fodder crop",scientific:"Sorghum bicolor",climate:"Warm season crop suited to suitable rainfed or irrigated fodder systems.",soil:"Well-drained soils; drought tolerance depends on variety and crop stage.",care:"Follow local livestock-safety guidance for harvest timing and avoid feeding drought-stressed or immature sorghum without expert advice."},
+ {name:"Moringa (Drumstick)",category:"Medicinal",type:"Multipurpose tree",scientific:"Moringa oleifera",climate:"Warm tropical and subtropical conditions; sensitive to frost and prolonged waterlogging.",soil:"Well-drained soils; tolerates a range of textures.",care:"Choose tree or leaf-production system and confirm local market and harvest practices."},
+ {name:"Aloe Vera",category:"Medicinal",type:"Aromatic and medicinal crop",scientific:"Aloe vera",climate:"Warm, dry to semi-arid conditions; frost and waterlogging are harmful.",soil:"Sandy or light, well-drained soils.",care:"Use healthy planting material and confirm a genuine processing buyer before commercial planting."},
+ {name:"Lemongrass",category:"Medicinal",type:"Aromatic grass",scientific:"Cymbopogon flexuosus / C. citratus",climate:"Warm sunny conditions with suitable rainfall or irrigation.",soil:"Well-drained soils; avoid prolonged waterlogging.",care:"Essential-oil production needs distillation access and a verified buyer."},
+ {name:"Vetiver",category:"Medicinal",type:"Aromatic grass",scientific:"Chrysopogon zizanioides",climate:"Adaptable to warm climates; establishment needs suitable moisture.",soil:"Wide soil adaptation but establishment and root harvest depend on drainage.",care:"Can support erosion-control planting; use non-invasive, locally approved planting material."}
 ];
 
 additionalCrops.forEach(crop => {
