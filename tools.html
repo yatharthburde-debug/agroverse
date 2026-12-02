@@ -163,6 +163,17 @@ footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:
 <div class="result" id="standResult"></div>
 </section>
 
+<section class="card">
+<h2>📦 Harvest & Post-Harvest Loss Estimator</h2>
+<p>Estimate saleable produce after sorting, handling or storage losses using your own measured percentage.</p>
+<label>Total harvested produce (kg)</label>
+<input type="number" id="harvestWeight" min="0" step="any" placeholder="Example: 500">
+<label>Estimated loss or rejected share (%)</label>
+<input type="number" id="harvestLossPercent" min="0" max="100" step="any" placeholder="Example: 5">
+<button onclick="harvestLossCalc()">Calculate</button>
+<div class="result" id="harvestLossResult"></div>
+</section>
+
 </div>
 
 <div class="note">
@@ -237,6 +248,13 @@ function soilMoistureCalc(){
  const dryBasis=(water/dry)*100;
  const wetBasis=(water/wet)*100;
  show("soilMoistureResult","Water lost: "+water.toFixed(2)+" g<br>Moisture (dry-weight basis): "+dryBasis.toFixed(2)+"%<br>Moisture (wet-weight basis): "+wetBasis.toFixed(2)+"%");
+}
+function harvestLossCalc(){
+ const total=get("harvestWeight"),loss=Number(document.getElementById("harvestLossPercent").value);
+ if(!Number.isFinite(total)||total<=0||!Number.isFinite(loss)||loss<0||loss>100)
+   return show("harvestLossResult","Enter a positive harvest weight and a loss percentage from 0 to 100.");
+ const lost=total*loss/100,usable=total-lost;
+ show("harvestLossResult","Estimated rejected or lost produce: "+lost.toFixed(2)+" kg<br>Estimated saleable produce: "+usable.toFixed(2)+" kg<br>Saleable share: "+(100-loss).toFixed(1)+"%.");
 }
 function standCalc(){
  const area=get("standArea"),count=get("standCount"),target=Number(document.getElementById("standTarget").value);
