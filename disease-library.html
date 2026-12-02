@@ -66,13 +66,11 @@ footer{text-align:center;padding:25px;background:#123d2b;color:white}
 <button data-filter="soybean">Soybean</button>
 <button data-filter="vegetables">Vegetables</button>
 <button data-filter="fruits">Fruits</button>
-<button data-filter="cereals">Cereals</button>
-<button data-filter="oilseeds">Oilseeds</button>
-<button data-filter="spices">Spices</button>
 <button data-filter="management">IPM</button>
 </div>
+<p id="resultCount" aria-live="polite" style="margin:0 0 16px;color:#53675a;font-weight:bold"></p>
 
-<div class="grid">
+<div class="grid" id="diseaseGrid">
 
 <div class="card" data-category="cotton">
 <span class="tag">Cotton • Insect Pest</span>
@@ -277,6 +275,50 @@ buttons.forEach(button=>{
 filterCards();
 </script>
 
+
+<script>
+const diseaseSearch = document.getElementById("search");
+const diseaseGrid = document.getElementById("diseaseGrid");
+const resultCount = document.getElementById("resultCount");
+let activeDiseaseFilter = "all";
+
+function updateDiseaseResults() {
+  const query = diseaseSearch.value.trim().toLowerCase();
+  const cards = diseaseGrid.querySelectorAll(".card");
+  let visible = 0;
+
+  cards.forEach(card => {
+    const categoryMatch = activeDiseaseFilter === "all" || card.dataset.category === activeDiseaseFilter;
+    const textMatch = card.textContent.toLowerCase().includes(query);
+    const show = categoryMatch && textMatch;
+    card.hidden = !show;
+    if (show) visible++;
+  });
+
+  resultCount.textContent = `Showing ${visible} of ${cards.length} topics`;
+  let empty = document.getElementById("diseaseNoResults");
+  if (!empty) {
+    empty = document.createElement("p");
+    empty.id = "diseaseNoResults";
+    empty.textContent = "No matching topics found. Try another crop, pest, disease or symptom.";
+    empty.style.cssText = "text-align:center;padding:24px;color:#53675a";
+    diseaseGrid.insertAdjacentElement("afterend", empty);
+  }
+  empty.style.display = visible ? "none" : "block";
+}
+
+document.querySelectorAll(".filters button").forEach(button => {
+  button.addEventListener("click", () => {
+    activeDiseaseFilter = button.dataset.filter;
+    document.querySelectorAll(".filters button").forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    updateDiseaseResults();
+  });
+});
+
+diseaseSearch.addEventListener("input", updateDiseaseResults);
+updateDiseaseResults();
+</script>
 
 <script>
 if ("serviceWorker" in navigator) {
