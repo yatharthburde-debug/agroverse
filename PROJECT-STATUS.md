@@ -25,7 +25,7 @@ This file records what is present in the repository and what still needs an exte
 - [x] Account deletion callable added to remove the signed-in user's profile, farm-record subcollection, community posts, marketplace listings and Auth identity.
 - [x] Farmer Account can import a validated JSON backup from the device-only Farm Dashboard into the signed-in cloud account after confirmation.
 - [x] Privacy/data information draft page added for owner/legal review.
-- [x] Firestore owner-update rules hardened so users cannot change their own pending submissions to approved.
+- [x] Firestore rules validate profile, farm-record, community-post and marketplace fields; users cannot approve their own submissions or modify moderation metadata.\n- [x] Firestore composite indexes defined for the ordered approved Community and Marketplace feeds.
 - [x] README and this status document explain feature limitations.
 - [x] Added a dependency-free static QA script (`scripts/qa.py`) to detect duplicate HTML IDs and broken local file/anchor links.
 - [x] Added a GitHub Actions quality workflow for website-link checks and JavaScript syntax checks on pushes and pull requests.
@@ -39,12 +39,12 @@ This file records what is present in the repository and what still needs an exte
 - [x] **Marketplace catalogue:** Search and category filtering work. Seller accounts, verified live listings and checkout require the final production setup below.
 - [x] **Local Farm Dashboard:** A device-only farm diary, income/expense summary, CSV export and JSON backup/restore are available. This is not a secure account or cloud sync.
 - [x] **Static QA pass:** Previously checked the 23 existing HTML pages for manifest/service-worker setup and balanced section tags; the new account page was separately checked for signup/login/reset controls, per-user record paths, owner-only rules, home link and offline cache entry. Full browser/device QA remains outstanding. External API uptime, accessibility with assistive technology and real-device rendering still need final human testing.
-- [ ] **External activation & device test:** Deploy Firebase Cloud Functions and Firestore rules, assign trusted moderator claims, configure Firebase web app values in account/community/marketplace/admin pages, deploy Cloudflare Worker and set its endpoint, review the privacy notice, then test account/community/marketplace flows on supported devices.
+- [ ] **External activation & device test:** An authorized project owner must deploy Firebase Cloud Functions, Firestore rules and indexes; assign trusted moderator claims; configure Firebase web app values in account/community/marketplace/admin pages; deploy Cloudflare Worker and set its endpoint; review the privacy notice; then test account/community/marketplace flows on supported devices.
 
 ## Latest automated verification
 
 - [x] GitHub Actions run `46870450917` completed successfully on 2 December 2026. The run passed the static website QA check (duplicate IDs and local links), Firebase Functions JavaScript syntax check, and Cloudflare Worker module syntax check. See: https://github.com/yatharthburde-debug/agroverse/actions/runs/46870450917
-- [ ] This automated pass does not replace Firebase/Cloudflare deployment, API integration checks, browser testing, accessibility review or testing with real user accounts.
+- [ ] This automated pass does not replace Firebase/Cloudflare deployment, Firestore Rules emulator tests, API integration checks, browser testing, accessibility review or testing with real user accounts.
 
 ## Important safety and accuracy rules
 
