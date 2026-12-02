@@ -181,6 +181,62 @@ footer{text-align:center;padding:25px;background:#123d2b;color:white}
 <details><summary>Learn more</summary><p>Cover crops can reduce erosion, protect the soil surface and contribute biomass. Choose species suited to the local climate and cropping system.</p></details>
 </div>
 
+<div class="card" data-category="testing">
+<span class="tag">Soil Testing</span>
+<h3>Electrical Conductivity (EC)</h3>
+<p>EC is used as an indicator of soluble salts in a soil-water extract.</p>
+<details><summary>Learn more</summary><p>High salinity can make water uptake difficult for crops. EC values depend on the laboratory method and extraction ratio, so compare results only with the method's reference ranges and crop-specific guidance.</p></details>
+</div>
+
+<div class="card" data-category="testing">
+<span class="tag">Soil Testing</span>
+<h3>Micronutrient Testing</h3>
+<p>Soil tests may assess zinc, iron, manganese, copper and boron.</p>
+<details><summary>Learn more</summary><p>Micronutrient availability depends on soil pH, organic matter and other soil conditions. Do not apply micronutrients without a suitable diagnosis and locally calibrated recommendation.</p></details>
+</div>
+
+<div class="card" data-category="testing">
+<span class="tag">Field Observation</span>
+<h3>Soil Texture Jar Test</h3>
+<p>A simple settling test can give a rough indication of sand, silt and clay proportions.</p>
+<details><summary>Learn more</summary><p>Dispersed soil particles settle at different rates in water. Organic matter, salts and incomplete dispersion can distort the result. Treat it as an educational estimate, not a replacement for laboratory particle-size analysis.</p></details>
+</div>
+
+<div class="card" data-category="health">
+<span class="tag">Soil Health</span>
+<h3>Soil Compaction</h3>
+<p>Compaction can restrict root growth, water movement and aeration.</p>
+<details><summary>Learn more</summary><p>Look for poor infiltration, shallow roots and hard layers, but confirm with appropriate field assessment. Avoid traffic on wet soil and use controlled traffic or suitable rotations where practical.</p></details>
+</div>
+
+<div class="card" data-category="health">
+<span class="tag">Soil Conservation</span>
+<h3>Soil Erosion</h3>
+<p>Water and wind can remove valuable topsoil from exposed fields.</p>
+<details><summary>Learn more</summary><p>Maintain soil cover, use contour-aligned practices where appropriate, manage runoff and choose conservation measures suited to slope, soil and rainfall.</p></details>
+</div>
+
+<div class="card" data-category="health">
+<span class="tag">Soil Water</span>
+<h3>Infiltration and Drainage</h3>
+<p>Infiltration describes how quickly water enters the soil surface.</p>
+<details><summary>Learn more</summary><p>Crusting, compaction, texture and organic matter can influence infiltration. Compare observations under similar moisture conditions; a simple field check is not a full hydraulic soil test.</p></details>
+</div>
+
+<div class="card" data-category="nutrients">
+<span class="tag">Secondary Nutrient</span>
+<h3>Sulphur (S)</h3>
+<p>Sulphur supports protein formation and several plant processes.</p>
+<details><summary>Learn more</summary><p>Deficiency symptoms can resemble other nutrient problems. Use soil or plant testing and crop-specific recommendations before applying sulphur-containing inputs.</p></details>
+</div>
+
+<div class="card" data-category="nutrients">
+<span class="tag">Micronutrient</span>
+<h3>Zinc (Zn)</h3>
+<p>Zinc is needed in small quantities for normal plant growth.</p>
+<details><summary>Learn more</summary><p>Zinc deficiency risk varies with soil type, pH, organic matter and crop. Confirm with testing or local expert diagnosis; avoid blanket application rates.</p></details>
+</div>
+
 </div>
 
 <div class="notice">
@@ -197,17 +253,30 @@ Do not decide fertilizer or soil amendment quantities from appearance alone. Use
 <script>
 const search=document.getElementById("search");
 const cards=document.querySelectorAll(".card");
+const resultCount=document.createElement("p");
+resultCount.setAttribute("aria-live","polite");
+resultCount.style.cssText="margin:0 0 16px;color:#53675a;font-weight:bold";
+document.querySelector(".filters").insertAdjacentElement("afterend",resultCount);
+const noResults=document.createElement("p");
+noResults.textContent="No matching soil topics found. Try another search or category.";
+noResults.style.cssText="display:none;text-align:center;padding:24px;color:#53675a";
+document.querySelector(".grid").insertAdjacentElement("afterend",noResults);
 const buttons=document.querySelectorAll(".filters button");
 let selected="all";
 
 function filterCards(){
- const term=search.value.toLowerCase();
+ const term=search.value.trim().toLowerCase();
+ let visible=0;
  cards.forEach(card=>{
   const category=card.dataset.category;
   const matchesCategory=selected==="all"||category===selected;
   const matchesSearch=card.innerText.toLowerCase().includes(term);
-  card.style.display=matchesCategory&&matchesSearch?"block":"none";
+  const show=matchesCategory&&matchesSearch;
+  card.style.display=show?"block":"none";
+  if(show) visible++;
  });
+ resultCount.textContent=`Showing ${visible} of ${cards.length} topics`;
+ noResults.style.display=visible?"none":"block";
 }
 
 search.addEventListener("input",filterCards);
