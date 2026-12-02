@@ -69,20 +69,20 @@ footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:
 <p>Offline agriculture knowledge engine • Global crop and farm topics</p>
 </div>
 
-<div class="messages" id="messages">
+<div class="messages" id="messages" role="log" aria-live="polite" aria-label="Agriculture assistant conversation">
 <div class="message bot">Hello! 🌍 Welcome to AGROVERSE Global Agriculture Assistant.
 
 Ask about crops grown anywhere in the world, soils, irrigation, pests, diseases, livestock, fisheries or farm technology. Include your country or region for more relevant guidance.</div>
 </div>
 
 <div class="input-area">
-<input id="question" type="text" placeholder="Ask an agriculture question..." maxlength="500">
-<button id="send">Send</button>
+<input id="question" type="text" aria-label="Ask an agriculture question" placeholder="Ask an agriculture question..." maxlength="500" autocomplete="off">
+<button id="send" type="button">Send</button>
 </div>
 
 <div class="suggestions">
 <p>Try asking:</p>
-<button class="suggestion" data-question="How can I improve soil health?">Soil Health</button>
+<button type="button" class="suggestion" data-question="How can I improve soil health?">Soil Health</button>
 <button class="suggestion" data-question="What is organic farming?">Organic Farming</button>
 <button class="suggestion" data-question="Tell me about drip irrigation">Drip Irrigation</button>
 <button class="suggestion" data-question="What is crop rotation?">Crop Rotation</button>
@@ -134,7 +134,7 @@ const agricultureKnowledge = [
   {keys:["cassava","manioc","tapioca"],title:"CASSAVA",body:"Cassava is a tropical root crop commonly propagated from healthy stem cuttings. It needs a warm, frost-free growing period and well-drained soil. Choose disease-free planting material, use locally suitable varieties, manage weeds early and follow food-safety guidance for processing."},
   {keys:["sweet potato"],title:"SWEET POTATO",body:"Sweet potato is usually established from healthy vine cuttings or slips. It performs best in loose, well-drained soil with adequate early moisture. Use clean planting material, rotate fields, manage weevils and harvest carefully to reduce root damage."},
   {keys:["yam","dioscorea"],title:"YAM",body:"Yams are tropical tuber crops with species-specific planting and dormancy requirements. Use healthy seed tubers or setts, provide suitable support for climbing types, maintain drainage and mulch where appropriate. Follow regional guidance for curing and storage."},
-  {keys:["taro"," colocasia"],title:"TARO",body:"Taro is grown for edible corms and leaves in humid tropical and subtropical systems. Water needs vary by species and production system; some are grown in wet plots while others use well-drained fields. Use healthy planting material and maintain sanitation."},
+  {keys:["taro","colocasia"],title:"TARO",body:"Taro is grown for edible corms and leaves in humid tropical and subtropical systems. Water needs vary by species and production system; some are grown in wet plots while others use well-drained fields. Use healthy planting material and maintain sanitation."},
   {keys:["canola","rapeseed","mustard"],title:"CANOLA & RAPESEED",body:"Canola and rapeseed are cool-season oilseed crops. Choose varieties with suitable maturity and disease resistance, ensure a fine seedbed and uniform establishment, and monitor flea beetles, aphids and fungal diseases according to local risk."},
   {keys:["sunflower"],title:"SUNFLOWER",body:"Sunflower is grown for edible oil and seed in diverse climates. It needs a well-drained site and reliable moisture around flowering and seed filling. Select locally adapted hybrids, avoid continuous sunflower where disease pressure is high and protect pollinators."},
   {keys:["sesame","til"],title:"SESAME",body:"Sesame is a warm-season oilseed crop often grown in rainfed systems. It is sensitive to waterlogging, especially during establishment. Use adapted varieties, ensure drainage, control early weeds and harvest at the locally recommended maturity to reduce shattering losses."},
