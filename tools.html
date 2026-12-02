@@ -109,6 +109,35 @@ footer{background:#123d2b;color:white;text-align:center;padding:25px;margin-top:
 <div class="result" id="plantResult"></div>
 </section>
 
+<section class="card">
+<h2>📐 Farm Area Converter</h2>
+<p>Convert common land-area units used in India.</p>
+<label>Area value</label><input type="number" id="areaValue" min="0" step="any" placeholder="Example: 2">
+<label>Convert from</label><select id="areaUnit"><option value="acre">Acre</option><option value="guntha">Guntha</option><option value="hectare">Hectare</option><option value="sqm">Square metre</option></select>
+<button onclick="areaConvert()">Convert</button><div class="result" id="areaResult"></div>
+</section>
+<section class="card">
+<h2>🌧️ Rainfall Volume Estimator</h2>
+<p>Estimate the total rainwater falling over a field area (not the amount that can actually be collected).</p>
+<label>Farm Area (hectares)</label><input type="number" id="rainArea" min="0" step="any" placeholder="Example: 1">
+<label>Rainfall (millimetres)</label><input type="number" id="rainDepth" min="0" step="any" placeholder="Example: 25">
+<button onclick="rainCalc()">Calculate</button><div class="result" id="rainResult"></div>
+</section>
+<section class="card">
+<h2>🌱 Seed Germination Calculator</h2>
+<p>Estimate germination percentage from a simple seed test.</p>
+<label>Seeds tested</label><input type="number" id="seedTested" min="1" step="1" placeholder="Example: 100">
+<label>Seeds germinated</label><input type="number" id="seedGerminated" min="0" step="1" placeholder="Example: 85">
+<button onclick="germinationCalc()">Calculate</button><div class="result" id="germinationResult"></div>
+</section>
+<section class="card">
+<h2>💰 Farm Profit Estimator</h2>
+<p>Estimate basic revenue and surplus from your own figures. This is not a guaranteed market forecast.</p>
+<label>Harvest quantity (quintals)</label><input type="number" id="harvestQty" min="0" step="any" placeholder="Example: 20">
+<label>Sale price (₹ per quintal)</label><input type="number" id="salePrice" min="0" step="any" placeholder="Example: 5000">
+<label>Total cultivation cost (₹)</label><input type="number" id="farmCost" min="0" step="any" placeholder="Example: 40000">
+<button onclick="profitCalc()">Calculate</button><div class="result" id="profitResult"></div>
+</section>
 </div>
 
 <div class="note">
@@ -158,6 +187,29 @@ function plantCalc(){
  if(!valid([a,r,p]))return show("plantResult","Please enter valid positive values.");
  let total=(a*10000)/(r*p);
  show("plantResult","Estimated plant population: "+Math.floor(total).toLocaleString("en-IN")+" plants.");
+}
+function areaConvert(){
+ const value=get("areaValue"),unit=document.getElementById("areaUnit").value;
+ if(!Number.isFinite(value)||value<=0)return show("areaResult","Enter a positive area value.");
+ const sqm={acre:4046.8564224,guntha:101.17141056,hectare:10000,sqm:1}[unit]*value;
+ show("areaResult","Square metres: "+sqm.toLocaleString("en-IN",{maximumFractionDigits:2})+" m²<br>Acres: "+(sqm/4046.8564224).toFixed(4)+"<br>Hectares: "+(sqm/10000).toFixed(4)+"<br>Guntha: "+(sqm/101.17141056).toFixed(2));
+}
+function rainCalc(){
+ const area=get("rainArea"),depth=get("rainDepth");
+ if(!Number.isFinite(area)||area<=0||!Number.isFinite(depth)||depth<=0)return show("rainResult","Enter positive area and rainfall values.");
+ const volume=area*depth*10;
+ show("rainResult","Rainfall volume over the field: "+volume.toFixed(2)+" m³ (approximately "+(volume*1000).toLocaleString("en-IN",{maximumFractionDigits:0})+" litres). Actual harvestable runoff will be lower and depends on runoff, infiltration and storage.");
+}
+function germinationCalc(){
+ const tested=get("seedTested"),germinated=get("seedGerminated");
+ if(!Number.isInteger(tested)||tested<=0||!Number.isInteger(germinated)||germinated<0||germinated>tested)return show("germinationResult","Enter whole seed counts; germinated seeds cannot exceed the number tested.");
+ show("germinationResult","Germination: "+(germinated/tested*100).toFixed(2)+"% ("+germinated+" of "+tested+" seeds). Use the official seed label and local standards when deciding seed suitability.");
+}
+function profitCalc(){
+ const qty=get("harvestQty"),price=get("salePrice"),cost=get("farmCost");
+ if(![qty,price,cost].every(v=>Number.isFinite(v)&&v>=0)||qty<=0||price<=0)return show("profitResult","Enter a positive harvest quantity and sale price, and a non-negative cost.");
+ const revenue=qty*price,net=revenue-cost;
+ show("profitResult","Estimated gross revenue: ₹"+revenue.toLocaleString("en-IN",{maximumFractionDigits:2})+"<br>Estimated surplus after entered cost: ₹"+net.toLocaleString("en-IN",{maximumFractionDigits:2})+"<br>Break-even sale price: ₹"+(cost/qty).toFixed(2)+" per quintal.");
 }
 </script>
 
