@@ -79,6 +79,21 @@ let clock=0;function animate(now){requestAnimationFrame(animate);const dt=Math.m
 const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stickY;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stickX;
 if(driving){const accel=(gas||keys.KeyW||keys.ArrowUp?1:0)-(brake||keys.KeyS||keys.ArrowDown?1:0);speed+=accel*18*dt;speed*=Math.pow(.985,dt*60);speed=Math.max(-13,Math.min(48,speed));const steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)+stickX;heading+=steer*dt*(.9+Math.abs(speed)*.035)*Math.sign(speed||1);car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);document.querySelector('#mode').textContent='DRIVING'}else{const mag=Math.min(1,Math.hypot(forward,side));if(mag>.03){walkHeading=Math.atan2(side,forward)+camYaw;const v=(run||keys.ShiftLeft?8:4.2)*dt;player.position.x+=Math.sin(walkHeading)*v*mag;player.position.z+=Math.cos(walkHeading)*v*mag;player.rotation.y=walkHeading;legs.forEach((l,i)=>l.rotation.x=Math.sin(clock*10+i*Math.PI)*.55*mag)}document.querySelector('#mode').textContent='ON FOOT'}
 const target=driving?car.position:player.position;const yaw=camYaw+(driving?0:0);const dist=camDist;const camOffset=new THREE.Vector3(Math.sin(yaw)*Math.cos(camPitch),Math.sin(camPitch)+.16,Math.cos(yaw)*Math.cos(camPitch)).multiplyScalar(-dist);if(driving){camOffset.set(-Math.sin(heading)*dist*.8,dist*.42,-Math.cos(heading)*dist*.8);camOffset.applyAxisAngle(new THREE.Vector3(0,1,0),camYaw*.35)}camera.position.lerp(new THREE.Vector3(target.x+camOffset.x,target.y+camOffset.y+2,target.z+camOffset.z),1-Math.pow(.001,dt));camera.lookAt(target.x,target.y+1.15,target.z);
+
+// Move pedestrians along sidewalks and circulate ambient traffic.
+for(const npc of pedestrians){
+  const pace=2.1*dt*npc.userData.direction;
+  if(npc.userData.axis==='x') npc.position.x+=pace; else npc.position.z+=pace;
+  if(Math.abs(npc.position.x)>470) npc.userData.direction*=-1;
+  if(Math.abs(npc.position.z)>470) npc.userData.direction*=-1;
+  npc.rotation.y=npc.userData.axis==='x'?(npc.userData.direction>0?Math.PI/2:-Math.PI/2):(npc.userData.direction>0?0:Math.PI);
+}
+for(const vehicle of traffic){
+  vehicle.position.z+=vehicle.userData.direction*vehicle.userData.speed*dt;
+  if(vehicle.position.z>470) vehicle.position.z=-470;
+  if(vehicle.position.z< -470) vehicle.position.z=470;
+}
+
 const distCity=Math.hypot(target.x,target.z);document.querySelector('#loc').textContent=distCity<150?'NOVA CITY':distCity<330?'OUTER DISTRICT':'GREEN VALLEY';document.querySelector('#task').textContent=driving?'Cruise through the districts. Explore at your own pace.':'Explore the city. Walk to the teal vehicle and press E to drive.';
 renderer.render(scene,camera)}
 for(let i=0;i<4;i++){progress.style.width=((i+1)*24)+'%';loadtext.textContent=['GENERATING TERRAIN','BUILDING CITY BLOCKS','PLACING VEHICLES','PREPARING CONTROLS'][i];await new Promise(r=>setTimeout(r,120))}
