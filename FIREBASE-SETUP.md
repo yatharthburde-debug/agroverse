@@ -22,15 +22,30 @@ Community and marketplace collections are deliberately denied until their modera
 ## 4. Add the web app configuration
 Firebase Console → Project settings → Your apps → Web app. Copy the public web-app configuration values (apiKey, authDomain, projectId, appId) into the `firebaseConfig` object at the top of `account.html`, replacing all `YOUR_...` placeholders. Firebase web config is not a server secret, but security must come from Authentication and Firestore Rules. Never put service-account private keys in browser code or GitHub.
 
-## 5. Test before inviting users
+## 5. Deploy trusted backend functions
+
+The `functions/` folder contains callable functions for listing pending content, approving/rejecting submissions, and deleting the signed-in user's profile and farm records. Configure Firebase CLI for the project, then from the repository root run:
+
+```bash
+cd functions
+npm install
+cd ..
+npx firebase-tools deploy --only functions,firestore:rules
+```
+
+The moderator console is `admin.html`. It does not grant moderator rights by itself. An authorized project owner must assign the `moderator: true` custom claim to selected staff using the protected Admin SDK script in `scripts/set-moderator.js`. Keep service-account credentials outside this repository and never paste them into chat.
+
+## 6. Test before inviting users
 Use a test account and verify: sign up, email verification, login, logout, password reset, profile save, record add/list/delete, and that a second account cannot read or modify the first account's records. Check mobile and desktop. Do not use real farmer personal data until privacy, consent, data retention, deletion and support processes are ready.
 
 ## Current limitations
 - Account page supports email/password registration, login, password reset, farmer profile and per-account farm records once Firebase is configured.
 - Existing `farm-dashboard.html` remains a local device-only diary; this account page is a separate cloud-account prototype. Migrate/import local records only after the owner has reviewed consent and tested the flow.
-- Community publishing and Marketplace seller/order/payment features are NOT enabled by this setup. Do not collect payments or claim listings are verified until a proper backend, moderation and a compliant payment provider are implemented.
+- Community publishing and Marketplace seller listings require deployed Cloud Functions for moderation. No checkout, payments, seller identity verification, direct contact or dispute workflow is enabled.
+- The moderator console requires an owner-assigned custom claim; never grant this claim to public users.
+- Account deletion is implemented as a callable backend action and works only after Cloud Functions deployment. The project owner must also define backup retention and support procedures.
 - Keep Firebase rules restrictive. Never use public test rules in production.
 
 
 ## Community and marketplace submissions
-The Community and Marketplace pages support Firebase submission prototypes. Posts and seller listings are created with status pending; public queries show approved entries only. Deploy the updated firestore.rules. Approval must be done by a trusted server-side moderator using Firebase Admin SDK in a protected environment. Never place admin credentials in browser code. No checkout, payments, direct contact or dispute workflow is enabled.
+The Community and Marketplace pages support Firebase submission prototypes. Posts and seller listings are created with status pending; public queries show approved entries only. Deploy the updated firestore.rules. Approval is handled by trusted server-side Cloud Functions. Only a user with the server-assigned moderator custom claim can use `admin.html`. Never place admin credentials in browser code. No checkout, payments, direct contact or dispute workflow is enabled.
