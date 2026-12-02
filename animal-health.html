@@ -48,7 +48,7 @@ footer{background:var(--dark);color:#e5f1e7;text-align:center;padding:25px;margi
 <div class="controls">
 <input id="search" type="search" placeholder="Search a disease, animal or sign..." aria-label="Search animal health topics">
 <select id="species" aria-label="Filter by animal group">
-<option value="all">All animal groups</option><option value="cattle">Cattle & Buffalo</option><option value="goat">Goats & Sheep</option><option value="poultry">Poultry</option><option value="general">General animal care</option>
+<option value="all">All animal groups</option><option value="cattle">Cattle & Buffalo</option><option value="goat">Goats & Sheep</option><option value="poultry">Poultry</option><option value="pigs">Pigs</option><option value="aquaculture">Fish & Aquaculture</option><option value="general">General animal care</option>
 </select>
 </div>
 <p class="count" id="count" aria-live="polite"></p>
@@ -127,6 +127,26 @@ footer{background:var(--dark);color:#e5f1e7;text-align:center;padding:25px;margi
 <span class="tag">Poultry</span><h2>Avian Influenza (Bird Flu)</h2>
 <p>A serious viral disease of birds that may have public-health implications.</p>
 <details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> sudden unusual deaths, severe respiratory signs, swelling or a rapid decline in flock health.</p><p><b>Prevention:</b> do not handle sick or dead birds. Keep people and pets away, avoid moving birds or products and contact government veterinary or animal-health authorities immediately.</p></details>
+</article>
+<article class="card" data-species="pigs" data-search="classical swine fever CSF pig fever loss appetite skin discolouration">
+<span class="tag">Pigs</span><h2>Classical Swine Fever (CSF)</h2>
+<p>A contagious viral disease of pigs that can cause serious herd losses.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> fever, weakness, reduced appetite, diarrhoea, skin colour changes or sudden illness.</p><p><b>Prevention:</b> follow official veterinary vaccination and surveillance guidance where applicable, maintain strict biosecurity and report suspected cases promptly.</p></details>
+</article>
+<article class="card" data-species="pigs" data-search="African swine fever ASF pig fever sudden illness deaths biosecurity">
+<span class="tag">Pigs</span><h2>African Swine Fever (ASF)</h2>
+<p>A serious contagious viral disease of pigs; it does not infect people, but people and equipment can spread it between pig holdings.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> high fever, weakness, loss of appetite, skin changes and sudden deaths.</p><p><b>Prevention:</b> do not move pigs, pork products or equipment from a suspected affected holding. Keep visitors away and contact government veterinary authorities immediately for instructions.</p></details>
+</article>
+<article class="card" data-species="aquaculture" data-search="white spot syndrome virus shrimp prawn aquaculture WSSV pale shell spots mortality">
+<span class="tag">Fish & Aquaculture</span><h2>White Spot Syndrome (Shrimp)</h2>
+<p>A serious viral disease of farmed shrimp that can spread rapidly in ponds.</p>
+<details><summary>Warning signs & prevention</summary><p><b>Possible signs:</b> unusual swimming, reduced feeding, pale or discoloured shrimp and sudden increases in mortality.</p><p><b>Prevention:</b> use tested seed from reliable hatcheries, maintain pond biosecurity and water-quality records, and contact an aquatic animal-health specialist before moving stock or water.</p></details>
+</article>
+<article class="card" data-species="aquaculture" data-search="fish bacterial disease fin rot ulcers lethargy poor water quality">
+<span class="tag">Fish & Aquaculture</span><h2>Fish Health & Water-Quality Problems</h2>
+<p>Poor water quality and infectious problems can produce similar signs in farmed fish.</p>
+<details><summary>Monitoring & prevention</summary><p><b>Possible signs:</b> reduced feeding, unusual swimming, surface gasping, skin or fin changes and unexpected mortality.</p><p><b>Prevention:</b> monitor dissolved oxygen, temperature, pH and other locally relevant water-quality measures. Seek professional diagnosis and do not add chemicals or medicines without expert guidance.</p></details>
 </article>
 <article class="card" data-species="general" data-search="vaccination schedule quarantine new animals isolation hygiene biosecurity">
 <span class="tag">General animal care</span><h2>Vaccination & Biosecurity</h2>
