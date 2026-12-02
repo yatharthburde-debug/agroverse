@@ -179,7 +179,8 @@ footer {
       <textarea id="message" maxlength="1000"
         placeholder="Write your farming question or experience..." required></textarea>
 
-      <button type="submit">Preview My Post</button>
+      <button type="submit">Preview & Save Draft</button>
+      <button type="button" id="clearDraft" style="margin-left:8px;background:#64756a">Clear Saved Draft</button>
     </form>
 
     <div class="card preview" id="preview">
@@ -224,20 +225,54 @@ footer {
 </footer>
 
 <script>
-document.getElementById("communityForm").addEventListener("submit", function(event) {
-  event.preventDefault();
+(function () {
+  const form = document.getElementById("communityForm");
+  const storageKey = "agroverse-community-draft-v1";
+  const preview = document.getElementById("preview");
 
-  const title = document.getElementById("title").value.trim();
-  const topic = document.getElementById("topic").value;
-  const message = document.getElementById("message").value.trim();
+  function showDraft(draft) {
+    document.getElementById("title").value = draft.title || "";
+    document.getElementById("topic").value = draft.topic || "";
+    document.getElementById("message").value = draft.message || "";
+    document.getElementById("previewTitle").textContent = draft.title || "";
+    document.getElementById("previewTopic").textContent = "Topic: " + (draft.topic || "");
+    document.getElementById("previewMessage").textContent = draft.message || "";
+    preview.style.display = "block";
+  }
 
-  if (!title || !topic || !message) return;
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved) showDraft(JSON.parse(saved));
+  } catch (error) {
+    console.warn("AGROVERSE could not load the local draft.", error);
+  }
 
-  document.getElementById("previewTitle").textContent = title;
-  document.getElementById("previewTopic").textContent = "Topic: " + topic;
-  document.getElementById("previewMessage").textContent = message;
-  document.getElementById("preview").style.display = "block";
-});
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const draft = {
+      title: document.getElementById("title").value.trim(),
+      topic: document.getElementById("topic").value,
+      message: document.getElementById("message").value.trim()
+    };
+    if (!draft.title || !draft.topic || !draft.message) return;
+
+    showDraft(draft);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(draft));
+      document.getElementById("preview").querySelector("p:last-child").textContent =
+        "Saved on this device only — not published or shared.";
+    } catch (error) {
+      document.getElementById("preview").querySelector("p:last-child").textContent =
+        "Preview only. This browser could not save the draft.";
+    }
+  });
+
+  document.getElementById("clearDraft").addEventListener("click", function () {
+    try { localStorage.removeItem(storageKey); } catch (error) {}
+    form.reset();
+    preview.style.display = "none";
+  });
+})();
 </script>
 
 
