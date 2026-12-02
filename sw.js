@@ -1,4 +1,4 @@
-const CACHE_NAME = "agroverse-shell-v5";
+const CACHE_NAME = "agroverse-shell-v6";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -25,6 +25,8 @@ const APP_FILES = [
   "./animal-health.html",
   "./farm-dashboard.html",
   "./account.html",
+  "./privacy.html",
+  "./admin.html",
   "./manifest.json",
   "./assets/agroverse-icon.svg"
 ];
