@@ -57,16 +57,16 @@ footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:
 </header>
 
 <section class="hero">
-<h1>🤖 AI Agriculture Assistant</h1>
-<p>Your digital farming knowledge companion</p>
+<h1>🌍 Global AI Agriculture Assistant</h1>
+<p>Global agriculture knowledge — crops, soil, livestock, water & farm technology</p>
 </section>
 
 <main class="container">
 
 <div class="chatbox">
 <div class="chat-header">
-<h2>🌱 Agroverse Assistant</h2>
-<p>Basic agriculture information demo</p>
+<h2>🌍 AGROVERSE Global Agriculture Assistant</h2>
+<p>Agriculture-only knowledge mode • Global topics</p>
 </div>
 
 <div class="messages" id="messages">
@@ -99,7 +99,7 @@ What would you like to learn today?</div>
 </div>
 
 <div class="note">
-<strong>Important:</strong> This is an offline demonstration assistant using predefined answers. It is not connected to a live AI model and cannot diagnose crop diseases or recommend exact pesticide and fertilizer doses. Verify farm decisions with local agricultural experts and soil-test results.
+<strong>Important:</strong> AGROVERSE is currently running in offline knowledge mode. It covers agriculture topics from around the world, but it is not yet connected to a live AI model or real-time research database. Answers are educational starting points, not a substitute for local diagnosis. For regulated pesticides, fertilizers or veterinary medicines, follow your country's official rules and product labels and consult qualified local experts.
 </div>
 
 </main>
@@ -122,44 +122,56 @@ function addMessage(text, type){
   messages.scrollTop = messages.scrollHeight;
 }
 
+const agricultureKnowledge = [
+  {keys:["soil","mitti","pH","salinity","soil health"],title:"SOIL HEALTH",body:"Start with a representative soil test for pH, electrical conductivity, organic carbon and locally relevant nutrients. Improve soil structure with suitable organic matter, keep soil covered where practical, reduce erosion and avoid traffic on wet soil. Re-test after management changes. Soil needs vary by field; do not apply amendments from symptoms alone."},
+  {keys:["moisture","water holding","dry soil"],title:"SOIL MOISTURE",body:"Soil moisture can be assessed with a calibrated sensor, tensiometer, feel-and-appearance method or gravimetric sampling. For gravimetric moisture (dry basis): (wet soil mass − dry soil mass) ÷ dry soil mass × 100. For wet basis, divide water mass by wet soil mass. Use net soil mass after subtracting container tare."},
+  {keys:["compost","vermicompost","manure","organic matter"],title:"COMPOST & ORGANIC MATTER",body:"Composting recycles plant residues and suitable organic materials into a more stable soil amendment. Maintain a balanced mix of dry carbon-rich and moist nitrogen-rich materials, adequate aeration and moisture, and allow the material to mature. Use well-finished compost and avoid contaminated feedstocks."},
+  {keys:["organic farming","organic"],title:"ORGANIC FARMING",body:"Organic systems combine rotations, diverse cropping, composts and permitted nutrient sources, habitat for beneficial organisms, preventive crop health and approved biological controls. Certification rules differ by country and market. Check the relevant national standard before making organic claims."},
+  {keys:["irrigation","drip","water management"],title:"IRRIGATION",body:"Choose irrigation according to crop, soil texture, slope, water quality, climate and available infrastructure. Drip can deliver water near roots; sprinklers suit some field and horticultural crops; surface systems need careful land and flow management. Schedule using crop stage, soil moisture and weather rather than a fixed calendar alone."},
+  {keys:["drought","dryland","rainfed"],title:"DRYLAND & RAINFED FARMING",body:"Risk-reduction options include locally adapted varieties, timely sowing, residue or mulch cover, contour-based water conservation, suitable crop mixtures and a plan for dry spells. Match crop duration to the dependable rainfall window and seek local extension guidance."},
+  {keys:["rice","paddy"],title:"RICE",body:"Rice systems vary widely: irrigated lowland, rainfed lowland, upland and direct-seeded systems have different water and weed needs. Use locally recommended varieties, clean seed, balanced nutrients, integrated weed management and water practices suited to the production system."},
+  {keys:["wheat"],title:"WHEAT",body:"Wheat performance depends on sowing window, temperature during grain filling, soil fertility and water availability. Select a locally recommended variety, sow at the advised time and spacing, test soil, and monitor weeds, rusts and other diseases with local identification support."},
+  {keys:["maize","corn"],title:"MAIZE",body:"Maize needs a suitable hybrid or variety, good establishment, adequate nutrition and water around flowering and grain filling. Rotate where possible and scout for fall armyworm and other pests. Use integrated pest management and only locally registered products when needed."},
+  {keys:["cotton"],title:"COTTON",body:"Cotton management includes region-suited varieties, timely planting, crop geometry, soil-test-based nutrition, moisture management and frequent scouting. Conserve natural enemies and use integrated pest management for sucking pests and bollworms. Follow local resistance-management and product-label guidance."},
+  {keys:["soybean","soya"],title:"SOYBEAN",body:"Use quality seed and varieties adapted to local maturity and rainfall. Ensure suitable drainage, seed treatment only as recommended locally, timely weed control and scouting for defoliators and pod pests. Avoid waterlogging and rotate crops to reduce recurring problems."},
+  {keys:["pulses","lentil","chickpea","gram","pigeon pea","tur","arhar","beans"],title:"PULSES & LEGUMES",body:"Legumes can contribute biologically fixed nitrogen when compatible rhizobia and healthy nodulation are present. Use crop-specific inoculants where recommended, avoid prolonged waterlogging, rotate crops and monitor pod borers, wilts and other locally important problems."},
+  {keys:["vegetable","tomato","onion","chilli","pepper","okra","potato"],title:"VEGETABLE CROPS",body:"Use healthy seed or planting material, suitable nursery hygiene, crop rotation, good drainage and regular scouting. Diagnose problems before treatment. Harvest hygiene and safe handling are important; pesticide choices and pre-harvest intervals must follow local labels."},
+  {keys:["fruit","orchard","mango","banana","citrus","grape","apple","pomegranate"],title:"FRUIT & ORCHARD CROPS",body:"Plan orchard crops around climate, chill or heat needs, soil drainage, water quality, pollination and market access. Use true-to-type healthy planting material, canopy management, soil cover, integrated nutrient management and pest monitoring."},
+  {keys:["coffee","cocoa","cacao","tea","coconut","rubber","oil palm"],title:"PLANTATION & TROPICAL CROPS",body:"Plantation systems require crop- and region-specific shade, spacing, water, nutrition and harvest management. Protect soil with ground cover, monitor pests and diseases, and use certified or traceable planting material where available."},
+  {keys:["greenhouse","polyhouse","protected cultivation"],title:"PROTECTED CULTIVATION",body:"Protected structures allow greater control over temperature, humidity, rain and pests, but need ventilation, sanitation, irrigation management and monitoring. Select structures and crops based on local climate, investment, skills and reliable market demand."},
+  {keys:["hydroponic","hydroponics","soilless"],title:"HYDROPONICS & SOILLESS CULTURE",body:"Hydroponics grows plants with nutrient solutions or inert substrates. Success depends on water quality, nutrient formulation, pH and EC monitoring, oxygenation, sanitation and backup plans for power or pump failures. Start with a small trial and food-safe materials."},
+  {keys:["pest","insect","aphid","whitefly","thrips","bollworm"],title:"INSECT PEST MANAGEMENT",body:"Identify the pest and crop stage first. Scout regularly, record infestation trends, conserve beneficial insects, use cultural and mechanical controls, and consider biological options. If a pesticide is justified, use only a product registered for that crop and pest in your country and follow its label exactly."},
+  {keys:["disease","fungus","fungal","bacteria","virus","wilt","blight","rust"],title:"PLANT DISEASE MANAGEMENT",body:"Compare symptoms across several plants and check roots, stems, leaf surfaces, weather and field pattern. Distinguish infectious disease from nutrient, water, chemical or heat stress. Use clean planting material, rotation, sanitation and resistant varieties where available; confirm diagnosis before treatment."},
+  {keys:["weed","weeds","herbicide"],title:"WEED MANAGEMENT",body:"Integrated weed management combines prevention, crop competition, rotation, timely mechanical or hand control, mulching and carefully selected herbicides where legal and appropriate. Prevent weeds from setting seed and rotate modes of action according to local resistance guidance."},
+  {keys:["livestock","cattle","cow","buffalo","dairy","goat","sheep"],title:"LIVESTOCK & DAIRY",body:"Good livestock systems depend on clean water, balanced species-appropriate feed, shelter, hygiene, welfare, vaccination and parasite control plans developed with a veterinarian. Isolate sick animals appropriately and seek qualified diagnosis; do not self-prescribe veterinary medicines."},
+  {keys:["poultry","chicken","broiler","layer"],title:"POULTRY",body:"Poultry health relies on biosecurity, clean water, suitable feed, ventilation, litter management, stocking density and a veterinarian-guided vaccination plan. Keep records of mortality, feed and egg or weight performance and seek prompt professional help for unusual illness."},
+  {keys:["fish","aquaculture","pond","shrimp","fish farming"],title:"AQUACULTURE",body:"Aquaculture planning considers species, water source, dissolved oxygen, temperature, pH, ammonia, stocking density, feed quality and biosecurity. Monitor water regularly and obtain local technical advice before stocking or using treatments."},
+  {keys:["beekeeping","bee","honey","apiculture"],title:"BEEKEEPING & POLLINATION",body:"Healthy colonies need suitable forage, clean water, appropriate hive placement, swarm and disease monitoring, and careful handling. Coordinate pesticide-risk reduction with nearby growers and follow local bee-health guidance."},
+  {keys:["climate change","climate smart","heat stress","frost","weather"],title:"CLIMATE-SMART AGRICULTURE",body:"Climate adaptation can include locally adapted crop calendars, diversified rotations, water harvesting, soil cover, heat- or drought-tolerant varieties, agroforestry and weather-informed decisions. No single practice fits every climate zone."},
+  {keys:["agroforestry","forestry","trees on farm"],title:"AGROFORESTRY",body:"Agroforestry combines trees with crops and/or livestock. Select compatible species based on rainfall, soil, root competition, shade, products, local biodiversity and regulations. Plan spacing and long-term management before planting."},
+  {keys:["machinery","tractor","mechanization","farm equipment"],title:"FARM MECHANIZATION",body:"Choose machinery based on farm size, soil, crop, labour availability, service access, safety and total operating cost—not purchase price alone. Check guarding, training, maintenance and safe operating instructions."},
+  {keys:["precision agriculture","remote sensing","drone","satellite","sensor","iot"],title:"PRECISION AGRICULTURE",body:"Sensors, satellite imagery, drones and GPS can help observe field variability and target scouting or inputs. Validate data on the ground, understand sensor limitations and comply with local drone, privacy and aviation rules."},
+  {keys:["farm business","marketing","market price","storage","post harvest"],title:"FARM BUSINESS & POST-HARVEST",body:"Estimate full production costs, expected grade and yield, transport, storage losses, buyer requirements and payment terms. Harvest at suitable maturity, handle produce gently, maintain traceability and compare multiple market channels."},
+  {keys:["farm safety","pesticide safety","spray safety"],title:"FARM & INPUT SAFETY",body:"Read the full product label and local regulations before using any crop-protection product. Wear required protective equipment, never mix products unless the label explicitly permits it, protect water and pollinators, and observe re-entry and pre-harvest intervals. Keep chemicals away from children and animals."}
+];
+
 function getAnswer(question){
-  const q = question.toLowerCase();
-
-  if(q.includes("soil") || q.includes("mitti")){
-    return "SOIL HEALTH 🌱\n\n• Get a soil test to understand nutrient levels and pH.\n• Add suitable organic matter to improve soil structure.\n• Avoid unnecessary fertilizer application.\n• Maintain soil moisture and prevent erosion.\n\nThe best treatment depends on your soil test report.";
+  const q = question.toLowerCase().trim();
+  const greetings = ["hello","hi","hey","namaste"];
+  if(greetings.some(word => q === word || q.startsWith(word + " "))){
+    return "Hello! 🌍🌱 I am AGROVERSE Global Agriculture Knowledge Assistant. Ask me about crops, soils, irrigation, plant health, livestock, aquaculture, farm technology or agricultural business anywhere in the world.";
   }
-
-  if(q.includes("organic")){
-    return "ORGANIC FARMING 🌿\n\nOrganic farming focuses on natural nutrient cycles, compost, crop rotation, biodiversity and biological pest management.\n\nChoose practices according to your crop, soil and local conditions.";
+  const ranked = agricultureKnowledge.map(item => ({
+    item,
+    score: item.keys.reduce((score,key) => score + (q.includes(key) ? Math.max(2,key.length) : 0),0)
+  })).filter(entry => entry.score > 0).sort((a,b) => b.score - a.score);
+  if(!ranked.length){
+    return "I am focused only on agriculture. 🌱\n\nTry asking about a crop, soil type, climate, irrigation, fertilizer, pest, plant disease, livestock, fisheries, forestry, farm machinery or agricultural technology.\n\nFor accurate local decisions, include your country or region, crop and growth stage.";
   }
-
-  if(q.includes("irrigation") || q.includes("water") || q.includes("drip")){
-    return "IRRIGATION 💧\n\nDrip irrigation delivers water close to plant roots. It can help reduce water loss and improve water-use efficiency.\n\nCheck soil moisture, crop stage and local weather before irrigation.";
-  }
-
-  if(q.includes("rotation") || q.includes("crop cycle")){
-    return "CROP ROTATION 🌾\n\nCrop rotation means growing different crops in sequence on the same land.\n\nIt can support soil health, diversify production and help interrupt some pest and disease cycles.\n\nChoose crops suited to your region and soil.";
-  }
-
-  if(q.includes("cotton")){
-    return "COTTON FARMING 🌱\n\nImportant cotton management topics include:\n• Suitable variety selection\n• Timely sowing\n• Soil testing and balanced nutrition\n• Regular field monitoring\n• Integrated pest management\n• Timely harvesting\n\nLocal recommendations depend on your region and crop condition.";
-  }
-
-  if(q.includes("fertilizer") || q.includes("nutrient")){
-    return "PLANT NUTRITION 🧪\n\nPlants need nutrients such as nitrogen, phosphorus and potassium, along with secondary and micronutrients.\n\nUse a soil test and crop-specific recommendations to select suitable fertilizer sources and quantities.";
-  }
-
-  if(q.includes("disease") || q.includes("pest")){
-    return "CROP HEALTH 🔍\n\nStart by observing affected leaves, stems and plant growth. Note how many plants are affected and whether symptoms are spreading.\n\nCorrect identification is important before choosing any treatment. Consult a local agriculture expert for diagnosis.";
-  }
-
-  if(q.includes("hello") || q.includes("hi")){
-    return "Hello! 🌱 Welcome to Agroverse. Ask me an agriculture question about crops, soil, irrigation or farming methods.";
-  }
-
-  return "Thanks for your question! 🌱\n\nI am currently a basic demo assistant with limited predefined answers.\n\nTry asking about soil health, organic farming, cotton, irrigation, crop rotation, fertilizer or plant health.";
+  const best = ranked.slice(0,2);
+  return best.map(({item}) => item.title + "\n\n" + item.body).join("\n\n━━━━━━━━━━━━━━━━\n\n") +
+    "\n\n🌍 Global note: agricultural practices differ by country, climate, soil and law. Share your location and crop stage for more relevant guidance. For diagnosis or regulated input use, confirm with a qualified local agricultural adviser and official label or extension guidance.";
 }
-
 function sendQuestion(){
   const question = input.value.trim();
   if(!question) return;
