@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow read, create, update, delete: if isOwner(uid);
+      match /farmRecords/{recordId} {
+        allow read, create, update, delete: if isOwner(uid);
+      }
+    }
+
+    // Community and marketplace collections remain closed until moderation,
+    // seller verification, validation and transaction workflows are deployed.
+    match /communityPosts/{postId} { allow read, write: if false; }
+    match /marketListings/{listingId} { allow read, write: if false; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
