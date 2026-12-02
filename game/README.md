@@ -31,3 +31,12 @@ A browser prototype cannot immediately match the scale, visual fidelity or conte
 
 ## Run locally
 Serve the repository with any local static web server and open `game/index.html`. Three.js is loaded from jsDelivr, so an internet connection is needed for the current prototype.
+
+
+## India-first global world foundation (Milestone 1)
+- Added `world-data.js`, a data-driven registry for India and planned international destinations.
+- India is the starting country, with state/Union Territory directory data and city destinations.
+- Maharashtra includes Nagpur, Saoner and Mumbai as prototype-labelled locations; other destinations are explicitly labelled planned.
+- Added an in-game World Map / Global Atlas panel accessible from the life panel.
+- The atlas distinguishes prototype data from planned expansion so the UI does not claim that every listed country or city is already playable.
+- This is a foundation milestone, not a completed full-country map. Next: connect location selection to streamed playable regions and build the first detailed Nagpur district.
