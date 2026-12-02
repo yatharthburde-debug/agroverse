@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agroverse | Farming Community</title>
+<style>
+:root {
+  --green: #176b3a;
+  --dark: #123d28;
+  --light: #eaf5ed;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f8f5;
+  color: #203329;
+}
+header {
+  background: var(--white);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 2px 12px #0000000c;
+}
+.logo { font-size: 25px; font-weight: 800; color: var(--green); }
+nav { display: flex; flex-wrap: wrap; gap: 17px; }
+nav a { color: #304b3a; text-decoration: none; font-size: 14px; }
+nav a:hover { color: var(--green); }
+.hero {
+  background: linear-gradient(120deg, #104b2d, #27864c);
+  color: white;
+  padding: 65px 8%;
+  text-align: center;
+}
+.hero h1 { font-size: 42px; margin: 0 0 15px; }
+.hero p { max-width: 650px; margin: auto; line-height: 1.7; }
+.container { max-width: 1100px; margin: auto; padding: 35px 20px; }
+.section-title { color: var(--dark); margin-bottom: 20px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: white;
+  padding: 23px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #173b2410;
+}
+.card h3 { color: var(--green); margin-top: 0; }
+.card p { line-height: 1.6; color: #617066; }
+.icon { font-size: 30px; }
+.form-card { margin-top: 30px; }
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  border: 1px solid #d8e2da;
+  border-radius: 8px;
+  font: inherit;
+}
+textarea { min-height: 120px; resize: vertical; }
+button {
+  background: var(--green);
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover { background: var(--dark); }
+.notice {
+  background: var(--light);
+  border-left: 4px solid var(--green);
+  padding: 15px;
+  border-radius: 7px;
+  line-height: 1.6;
+}
+.preview {
+  display: none;
+  margin-top: 20px;
+  border: 1px solid #cfe0d2;
+}
+footer {
+  text-align: center;
+  background: #123d28;
+  color: white;
+  padding: 25px;
+  margin-top: 30px;
+}
+@media(max-width:600px) {
+  .hero h1 { font-size: 31px; }
+  header { padding: 16px 5%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌱 AGROVERSE</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="crops.html">Crop Library</a>
+    <a href="knowledge.html">Knowledge</a>
+    <a href="tools.html">Farm Tools</a>
+    <a href="weather.html">Weather</a>
+    <a href="news.html">Agriculture News</a>
+    <a href="community.html">Community</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Global Farming Community</h1>
+  <p>Connect through agricultural knowledge, exchange farming experiences and explore ideas that can help build a better future for agriculture.</p>
+</section>
+
+<main class="container">
+
+  <h2 class="section-title">Explore Our Community</h2>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon">💬</div>
+      <h3>Farmer Discussions</h3>
+      <p>Explore agricultural topics, farming methods and practical ideas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌾</div>
+      <h3>Farming Experiences</h3>
+      <p>Learn from crop experiences, field observations and farming practices.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏆</div>
+      <h3>Success Stories</h3>
+      <p>Discover inspiring examples of innovation and agricultural progress.</p>
+    </div>
+    <div class="card">
+      <div class="icon">❓</div>
+      <h3>Ask Questions</h3>
+      <p>Prepare agricultural questions and share ideas for discussion.</p>
+    </div>
+  </div>
+
+  <section class="form-card card">
+    <h2 class="section-title">Share Your Farming Question or Idea</h2>
+    <p>Write a question, farming experience or useful agricultural idea.</p>
+
+    <form id="communityForm">
+      <label for="topic">Select Topic</label>
+      <select id="topic" required>
+        <option value="">Choose a topic</option>
+        <option>Crop Management</option>
+        <option>Organic Farming</option>
+        <option>Soil Health</option>
+        <option>Plant Diseases</option>
+        <option>Irrigation</option>
+        <option>Smart Farming</option>
+        <option>Other Agriculture Topics</option>
+      </select>
+
+      <label for="title">Title</label>
+      <input id="title" type="text" maxlength="100"
+        placeholder="Enter your question or idea title" required>
+
+      <label for="message">Your Message</label>
+      <textarea id="message" maxlength="1000"
+        placeholder="Write your farming question or experience..." required></textarea>
+
+      <button type="submit">Preview My Post</button>
+    </form>
+
+    <div class="card preview" id="preview">
+      <h3 id="previewTitle"></h3>
+      <p id="previewTopic"></p>
+      <p id="previewMessage"></p>
+      <p><strong>Preview only — not published.</strong></p>
+    </div>
+  </section>
+
+  <h2 class="section-title" style="margin-top:40px;">Community Guidelines</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🌿 Share Knowledge</h3>
+      <p>Share useful, respectful and agriculture-related information.</p>
+    </div>
+    <div class="card">
+      <h3>🤝 Respect Everyone</h3>
+      <p>Respect different farming methods, experiences and opinions.</p>
+    </div>
+    <div class="card">
+      <h3>🔍 Share Reliable Information</h3>
+      <p>Avoid misleading claims. Verify important agricultural advice.</p>
+    </div>
+  </div>
+
+  <div class="notice" style="margin-top:25px;">
+    <strong>Community feature status:</strong> This is currently a frontend demo.
+    Your preview is displayed only on this page. Posts are not saved,
+    published or shared with other visitors. A backend, database and
+    moderation system will be needed for a real global community.
+    Do not enter personal contact details or private information.
+  </div>
+
+</main>
+
+<footer>
+  <h3>🌱 AGROVERSE</h3>
+  <p>Knowledge • Innovation • Sustainable Agriculture</p>
+  <p>© 2026 AGROVERSE. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("communityForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const title = document.getElementById("title").value.trim();
+  const topic = document.getElementById("topic").value;
+  const message = document.getElementById("message").value.trim();
+
+  if (!title || !topic || !message) return;
+
+  document.getElementById("previewTitle").textContent = title;
+  document.getElementById("previewTopic").textContent = "Topic: " + topic;
+  document.getElementById("previewMessage").textContent = message;
+  document.getElementById("preview").style.display = "block";
+});
+</script>
+
+</body>
+</html>
