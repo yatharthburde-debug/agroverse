@@ -1,2 +1,62 @@
-# agroverse
-AGROVERSE – A modern agriculture information platform featuring crop guides, smart farming, organic agriculture, soil knowledge, plant diseases, and innovative farming technologies. Built with HTML, CSS, and JavaScript.
+# AGROVERSE
+
+**Growing Knowledge. Growing the Future.**
+
+AGROVERSE is an agriculture learning and planning website built with HTML, CSS and JavaScript. It brings crop information, soil education, farming calculators and agriculture resources into one place.
+
+## Explore the website
+
+- **Home** — platform overview and links to agriculture resources.
+- **Crop Library** — crop growing conditions, soil needs and trial-planning notes for Indian and international crops.
+- **Knowledge Center & Encyclopedia** — general agriculture learning material.
+- **Organic Farming** — crop-oriented organic farming starter guides and safe-practice notes.
+- **Disease & Pest Library** — educational crop-health information and integrated management principles.
+- **Soil Health** — soil types, testing, nutrients, pH, organic matter and soil-care topics.
+- **Farm Tools** — seed-rate, fertilizer-quantity, irrigation-volume, yield, plant-spacing, land-area, rainfall, germination, farm-profit, soil-moisture and plant-stand calculators.
+- **Bharat Agri Lab** — wet- and dry-weight soil-moisture calculations.
+- **Weather & Farming Calendar** — weather information and seasonal planning.
+- **Market Prices** — market-information display and links to official market resources.
+- **Academy, Research, Schemes, Machinery and Business Hub** — agriculture learning and reference links.
+- **Community** — local draft preview and save on the current browser/device.
+
+## Technology
+
+- Static HTML pages
+- CSS responsive layouts
+- Vanilla JavaScript
+- GitHub Pages hosting
+- Open-Meteo weather data integration
+- Browser local storage for a private community draft
+- Service worker and web app manifest files are present; final installation/offline testing is still pending
+
+## Important feature status
+
+AGROVERSE is currently a primarily static, educational website.
+
+- Community drafts stay in the visitor's own browser. They are not published to a shared community.
+- Marketplace is an information catalogue. Seller accounts, checkout and payments are not active.
+- Weather and market data depend on external services and may be unavailable or delayed. Always check the source and report date.
+- The AI page includes an offline agriculture knowledge helper. A Cloudflare Worker backend has been prepared in `cloudflare-worker/worker.js`, but it is **not deployed or active** yet. See [AI-SETUP.md](AI-SETUP.md).
+- Crop guides and calculators are educational tools, not a substitute for local soil testing, official product labels or advice from a qualified agricultural extension professional.
+
+## Run locally
+
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
+3. For service-worker testing, use a local development server rather than opening files directly.
+
+## Publish with GitHub Pages
+
+The project is designed for GitHub Pages. In the repository settings, enable Pages for the `main` branch and the root folder. Changes pushed to `main` are then published by GitHub Pages.
+
+## Development priorities
+
+1. Expand and verify crop, soil, pest and disease knowledge.
+2. Improve calculators and usability across devices.
+3. Verify external data sources and provide clear freshness/source notes.
+4. Add secure backend services only when hosting, privacy, moderation and ongoing costs are properly arranged.
+5. Complete final PWA installation and offline checks before calling the release ready.
+
+---
+
+AGROVERSE — Knowledge • Innovation • Sustainable Agriculture
