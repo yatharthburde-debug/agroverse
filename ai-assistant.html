@@ -58,7 +58,7 @@ footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:
 
 <section class="hero">
 <h1>🌍 Global AI Agriculture Assistant</h1>
-<p>Global agriculture knowledge — crops, soil, livestock, water & farm technology</p>
+<p>Worldwide crop and farm knowledge • Soil • Water • Plant health • Livestock • Technology</p>
 </section>
 
 <main class="container">
@@ -66,7 +66,7 @@ footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:
 <div class="chatbox">
 <div class="chat-header">
 <h2>🌍 AGROVERSE Global Agriculture Assistant</h2>
-<p>Agriculture-only knowledge mode • Global topics</p>
+<p>Offline agriculture knowledge engine • Global crop and farm topics</p>
 </div>
 
 <div class="messages" id="messages">
@@ -86,12 +86,12 @@ Ask about crops grown anywhere in the world, soils, irrigation, pests, diseases,
 <button class="suggestion" data-question="What is organic farming?">Organic Farming</button>
 <button class="suggestion" data-question="Tell me about drip irrigation">Drip Irrigation</button>
 <button class="suggestion" data-question="What is crop rotation?">Crop Rotation</button>
-<button class="suggestion" data-question="Tell me about cotton farming">Cotton Farming</button>
+<button class="suggestion" data-question="Tell me about cotton farming">Cotton Farming</button>\n<button class="suggestion" data-question="How do I plan crop rotation?">Crop Rotation</button>\n<button class="suggestion" data-question="How can I test soil nutrients?">Soil Testing</button>\n<button class="suggestion" data-question="How can I start oyster mushroom cultivation?">Mushroom Farming</button>\n<button class="suggestion" data-question="How does sericulture work?">Sericulture</button>
 </div>
 </div>
 
 <div class="note">
-<strong>Important:</strong> AGROVERSE is currently running in offline knowledge mode. It covers agriculture topics from around the world, but it is not yet connected to a live AI model or real-time research database. Answers are educational starting points, not a substitute for local diagnosis. For regulated pesticides, fertilizers or veterinary medicines, follow your country's official rules and product labels and consult qualified local experts.
+<strong>Important:</strong> AGROVERSE currently uses an offline, keyword-matched agriculture knowledge engine. It is not a live generative AI model and does not fetch current local research, weather, prices or regulations. Answers are educational starting points, not a substitute for field diagnosis. For regulated pesticides, fertilizers or veterinary medicines, follow your country's official rules and product labels and consult qualified local experts.
 </div>
 
 </main>
@@ -170,24 +170,64 @@ const agricultureKnowledge = [
   {keys:["precision agriculture","remote sensing","drone","satellite","sensor","iot"],title:"PRECISION AGRICULTURE",body:"Sensors, satellite imagery, drones and GPS can help observe field variability and target scouting or inputs. Validate data on the ground, understand sensor limitations and comply with local drone, privacy and aviation rules."},
   {keys:["farm business","marketing","market price","storage","post harvest"],title:"FARM BUSINESS & POST-HARVEST",body:"Estimate full production costs, expected grade and yield, transport, storage losses, buyer requirements and payment terms. Harvest at suitable maturity, handle produce gently, maintain traceability and compare multiple market channels."},
   {keys:["farm safety","pesticide safety","spray safety"],title:"FARM & INPUT SAFETY",body:"Read the full product label and local regulations before using any crop-protection product. Wear required protective equipment, never mix products unless the label explicitly permits it, protect water and pollinators, and observe re-entry and pre-harvest intervals. Keep chemicals away from children and animals."}
+  {keys:["soil texture","sandy soil","clay soil","loamy soil"],title:"SOIL TEXTURE & STRUCTURE",body:"Texture is the proportion of sand, silt and clay; structure describes how particles form aggregates. Sandy soils usually drain quickly, while clay-rich soils often hold more water but may drain slowly. Confirm texture with a field or laboratory method, then manage organic matter, traffic and irrigation to suit the soil."},
+  {keys:["soil test","soil testing","nutrient test"],title:"SOIL TESTING",body:"Collect representative samples from consistent field zones using clean tools and the laboratory's sampling depth instructions. Keep unusual patches separate. Request tests suited to the crop and region, such as pH, electrical conductivity, organic carbon and relevant nutrients. Interpret results with local recommendations rather than applying a generic fertilizer dose."},
+  {keys:["nitrogen","phosphorus","potassium","npk","macronutrient"],title:"PLANT NUTRIENTS & NPK",body:"Nitrogen supports leafy growth, phosphorus is involved in energy transfer and early root development, and potassium supports water regulation and many plant processes. Nutrient need depends on crop, yield target, soil test, growth stage and local rules. Avoid diagnosing deficiencies from one leaf symptom alone."},
+  {keys:["micronutrient","zinc","iron","boron","sulphur","sulfur"],title:"MICRONUTRIENTS",body:"Plants require small amounts of elements such as zinc, iron, boron, manganese, copper and molybdenum. Availability is strongly affected by soil pH, drainage and organic matter. Confirm suspected deficiency with soil or plant analysis before applying micronutrients; excess can also harm crops."},
+  {keys:["fertilizer","fertiliser","fertilizer schedule","fertiliser schedule"],title:"FERTILIZER PLANNING",body:"Build a fertilizer plan from crop nutrient removal, soil test, previous crop, manure credits, irrigation and growth stage. Split mobile nutrients where local recommendations advise it and place inputs safely to avoid seed or root injury. Product rates and permitted materials differ by country; use official crop recommendations and labels."},
+  {keys:["seed quality","seed treatment","germination","seed rate"],title:"SEED QUALITY & ESTABLISHMENT",body:"Use certified or otherwise traceable seed suited to local climate, season and market. Check the label, lot and germination information; store seed cool and dry. Follow local rules for any seed treatment, and never use treated seed for food or feed. Correct sowing depth and moisture support uniform emergence."},
+  {keys:["crop rotation","rotation"],title:"CROP ROTATION",body:"Rotate crops from different botanical families and with different rooting patterns where practical. Rotations can interrupt pest and disease cycles, diversify farm income and improve soil cover. Choose sequences that fit rainfall, irrigation, machinery, labour and market access; a rotation is not automatically suitable for every field."},
+  {keys:["cover crop","green manure","living mulch"],title:"COVER CROPS & GREEN MANURES",body:"Cover crops protect soil between cash crops, support soil biology and can capture leftover nutrients. Legumes may add biologically fixed nitrogen when compatible rhizobia are active. Select species for local water availability and termination options so the cover crop does not compete with the next crop."},
+  {keys:["mulching","mulch","crop residue"],title:"MULCHING & RESIDUE MANAGEMENT",body:"Organic or suitable synthetic mulches can reduce evaporation, moderate soil temperature and suppress some weeds. Keep mulch away from plant stems where it may encourage rot or pests. Manage residues to avoid spreading disease and follow local guidance on residue burning and conservation."},
+  {keys:["companion planting","intercropping","mixed cropping"],title:"INTERCROPPING & COMPANION PLANTING",body:"Intercropping combines crops with complementary growth duration, canopy or rooting patterns. Design row ratios and planting dates to reduce competition for light, water and nutrients. Use locally tested combinations and compare them with a sole-crop strip before scaling up."},
+  {keys:["pollination","pollinator","flowering"],title:"POLLINATION & FLOWERING",body:"Pollination requirements differ: some crops self-pollinate, while others rely on wind, insects or managed pollinators. Protect flowering habitats, avoid pesticide exposure during pollinator activity and plan compatible varieties where cross-pollination is required. Confirm crop-specific pollination needs locally."},
+  {keys:["pruning","training","canopy management"],title:"PRUNING & CANOPY MANAGEMENT",body:"Pruning and training are crop-specific tools to manage light, airflow, plant structure and harvest access. Timing and intensity depend on species, age, climate and production system. Use clean, suitable tools and avoid severe pruning during stressful weather or when disease risk is high."},
+  {keys:["nursery","seedling","transplanting"],title:"NURSERY & TRANSPLANTING",body:"A healthy nursery uses clean trays or beds, safe growing media, good drainage, suitable light and careful watering. Harden seedlings gradually before transplanting. Avoid moving visibly diseased plants and follow crop-specific age, spacing and weather recommendations."},
+  {keys:["greenhouse climate","ventilation","humidity"],title:"GREENHOUSE CLIMATE CONTROL",body:"Monitor temperature, relative humidity and leaf wetness risk. Ventilation, shade, heating or evaporative cooling may be needed depending on the climate and structure. Prevent condensation where possible, maintain sanitation and choose controls that can be operated reliably and safely."},
+  {keys:["saline soil","salinity","sodic soil","alkaline soil"],title:"SALINE & SODIC SOILS",body:"Salinity and sodicity are different problems and require diagnosis using appropriate laboratory measurements, including electrical conductivity and sodium-related indicators. Drainage and irrigation-water quality are central. Amendments such as gypsum are not universal fixes; use a soil specialist's interpretation and a field-specific plan."},
+  {keys:["water quality","irrigation water","ec","hard water"],title:"IRRIGATION WATER QUALITY",body:"Water quality assessment may include salinity, sodium hazard, bicarbonate, boron and other locally relevant parameters. Suitability depends on crop sensitivity, soil drainage and irrigation method. Test both source water and soil where salinity is a concern."},
+  {keys:["rainwater harvesting","water harvesting","farm pond"],title:"FARM WATER HARVESTING",body:"Water harvesting options include contour measures, farm ponds, roof collection and field bunds, depending on terrain, soil, rainfall and local permissions. Design for safe overflow and sediment management. Check water rights, dam-safety rules and downstream impacts before construction."},
+  {keys:["erosion","soil conservation","contour farming"],title:"SOIL EROSION CONTROL",body:"Reduce erosion by keeping soil covered, maintaining contour-aligned measures where appropriate, stabilizing waterways and avoiding unnecessary disturbance. Match structures to slope, soil and rainfall intensity with local engineering advice; poorly designed bunds can concentrate runoff."},
+  {keys:["post harvest","post-harvest","grain storage","storage"],title:"POST-HARVEST & STORAGE",body:"Dry produce to a safe commodity-specific moisture level, clean and grade it, and store it in suitable clean, dry, pest-managed facilities. Prevent re-wetting and monitor temperature or moisture where possible. Food-safety limits and storage targets vary by commodity and country."},
+  {keys:["food safety","aflatoxin","mycotoxin","contamination"],title:"FOOD SAFETY & MYCOTOXINS",body:"Reduce contamination risk through timely harvest, rapid and uniform drying, clean handling, moisture control and suitable storage. Mould toxins may not be visible or removed by ordinary cooking. Follow official testing and rejection standards for affected commodities."},
+  {keys:["farm accounting","farm budget","cost of cultivation","profit"],title:"FARM COSTS & PROFITABILITY",body:"Record seed, fertilizer, crop protection, irrigation, machinery, labour, rent, finance, transport and post-harvest costs. Separate cash expenses from family labour and owned-resource costs. Calculate break-even yield or price and compare scenarios using realistic local market and weather assumptions."},
+  {keys:["farm diversification","diversification","integrated farming"],title:"FARM DIVERSIFICATION",body:"Diversification can combine crops, livestock, trees, fish or value addition to spread risk and use resources more efficiently. Start with a market and resource assessment: water, feed, skills, labour, capital, biosecurity and regulations. Pilot one component before major investment."},
+  {keys:["agricultural extension","extension service","farm advisory"],title:"AGRICULTURAL EXTENSION & RESEARCH",body:"Use local agricultural universities, government extension services, research stations and credible commodity boards for region-specific recommendations. Compare advice with field conditions and keep simple trial records. New practices should be tested on a small area before whole-farm adoption."},
+  {keys:["regenerative agriculture","conservation agriculture"],title:"REGENERATIVE & CONSERVATION AGRICULTURE",body:"Common principles include minimizing unnecessary soil disturbance, maintaining living roots, keeping soil covered and diversifying crops. Practices must be adapted to local soils, weeds, machinery and water availability. Measure outcomes over multiple seasons rather than relying on a label."},
+  {keys:["agriculture technology","agtech","farm app","farm software"],title:"AGRICULTURAL TECHNOLOGY",body:"Farm software can help with field records, input inventories, crop calendars, weather alerts and cost tracking. Choose tools that work offline if connectivity is limited, protect farm data and verify measurements before making high-cost decisions."},
+  {keys:["vertical farming","indoor farming"],title:"VERTICAL & INDOOR FARMING",body:"Indoor farms control light, temperature, humidity and nutrient delivery, often for leafy greens and herbs. Energy, cooling, capital and market costs can be high. Model operating costs and buyer demand carefully and run a small pilot before investing."},
+  {keys:["mushroom","oyster mushroom","shiitake"],title:"MUSHROOM CULTIVATION",body:"Edible mushroom production depends on species, clean spawn, suitable substrate, pasteurization or sterilization method, humidity, fresh-air exchange and hygiene. Use reputable spawn and food-safe processes. Do not consume unidentified wild mushrooms."},
+  {keys:["sericulture","silkworm","silk"],title:"SERICULTURE",body:"Silkworm rearing depends on healthy disease-free layings, fresh suitable mulberry leaves, clean rearing space, temperature and humidity management and strict hygiene. Follow regional sericulture department guidance for races, leaf supply and disease prevention."},
+  {keys:["hydrology","watershed","watershed management"],title:"WATERSHED MANAGEMENT",body:"Watershed planning manages runoff, soil loss, groundwater recharge and shared water resources across a landscape. Combine field measures with community planning and maintenance. Site design should use local rainfall, slope, drainage and groundwater data."}
+
 ];
 
 function getAnswer(question){
-  const q = question.toLowerCase().trim();
+  const q = question.toLowerCase().trim().replace(/[’']/g,"'");
   const greetings = ["hello","hi","hey","namaste"];
   if(greetings.some(word => q === word || q.startsWith(word + " "))){
     return "Hello! 🌍🌱 I am AGROVERSE Global Agriculture Knowledge Assistant. Ask me about crops, soils, irrigation, plant health, livestock, aquaculture, farm technology or agricultural business anywhere in the world.";
   }
   const ranked = agricultureKnowledge.map(item => ({
     item,
-    score: item.keys.reduce((score,key) => score + (q.includes(key) ? Math.max(2,key.length) : 0),0)
+    score: item.keys.reduce((score,key) => {
+      const term = key.toLowerCase();
+      return score + (q.includes(term) ? Math.max(3,term.length * 1.4) : 0);
+    },0)
   })).filter(entry => entry.score > 0).sort((a,b) => b.score - a.score);
   if(!ranked.length){
-    return "I am focused only on agriculture. 🌱\n\nTry asking about a crop, soil type, climate, irrigation, fertilizer, pest, plant disease, livestock, fisheries, forestry, farm machinery or agricultural technology.\n\nFor accurate local decisions, include your country or region, crop and growth stage.";
+    return "I am focused only on agriculture. 🌱\n\nTry asking about a crop, soil type, climate, irrigation, fertilizer, seed, pest, plant disease, livestock, fisheries, forestry, farm machinery or agricultural technology.\n\nFor a location-specific answer, include your country/region, crop and growth stage. I will not guess local pesticide doses or legal recommendations.";
   }
   const best = ranked.slice(0,2);
+  const context = [];
+  const location = q.match(/\\b(in|at|near|from)\\s+([a-z][a-z .-]{2,35})(?:$|[?,])/i);
+  if(location) context.push("You mentioned: " + location[2].trim() + ".");
+  if(/how (do|to)|grow|cultivat|planting|sow|yield|harvest/.test(q)) context.push("For a practical crop plan, also share the variety, sowing date and crop stage.");
+  if(/disease|symptom|yellow|spots|wilt|rot|pest|insect/.test(q)) context.push("For diagnosis, share clear photos of the whole plant and affected part, crop age, field pattern and recent weather. Similar symptoms can have different causes.");
+  if(/fertili[sz]er|nutrient|deficien|spray|pesticide|fungicide|herbicide/.test(q)) context.push("Input choice and dose depend on the exact crop, product registration, label, soil test and local rules. Do not mix products unless the label specifically allows it.");
   return best.map(({item}) => item.title + "\n\n" + item.body).join("\n\n━━━━━━━━━━━━━━━━\n\n") +
-    "\n\n🌍 Global note: agricultural practices differ by country, climate, soil and law. Share your location and crop stage for more relevant guidance. For diagnosis or regulated input use, confirm with a qualified local agricultural adviser and official label or extension guidance.";
+    (context.length ? "\n\n" + context.join("\n\n") : "") +
+    "\n\n🌍 GLOBAL GUIDANCE: This is an offline educational knowledge base, not a live AI diagnosis or real-time country database. Agricultural practices differ by location, climate, soil, variety and law. Confirm field decisions with your local agricultural extension service and current official guidance.";
 }
 function sendQuestion(){
   const question = input.value.trim();
