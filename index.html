@@ -727,6 +727,16 @@ footer {
       <p>Everything you need to explore agriculture, farming knowledge, technology and business.</p>
     </div>
 
+<div style="margin:20px 0;">
+  <input
+    type="search"
+    id="resourceSearch"
+    placeholder="🔍 Search crops, soil, weather, diseases..."
+    style="width:100%;padding:15px;border:1px solid #cbd9ce;border-radius:10px;font-size:16px;"
+    oninput="searchResources()"
+  >
+</div>
+
     <div class="cards">
 
       <article class="card"><div class="card-body">
@@ -996,6 +1006,19 @@ const observer = new IntersectionObserver(entries => {
 document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
 });
+  
+function searchResources() {
+  const input = document.getElementById("resourceSearch");
+  const query = input.value.toLowerCase().trim();
+
+  const cards = document.querySelectorAll("#all-pages .card");
+
+  cards.forEach(card => {
+    const content = card.innerText.toLowerCase();
+    card.style.display = content.includes(query) ? "" : "none";
+  });
+}
+
 </script>
 
 </body>
