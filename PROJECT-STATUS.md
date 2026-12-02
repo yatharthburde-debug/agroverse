@@ -28,7 +28,7 @@ This file records what is present in the repository and what still needs an exte
 - [x] Firestore rules validate profile, farm-record, community-post and marketplace fields; users cannot approve their own submissions or modify moderation metadata.\n- [x] Firestore composite indexes defined for the ordered approved Community and Marketplace feeds.
 - [x] README and this status document explain feature limitations.
 - [x] Added a dependency-free static QA script (`scripts/qa.py`) to detect duplicate HTML IDs and broken local file/anchor links.
-- [x] Added a GitHub Actions quality workflow for website-link checks and JavaScript syntax checks on pushes and pull requests.
+- [x] Added a GitHub Actions quality workflow for website-link checks, inline JavaScript syntax checks, Firebase Functions syntax checks and Cloudflare Worker syntax checks on pushes and pull requests.\n- [x] Extended static QA to validate Firebase deployment JSON, required Firestore feed indexes, baseline security controls and all service-worker precache file paths.
 - [x] Hardened the live AI Worker with a 20 KB request-body limit before JSON parsing.
 - [x] Web app manifest and service worker are present. The offline cache list includes all 24 HTML pages and the cache version is updated. The new account page is also included in the cache and registers the app shell.
 
