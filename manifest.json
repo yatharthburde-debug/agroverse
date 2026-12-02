@@ -1,0 +1,19 @@
+{
+  "name": "AGROVERSE - Agriculture Knowledge Platform",
+  "short_name": "AGROVERSE",
+  "description": "Agriculture knowledge, crop guides, farming tools and market information.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f5",
+  "theme_color": "#123d2b",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./assets/agroverse-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
