@@ -604,19 +604,13 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
     <button class="menu-btn" id="menuBtn"
       aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-    <nav class="nav-links" id="navLinks">
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#explore">Explore</a>
-        <a href="account.html">Farmer Account</a>
-        <a href="privacy.html">Privacy & Data</a>
-      <a href="#all-pages">All Resources</a>
-       
-      <a href="account.html">Farmer Login</a>
-      <a href="crops.html">Crop Library</a>
-      <a href="knowledge.html">Knowledge Center</a>
-      <a href="tools.html">Farm Tools</a>
-      <a href="#about">About</a>
-      <a href="#explore" class="nav-btn">Discover More →</a>
+      <a href="#all-pages">All Sections</a>
+      <a href="tools.html">Tools</a>
+      <a href="ai-assistant.html">AI Assistant</a>
+      <a href="community.html">Community</a>
+      <a href="account.html" class="nav-btn">Farmer Account</a>
     </nav>
   </div>
 </header>
@@ -656,9 +650,10 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
   <div class="container">
     <div class="search-box">
       <input id="searchInput" type="search"
-        placeholder="Search crops, soil, organic farming..."
-        aria-label="Search agriculture topics">
-      <button onclick="searchTopics()">Search</button>
+        placeholder="Search any section or topic..."
+        aria-label="Search all agriculture sections"
+        onkeydown="if(event.key==='Enter'){document.getElementById('resourceSearch').value=this.value;searchResources();document.getElementById('all-pages').scrollIntoView({behavior:'smooth'});}">
+      <button onclick="document.getElementById('resourceSearch').value=document.getElementById('searchInput').value;searchResources();document.getElementById('all-pages').scrollIntoView({behavior:'smooth'});">Find Topic</button>
     </div>
   </div>
 </section>
@@ -755,181 +750,67 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
 <section class="section" id="all-pages" style="background:#f6faf5">
   <div class="container">
     <div class="section-heading">
-      <small>AGROVERSE DIRECTORY</small>
-      <h2>Explore All Agriculture Resources</h2>
-      <p>Everything you need to explore agriculture, farming knowledge, technology and business.</p>
+      <small>AGROVERSE COMPLETE DIRECTORY</small>
+      <h2>All Sections. All Topics. One Place.</h2>
+      <p>Har section ke andar kya milega, yahin dekho. Topic search karo aur seedha usi page par jao.</p>
     </div>
-
-<div style="margin:20px 0;">
-  <input
-    type="search"
-    id="resourceSearch"
-    placeholder="🔍 Search crops, soil, weather, diseases..."
-    style="width:100%;padding:15px;border:1px solid #cbd9ce;border-radius:10px;font-size:16px;"
-    oninput="searchResources()"
-  >
-</div>
-
-    <div class="cards">
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">01 · CROPS</span>
-        <h3>Crop Library</h3>
-        <p>Explore crops, varieties and cultivation information.</p>
-        <a href="crops.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">02 · LEARNING</span>
-        <h3>Knowledge Center</h3>
-        <p>Learn about farming science and agricultural practices.</p>
-        <a href="knowledge.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">03 · TOOLS</span>
-        <h3>Smart Farming Tools</h3>
-        <p>Use calculators for common farming calculations.</p>
-        <a href="tools.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">04 · WEATHER</span>
-        <h3>Weather Updates</h3>
-        <p>Explore weather information for farming.</p>
-        <a href="weather.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">05 · NEWS</span>
-        <h3>Agriculture News</h3>
-        <p>Find agricultural news and trusted information sources.</p>
-        <a href="news.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">06 · COMMUNITY</span>
-        <h3>Farmer Community</h3>
-        <p>Explore farming discussions and ideas.</p>
-        <a href="community.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">07 · MARKETPLACE</span>
-        <h3>Agriculture Marketplace</h3>
-        <p>Explore agricultural products and equipment categories.</p>
-        <a href="marketplace.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">08 · RESEARCH</span>
-        <h3>Research Center</h3>
-        <p>Discover agricultural research and scientific resources.</p>
-        <a href="research.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">09 · AI</span>
-        <h3>AI Agriculture Assistant</h3>
-        <p>Try the agriculture assistant demonstration.</p>
-        <a href="ai-assistant.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">10 · EDUCATION</span>
-        <h3>Learning Academy</h3>
-        <p>Explore agriculture learning topics and quizzes.</p>
-        <a href="academy.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">11 · BUSINESS</span>
-        <h3>Business Hub</h3>
-        <p>Discover agricultural business ideas and planning.</p>
-        <a href="business.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">12 · GOVERNMENT</span>
-        <h3>Schemes & Subsidies</h3>
-        <p>Find official agriculture scheme information.</p>
-        <a href="schemes.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">13 · ENCYCLOPEDIA</span>
-        <h3>Agriculture Encyclopedia</h3>
-        <p>Explore agricultural topics and crop information.</p>
-        <a href="encyclopedia.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">14 · PLANT HEALTH</span>
-        <h3>Disease & Pest Library</h3>
-        <p>Learn about crop health and plant protection.</p>
-        <a href="disease-library.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">15 · PRICES</span>
-        <h3>Market Prices</h3>
-        <p>Find resources for checking agricultural market prices.</p>
-        <a href="market-prices.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">16 · MACHINERY</span>
-        <h3>Farm Machinery</h3>
-        <p>Explore agricultural equipment and machinery.</p>
-        <a href="machinery.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">17 · SOIL</span>
-        <h3>Soil Health Center</h3>
-        <p>Learn about soil testing and soil management.</p>
-        <a href="soil-health.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">18 · PLANNING</span>
-        <h3>Farming Calendar</h3>
-        <p>Explore crop seasons and monthly farm planning.</p>
-        <a href="farming-calendar.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">19 · INDIA AGRI LAB</span>
-        <h3>Bharat Agri Lab</h3>
-        <p>Calculate soil moisture, explore crops across India, discover low-cost farming ideas and learn agriculture heritage.</p>
-        <a href="bharat-agri-lab.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">20 · ANIMAL HEALTH</span>
-        <h3>Livestock & Animal Health</h3>
-        <p>Learn common cattle, buffalo, goat, sheep, pig, poultry and aquaculture health topics, warning signs and prevention.</p>
-        <a href="animal-health.html" class="card-link">Explore →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">21 · FARM RECORDS</span>
-        <h3>My Farm Dashboard</h3>
-        <p>Keep a private farm diary, record crop activities and track farm income and expenses on your device.</p>
-        <a href="farm-dashboard.html" class="card-link">Open Dashboard →</a>
-      </div></article>
-
-      <article class="card"><div class="card-body">
-        <span class="card-tag">22 · FARMER ACCOUNT</span>
-        <h3>Farmer Personal Account</h3>
-        <p>Create a personal account, save your farm profile and keep cloud farm records when the secure backend is activated.</p>
-        <a href="account.html" class="card-link">Open Farmer Account →</a>
-      </div></article>
-
+    <div class="directory-search">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" id="resourceSearch" placeholder="Search any topic: cotton, soil moisture, disease, weather..." aria-label="Search all AGROVERSE sections" oninput="searchResources()">
+      <button type="button" onclick="clearResourceSearch()">Clear</button>
     </div>
+    <p class="directory-count" id="directoryCount" aria-live="polite">Showing all 22 sections</p>
+    <div class="directory-grid" id="directoryGrid">
+      <article class="directory-card" data-search="crop library global crops varieties cotton tur pigeon pea soybean wheat rice maize watermelon pulses cereals oilseeds cultivation seasons seeds"><div class="directory-top"><span class="directory-icon">🌾</span><span class="directory-label">CROPS</span></div><h3>Crop Library</h3><p>Different crops, varieties aur unki cultivation information.</p><div class="topic-list"><span>Cotton</span><span>Tur / Pigeon Pea</span><span>Soybean</span><span>Wheat & Rice</span><span>Maize</span><span>Watermelon</span><span>Global crop guide</span></div><a href="crops.html" class="directory-link">Open Crop Library <span>→</span></a></article>
+      <article class="directory-card" data-search="knowledge center organic soil testing diseases pests irrigation water smart farming plant nutrition crop management allied agriculture"><div class="directory-top"><span class="directory-icon">📚</span><span class="directory-label">LEARNING</span></div><h3>Knowledge Center</h3><p>Farming ke important subjects ko ek jagah samjho.</p><div class="topic-list"><span>Organic farming</span><span>Soil & testing</span><span>Diseases & pests</span><span>Irrigation</span><span>Plant nutrition</span><span>Crop management</span><span>Allied agriculture</span></div><a href="knowledge.html" class="directory-link">Open Knowledge Center <span>→</span></a></article>
+      <article class="directory-card" data-search="farm tools calculators seed rate fertilizer irrigation yield plant spacing area converter rainfall volume germination profit soil moisture field plant stand"><div class="directory-top"><span class="directory-icon">🧮</span><span class="directory-label">CALCULATORS</span></div><h3>Smart Farming Tools</h3><p>Farming calculations ke liye dedicated tools.</p><div class="topic-list"><span>Seed rate</span><span>Fertilizer</span><span>Irrigation</span><span>Crop yield</span><span>Plant spacing</span><span>Farm area</span><span>Rainfall volume</span><span>Germination</span><span>Profit estimate</span><span>Soil moisture</span></div><a href="tools.html" class="directory-link">Open Tools <span>→</span></a></article>
+      <article class="directory-card" data-search="weather current location current weather seven day forecast rainfall temperature wind farming tips"><div class="directory-top"><span class="directory-icon">🌦️</span><span class="directory-label">WEATHER</span></div><h3>Weather & Forecast</h3><p>Location-based weather details aur farming guidance.</p><div class="topic-list"><span>Current weather</span><span>7-day forecast</span><span>Rainfall</span><span>Temperature</span><span>Weather-based farm tips</span></div><a href="weather.html" class="directory-link">Open Weather <span>→</span></a></article>
+      <article class="directory-card" data-search="agriculture news india government updates ICAR research Maharashtra markets schemes PM Kisan"><div class="directory-top"><span class="directory-icon">📰</span><span class="directory-label">UPDATES</span></div><h3>Agriculture News</h3><p>Agriculture se judi news aur official updates ke sources.</p><div class="topic-list"><span>India agriculture news</span><span>Government updates</span><span>ICAR research news</span><span>Maharashtra updates</span><span>Market updates</span><span>Scheme news</span></div><a href="news.html" class="directory-link">Open News <span>→</span></a></article>
+      <article class="directory-card" data-search="farmer community discussion questions ideas share farming experience posts"><div class="directory-top"><span class="directory-icon">👨‍🌾</span><span class="directory-label">COMMUNITY</span></div><h3>Farmer Community</h3><p>Farmers ke sawal, ideas aur farming experiences share karne ki jagah.</p><div class="topic-list"><span>Community posts</span><span>Ask a question</span><span>Share an idea</span><span>Farming discussions</span><span>Community guidelines</span></div><a href="community.html" class="directory-link">Open Community <span>→</span></a></article>
+      <article class="directory-card" data-search="marketplace agriculture products equipment seller listings farmer buyer seeds tools machinery"><div class="directory-top"><span class="directory-icon">🛒</span><span class="directory-label">MARKETPLACE</span></div><h3>Agriculture Marketplace</h3><p>Agriculture products aur equipment listings explore karo.</p><div class="topic-list"><span>Product categories</span><span>Equipment listings</span><span>Seller submission</span><span>Approved listings</span></div><a href="marketplace.html" class="directory-link">Open Marketplace <span>→</span></a></article>
+      <article class="directory-card" data-search="research center categories institutions statistics rankings agricultural science"><div class="directory-top"><span class="directory-icon">🔬</span><span class="directory-label">RESEARCH</span></div><h3>Research Center</h3><p>Agriculture research, institutions aur statistics ke resources.</p><div class="topic-list"><span>Research categories</span><span>Research institutions</span><span>Agriculture statistics</span><span>Rankings</span></div><a href="research.html" class="directory-link">Open Research <span>→</span></a></article>
+      <article class="directory-card" data-search="AI agriculture assistant crop questions farming knowledge AI assistant global agriculture"><div class="directory-top"><span class="directory-icon">🤖</span><span class="directory-label">ARTIFICIAL INTELLIGENCE</span></div><h3>AI Agriculture Assistant</h3><p>Agriculture-related questions ke liye AI assistant.</p><div class="topic-list"><span>Crop questions</span><span>Farming guidance</span><span>General agriculture help</span><span>Global agriculture knowledge</span></div><a href="ai-assistant.html" class="directory-link">Open AI Assistant <span>→</span></a></article>
+      <article class="directory-card" data-search="academy learning categories free resources agriculture knowledge quiz education courses"><div class="directory-top"><span class="directory-icon">🎓</span><span class="directory-label">EDUCATION</span></div><h3>Learning Academy</h3><p>Agriculture learning resources aur knowledge quiz.</p><div class="topic-list"><span>Learning categories</span><span>Free resources</span><span>Knowledge quiz</span><span>Self-learning</span></div><a href="academy.html" class="directory-link">Open Academy <span>→</span></a></article>
+      <article class="directory-card" data-search="business hub agriculture business ideas profit calculator business learning resources"><div class="directory-top"><span class="directory-icon">💼</span><span class="directory-label">BUSINESS</span></div><h3>Business Hub</h3><p>Agriculture business ideas aur basic planning resources.</p><div class="topic-list"><span>Business ideas</span><span>Profit calculator</span><span>Business learning</span><span>Agri-enterprise planning</span></div><a href="business.html" class="directory-link">Open Business Hub <span>→</span></a></article>
+      <article class="directory-card" data-search="government schemes subsidies farmer yojana benefits official information"><div class="directory-top"><span class="directory-icon">🏛️</span><span class="directory-label">GOVERNMENT</span></div><h3>Schemes & Subsidies</h3><p>Farmers ke liye government schemes ki information.</p><div class="topic-list"><span>Central schemes</span><span>State schemes</span><span>Subsidies</span><span>Eligibility resources</span></div><a href="schemes.html" class="directory-link">Open Schemes <span>→</span></a></article>
+      <article class="directory-card" data-search="agriculture encyclopedia crop terms farming glossary science reference"><div class="directory-top"><span class="directory-icon">📖</span><span class="directory-label">REFERENCE</span></div><h3>Agriculture Encyclopedia</h3><p>Agriculture ke topics aur reference knowledge ko explore karo.</p><div class="topic-list"><span>Agriculture topics</span><span>Crop information</span><span>Farming reference</span><span>Useful definitions</span></div><a href="encyclopedia.html" class="directory-link">Open Encyclopedia <span>→</span></a></article>
+      <article class="directory-card" data-search="plant disease pest library crop protection symptoms prevention plant health"><div class="directory-top"><span class="directory-icon">🦠</span><span class="directory-label">PLANT HEALTH</span></div><h3>Disease & Pest Library</h3><p>Crop diseases, pests aur plant protection information.</p><div class="topic-list"><span>Disease library</span><span>Pest information</span><span>Plant symptoms</span><span>Prevention</span><span>Crop protection</span></div><a href="disease-library.html" class="directory-link">Open Disease Library <span>→</span></a></article>
+      <article class="directory-card" data-search="market prices mandi crop prices Maharashtra markets agmarknet eNAM"><div class="directory-top"><span class="directory-icon">📈</span><span class="directory-label">MARKET RATES</span></div><h3>Market Prices</h3><p>Mandi prices aur official market information sources.</p><div class="topic-list"><span>Maharashtra mandi reports</span><span>Important crop markets</span><span>Official market resources</span><span>Price references</span></div><a href="market-prices.html" class="directory-link">Open Market Prices <span>→</span></a></article>
+      <article class="directory-card" data-search="machinery farm equipment tractors implements tools machines agriculture"><div class="directory-top"><span class="directory-icon">🚜</span><span class="directory-label">EQUIPMENT</span></div><h3>Farm Machinery</h3><p>Agricultural machinery aur equipment ki guide.</p><div class="topic-list"><span>Farm equipment</span><span>Machinery guide</span><span>Implements</span><span>Technology resources</span></div><a href="machinery.html" class="directory-link">Open Machinery <span>→</span></a></article>
+      <article class="directory-card" data-search="soil health soil testing pH nutrients fertility soil management soil sample"><div class="directory-top"><span class="directory-icon">🧪</span><span class="directory-label">SOIL SCIENCE</span></div><h3>Soil Health Center</h3><p>Soil testing aur soil management ki information.</p><div class="topic-list"><span>Soil testing</span><span>Soil properties</span><span>Soil nutrients</span><span>Soil fertility</span><span>Soil management</span></div><a href="soil-health.html" class="directory-link">Open Soil Health <span>→</span></a></article>
+      <article class="directory-card" data-search="farming calendar crop seasons month wise Maharashtra planning farm activities"><div class="directory-top"><span class="directory-icon">🗓️</span><span class="directory-label">PLANNING</span></div><h3>Farming Calendar</h3><p>Crop seasons aur month-wise farming planning.</p><div class="topic-list"><span>Indian crop seasons</span><span>Month-wise calendar</span><span>Maharashtra planning</span><span>Season activities</span></div><a href="farming-calendar.html" class="directory-link">Open Calendar <span>→</span></a></article>
+      <article class="directory-card" data-search="Bharat Agri Lab soil moisture by weight India crop explorer low cost farming ideas farming history organic crop protection"><div class="directory-top"><span class="directory-icon">🇮🇳</span><span class="directory-label">INDIA AGRI LAB</span></div><h3>Bharat Agri Lab</h3><p>India-focused crop exploration aur practical farming lab.</p><div class="topic-list"><span>Soil moisture by weight</span><span>India Crop Explorer</span><span>Low-cost farming ideas</span><span>Farming heritage</span><span>Organic crop protection</span></div><a href="bharat-agri-lab.html" class="directory-link">Open Bharat Agri Lab <span>→</span></a></article>
+      <article class="directory-card" data-search="animal health livestock cattle buffalo goat sheep pig poultry aquaculture disease health prevention"><div class="directory-top"><span class="directory-icon">🐄</span><span class="directory-label">LIVESTOCK</span></div><h3>Livestock & Animal Health</h3><p>Farm animals aur poultry health ke topics.</p><div class="topic-list"><span>Cattle & buffalo</span><span>Goat & sheep</span><span>Poultry</span><span>Pig health</span><span>Aquaculture</span><span>Disease prevention</span></div><a href="animal-health.html" class="directory-link">Open Animal Health <span>→</span></a></article>
+      <article class="directory-card" data-search="farm dashboard farm diary records crop activities income expenses backup reminders farm management"><div class="directory-top"><span class="directory-icon">📋</span><span class="directory-label">MY FARM</span></div><h3>My Farm Dashboard</h3><p>Apne farm ke daily records aur activities manage karo.</p><div class="topic-list"><span>Farm diary</span><span>Crop activities</span><span>Income & expenses</span><span>Backup & restore</span><span>Reminders</span></div><a href="farm-dashboard.html" class="directory-link">Open My Farm <span>→</span></a></article>
+      <article class="directory-card" data-search="farmer account email login create profile personal account farm records cloud"><div class="directory-top"><span class="directory-icon">👤</span><span class="directory-label">PERSONAL ACCOUNT</span></div><h3>Farmer Account</h3><p>Personal farmer profile aur account-related features.</p><div class="topic-list"><span>Email login</span><span>Create account</span><span>Farmer profile</span><span>Farm records</span></div><a href="account.html" class="directory-link">Open Farmer Account <span>→</span></a></article>
+      <article class="directory-card" data-search="organic farming natural farming compost biological inputs crop protection integrated pest disease management"><div class="directory-top"><span class="directory-icon">🍀</span><span class="directory-label">SUSTAINABLE FARMING</span></div><h3>Organic Farming Lab</h3><p>Organic practices aur natural crop protection.</p><div class="topic-list"><span>Organic foundations</span><span>Compost & bio-inputs</span><span>Crop-wise priorities</span><span>Integrated pest management</span><span>Field checklist</span></div><a href="organic-farming.html" class="directory-link">Open Organic Farming <span>→</span></a></article>
+      <article class="directory-card" data-search="privacy data policy account information data protection privacy notice"><div class="directory-top"><span class="directory-icon">🔐</span><span class="directory-label">PRIVACY</span></div><h3>Privacy & Data</h3><p>Website ki privacy aur data-handling information.</p><div class="topic-list"><span>Privacy policy</span><span>Data information</span><span>Account privacy</span></div><a href="privacy.html" class="directory-link">Open Privacy Page <span>→</span></a></article>
+    </div>
+    <div class="directory-empty" id="directoryEmpty" hidden>No matching section or topic found. Dusra keyword try karo.</div>
   </div>
 </section>
 
+<style>
+.directory-search{display:flex;align-items:center;gap:10px;max-width:820px;margin:0 auto 12px;padding:9px 12px;background:#fff;border:1px solid #dce8dd;border-radius:14px;box-shadow:0 8px 28px rgba(25,70,40,.07)}
+.directory-search>span{font-size:25px;color:#176b3a}
+.directory-search input{flex:1;min-width:0;border:0!important;outline:0!important;padding:12px 6px!important;font-size:16px}
+.directory-search button{border:0;background:#eaf5eb;color:#176b3a;padding:10px 14px;border-radius:9px;font-weight:700;cursor:pointer}
+.directory-count{max-width:820px;margin:0 auto 20px;color:#6d7d71;font-size:13px}
+.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.directory-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e1eae1;border-radius:16px;padding:21px;min-width:0;transition:transform .2s,box-shadow .2s}
+.directory-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(25,70,40,.09)}
+.directory-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.directory-icon{width:43px;height:43px;display:grid;place-items:center;background:#edf6eb;border-radius:12px;font-size:23px}
+.directory-label{font-size:10px;font-weight:800;letter-spacing:1px;color:#277044;text-align:right}
+.directory-card h3{font-family:'Manrope',sans-serif;color:#103d28;font-size:19px;margin:0 0 7px}
+.directory-card>p{font-size:13px;color:#68796c;min-height:42px;margin:0 0 12px}
+.topic-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.topic-list span{font-size:11px;color:#3f5c47;background:#f2f7f1;border:1px solid #e6eee4;border-radius:20px;padding:5px 8px}
+.directory-link{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:13px;border-top:1px solid #edf1ed;color:#176b3a;font-size:13px;font-weight:800}
+.directory-empty{text-align:center;padding:35px;color:#6d7d71}
+@media(max-width:900px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.directory-grid{grid-template-columns:1fr}.directory-card{padding:18px}.directory-card>p{min-height:0}.directory-search{gap:6px}.directory-search input{font-size:14px}.directory-search button{padding:9px}}
+</style>
 <section class="section feature" id="about">
   <div class="container feature-layout">
 
@@ -1072,13 +953,22 @@ document.querySelectorAll(".reveal").forEach(element => {
 function searchResources() {
   const input = document.getElementById("resourceSearch");
   const query = input.value.toLowerCase().trim();
-
-  const cards = document.querySelectorAll("#all-pages .card");
-
+  const cards = document.querySelectorAll("#directoryGrid .directory-card");
+  let visible = 0;
   cards.forEach(card => {
-    const content = card.innerText.toLowerCase();
-    card.style.display = content.includes(query) ? "" : "none";
+    const content = (card.innerText + " " + (card.dataset.search || "")).toLowerCase();
+    const match = content.includes(query);
+    card.hidden = !match;
+    if (match) visible++;
   });
+  document.getElementById("directoryCount").textContent = query
+    ? "Found " + visible + " matching sections/topics"
+    : "Showing all " + cards.length + " sections";
+  document.getElementById("directoryEmpty").hidden = visible !== 0;
+}
+function clearResourceSearch() {
+  document.getElementById("resourceSearch").value = "";
+  searchResources();
 }
 
 </script>
