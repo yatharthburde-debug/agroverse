@@ -135,7 +135,7 @@ footer{background:#123d28;color:white;text-align:center;padding:25px;margin-top:
 <section class="info">
 <h2>About Agroverse Marketplace</h2>
 <p>Our goal is to create an agriculture-focused platform where farmers can discover products, understand farming technologies and explore useful resources.</p>
-<p><strong>Current status:</strong> This is an informational marketplace catalogue. Online buying, seller accounts, payments and product listings are not active yet.</p>
+<p><strong>Current status:</strong> This catalogue supports seller listing submissions after Firebase is configured. New listings remain private and pending until a moderator approves them. Online buying, seller verification, payments, direct contact and order tracking are not active.</p>
 </section>
 
 <section class="card" style="margin:25px 0"><h2>Seller: Submit a Listing</h2><label>Product name</label><input id="sellerTitle" maxlength="90"><label>Category</label><select id="sellerCategory"><option>Seeds</option><option>Organic Farming</option><option>Crop Nutrition</option><option>Machinery</option><option>Irrigation</option><option>Farm Equipment</option><option>Protected Farming</option><option>Allied Agriculture</option></select><label>Description</label><textarea id="sellerDesc" maxlength="700" style="width:100%;min-height:90px"></textarea><label>Indicative price (₹)</label><input id="sellerPrice" type="number" min="0"><button id="submitListing">Submit for review</button><p id="sellerStatus"></p></section><section class="card"><h2>Approved Farmer Listings</h2><div id="approvedListings">Firebase setup required.</div></section></main>
