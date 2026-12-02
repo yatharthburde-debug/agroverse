@@ -117,7 +117,7 @@ for(const vehicle of traffic){
 }
 
 // Cycle the lighting and weather without heavy post-processing.
-const dayPhase=(clock%150)/150;const nightBlend=Math.max(0,Math.min(1,(Math.cos(dayPhase*Math.PI*2)+.18)*.8));
+const dayPhase=(clock%150)/150;const nightBlend=Math.max(0,Math.min(1,(1-Math.cos(dayPhase*Math.PI*2))*.5));
 sun.intensity=3.1-(nightBlend*2.45);sun.color.setRGB(1,.89-.35*nightBlend,.72-.25*nightBlend);
 scene.background.copy(daySky).lerp(nightSky,nightBlend);scene.fog.color.copy(scene.background);
 lampGlow.emissiveIntensity=nightBlend*2.2;
