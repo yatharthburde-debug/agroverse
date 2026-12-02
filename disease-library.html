@@ -66,6 +66,9 @@ footer{text-align:center;padding:25px;background:#123d2b;color:white}
 <button data-filter="soybean">Soybean</button>
 <button data-filter="vegetables">Vegetables</button>
 <button data-filter="fruits">Fruits</button>
+<button data-filter="cereals">Cereals</button>
+<button data-filter="oilseeds">Oilseeds</button>
+<button data-filter="spices">Spices</button>
 <button data-filter="management">IPM</button>
 </div>
 
@@ -219,10 +222,40 @@ footer{text-align:center;padding:25px;background:#123d2b;color:white}
 
 <script>
 const search=document.getElementById("search");
-const cards=document.querySelectorAll(".card");
+const grid=document.querySelector(".grid");
 const buttons=document.querySelectorAll(".filters button");
 let selected="all";
 
+// Expanded learning entries: symptoms are clues, not a confirmed diagnosis.
+const additionalProblems=[
+ ["cereals","Wheat • Disease","Wheat rust","Fungal disease","Orange, yellow or dark powdery pustules may appear on leaves or stems, depending on rust type.","Use locally recommended resistant varieties, monitor official rust advisories and seek confirmation before treatment."],
+ ["cereals","Rice • Disease","Rice blast","Fungal disease","Spindle-shaped leaf lesions may develop; neck infection can affect grain formation.","Use healthy seed, locally recommended resistant varieties, balanced nitrogen and field sanitation; confirm with local experts."],
+ ["cereals","Maize • Disease","Turcicum leaf blight","Fungal disease","Long grey-green to tan cigar-shaped lesions may appear on leaves.","Use suitable hybrids, rotate crops where practical, manage residues and seek local disease confirmation."],
+ ["cereals","Pearl millet • Disease","Downy mildew","Oomycete disease","Plants may show pale stripes, abnormal growth or downy growth on leaf undersides in humid conditions.","Use resistant or tolerant varieties recommended for the region and clean seed; remove volunteer host plants as advised."],
+ ["oilseeds","Groundnut • Disease","Tikka leaf spot","Fungal disease complex","Brown to dark leaf spots may develop and cause premature leaf fall.","Use healthy seed, suitable rotation, field sanitation and regionally recommended resistant varieties."],
+ ["oilseeds","Mustard • Insect pest","Mustard aphid","Sap-sucking insect","Clusters of small aphids may occur on tender shoots, flowers and pods.","Monitor crop regularly, conserve ladybird beetles and lacewings, and follow local economic-threshold guidance."],
+ ["oilseeds","Sesame • Disease","Phytophthora blight","Oomycete disease","Water-soaked lesions, stem damage or rapid wilting may occur, often under wet conditions.","Improve drainage, use healthy seed and follow regionally validated disease-management guidance."],
+ ["spices","Ginger • Disease","Rhizome rot","Soil-borne disease complex","Yellowing and wilting may occur with rotting rhizomes; several pathogens can be involved.","Use healthy seed rhizomes, well-drained beds, clean tools and avoid moving contaminated soil."],
+ ["spices","Turmeric • Disease","Leaf blotch / leaf spot","Fungal disease","Brown or irregular lesions may appear on leaves; symptoms vary with pathogen and weather.","Use healthy planting material, suitable spacing and sanitation; obtain diagnosis before selecting a treatment."],
+ ["vegetables","Chilli • Insect pest","Thrips","Sap-sucking insect","Leaves may curl, become brittle or show silvery scarring; flowers may be affected.","Inspect growing points, conserve beneficial insects and use locally recommended integrated management."],
+ ["vegetables","Tomato • Disease","Late blight","Oomycete disease","Water-soaked dark lesions can expand rapidly in cool, humid conditions; fruit may also be affected.","Avoid prolonged leaf wetness, improve airflow, remove affected debris safely and seek prompt local diagnosis."],
+ ["vegetables","Onion • Disease","Purple blotch","Fungal disease","Elongated purple-brown lesions may appear on leaves, sometimes with yellow margins.","Use healthy planting material, rotate crops, improve airflow and follow local disease advisories."],
+ ["fruits","Banana • Disease","Panama wilt","Fungal disease","Older leaves may yellow and collapse; internal vascular discoloration can be present.","Use certified disease-free planting material, resistant cultivars where available and strict movement hygiene."],
+ ["fruits","Citrus • Disease","Citrus canker","Bacterial disease","Raised corky lesions with yellow halos may occur on leaves, twigs and fruit.","Use disease-free nursery plants, sanitation and locally recommended orchard hygiene; avoid moving infected material."],
+ ["fruits","Pomegranate • Disease","Bacterial blight","Bacterial disease","Small water-soaked spots may enlarge and affect leaves, twigs or fruit.","Use healthy planting material, orchard sanitation and expert-confirmed diagnosis; follow regional horticulture guidance."]
+];
+additionalProblems.forEach(item=>{
+ const [category,tag,title,type,symptoms,management]=item;
+ const card=document.createElement("article");card.className="card";card.dataset.category=category;
+ const badge=document.createElement("span");badge.className="tag";badge.textContent=tag;
+ const heading=document.createElement("h3");heading.textContent=title;
+ const desc=document.createElement("p");desc.textContent=type+" • "+symptoms;
+ const details=document.createElement("details");
+ const summary=document.createElement("summary");summary.textContent="Learn symptoms and management";
+ const p=document.createElement("p");p.textContent=management;
+ details.append(summary,p);card.append(badge,heading,desc,details);grid.appendChild(card);
+});
+const cards=grid.querySelectorAll(".card");
 function filterCards(){
  const term=search.value.toLowerCase();
  cards.forEach(card=>{
@@ -232,9 +265,7 @@ function filterCards(){
   card.style.display=matchesCategory&&matchesSearch?"block":"none";
  });
 }
-
 search.addEventListener("input",filterCards);
-
 buttons.forEach(button=>{
  button.addEventListener("click",()=>{
   selected=button.dataset.filter;
@@ -243,6 +274,7 @@ buttons.forEach(button=>{
   filterCards();
  });
 });
+filterCards();
 </script>
 
 
