@@ -4,7 +4,8 @@ WORLDLINE is an original cross-platform browser-game prototype inside the AGROVE
 
 ## Current playable prototype
 - Procedurally generated 3D city blocks, roads, trees and distant hills using Three.js.
-- Indian-inspired named districts, ambient pedestrian characters, moving road traffic, a Green Valley crop field, irrigation channel, barn and tractor prop.
+- Indian-inspired named districts, market storefronts, a vehicle showroom, farm-supply shop, bank, police station and court; ambient pedestrians, moving traffic, Green Valley crop rows, irrigation channel, barn and tractor prop.
+- Timed day/night lighting, street lamps and a lightweight rain-weather cycle.
 - Third-person on-foot movement and a drivable starter vehicle.
 - Desktop keyboard/mouse controls and mobile joystick/buttons.
 - Starter life/economy loop: daily work, farming income, shopping, a small shop, vehicle/property ownership, story task and a fictional underworld contract with a wanted-status indicator.
