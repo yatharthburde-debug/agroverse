@@ -184,7 +184,7 @@ Loading mandi prices...
 
 <div class="notice">
 <strong>Important Market Note:</strong>
-Prices are reported market data, not guaranteed selling prices. Always check the market date, crop quality, grade and unit before making a selling decision. If no data is returned, AGROVERSE will show an error instead of inventing prices.
+Prices are reported market data, not guaranteed selling prices. Always check the market date, crop quality, grade and unit before making a selling decision. If no data is returned, AGROVERSE will show an error instead of inventing prices. Data provider and source details: <a href="https://api.dharun.dev/docs/mandi" target="_blank" rel="noopener">Mandi API documentation</a>; <a href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Agmarknet</a>.
 </div>
 
 </main>
@@ -255,7 +255,17 @@ async function loadPrices() {
 
   try {
     const url = API_URL + "?state=Maharashtra&limit=100";
-    const response = await fetch(url, { headers: { "Accept": "application/json" } });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    let response;
+    try {
+      response = await fetch(url, {
+        headers: { "Accept": "application/json" },
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
     const result = await response.json().catch(() => ({}));
 
     if (!response.ok) {
