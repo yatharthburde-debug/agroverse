@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d2b">
+<meta name="description" content="A private, device-only farm diary and income-expense tracker for AGROVERSE users.">
+<link rel="manifest" href="./manifest.json">
+<title>My Farm Dashboard | AGROVERSE</title>
+<style>
+:root{--green:#176b3a;--dark:#123d2b;--pale:#eaf5ed;--ink:#26382c;--muted:#657469;--line:#dce8de}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:var(--ink);font-family:Arial,sans-serif;line-height:1.55}
+header{background:#fff;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;box-shadow:0 2px 12px #0000000b}
+.logo{font-size:22px;font-weight:900;color:var(--green);text-decoration:none}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:#34533d;text-decoration:none;font-weight:600;font-size:14px}
+.hero{background:linear-gradient(120deg,#103d28,#27864c);color:white;padding:44px 5%}.hero h1{margin:0;font-size:clamp(29px,5vw,42px)}.hero p{margin:9px 0 0;color:#e2f0e5}
+main{max-width:1100px;margin:auto;padding:28px 16px}
+.notice{padding:15px 17px;border-radius:10px;background:#fff2dc;border-left:5px solid #c38a24;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin:20px 0}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 4px 16px #173b2408}
+.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{display:block;color:var(--dark);font-size:25px;margin-top:5px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:18px}
+h2{color:var(--dark);margin:0 0 13px;font-size:21px}
+label{display:block;font-weight:700;font-size:13px;margin:11px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cddbd0;border-radius:8px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+button,.button{display:inline-block;border:0;border-radius:8px;background:var(--green);color:white;padding:11px 15px;font-weight:700;font:inherit;cursor:pointer;text-decoration:none}
+button.secondary{background:#64756a}button.danger{background:#9b3737}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.entries{display:grid;gap:10px;margin-top:12px}
+.entry{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff}
+.entry-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.entry small{color:var(--muted)}.tag{display:inline-block;background:var(--pale);color:var(--green);border-radius:20px;padding:3px 9px;font-size:12px;font-weight:700}
+.empty{color:var(--muted);padding:20px;text-align:center;background:#f8fbf8;border-radius:9px}
+footer{background:var(--dark);color:#e5f1e7;text-align:center;padding:24px;margin-top:35px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}header{padding:14px 4%}nav{gap:9px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">🌱 AGROVERSE</a>
+<nav><a href="index.html">Home</a><a href="tools.html">Farm Tools</a><a href="farming-calendar.html">Calendar</a><a href="crops.html">Crops</a><a href="index.html#all-pages">All Resources</a></nav>
+</header>
+<section class="hero"><h1>My Farm Dashboard</h1><p>Keep a simple farm diary and track income and expenses on this device.</p></section>
+<main>
+<div class="notice"><strong>Private local notebook:</strong> Your records are saved only in this browser on this device. They are not uploaded to AGROVERSE or synced to another phone. Export a backup regularly. Avoid entering personal contact details or sensitive information.</div>
+<section class="stats" aria-live="polite">
+<div class="stat"><span>Total income</span><strong id="totalIncome">₹0.00</strong></div>
+<div class="stat"><span>Total expenses</span><strong id="totalExpense">₹0.00</strong></div>
+<div class="stat"><span>Net balance</span><strong id="netBalance">₹0.00</strong></div>
+<div class="stat"><span>Diary records</span><strong id="recordCount">0</strong></div>
+</section>
+<div class="layout">
+<section class="panel">
+<h2>Add a Farm Record</h2>
+<form id="recordForm">
+<label for="recordDate">Date</label><input id="recordDate" type="date" required>
+<label for="recordType">Record type</label>
+<select id="recordType" required><option value="Activity">Farm activity</option><option value="Expense">Expense</option><option value="Income">Income</option></select>
+<label for="recordCrop">Crop / enterprise</label><input id="recordCrop" maxlength="70" placeholder="e.g. Cotton, Tur, Dairy" required>
+<label for="recordField">Field / plot (optional)</label><input id="recordField" maxlength="60" placeholder="e.g. Plot A, 1 acre">
+<label for="recordAmount">Amount in INR (for income or expense)</label><input id="recordAmount" type="number" min="0" step="0.01" placeholder="Leave blank for activity records">
+<label for="recordNotes">Activity / details</label><textarea id="recordNotes" maxlength="600" placeholder="e.g. Sowing, irrigation, labour, harvested quantity..." required></textarea>
+<div class="actions"><button type="submit">Save Record</button><button class="secondary" type="reset">Clear Form</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Backup & Restore</h2>
+<p>Download your records as a JSON backup or CSV spreadsheet. You can restore a JSON backup on this device later.</p>
+<div class="actions"><button id="exportJson">Download JSON Backup</button><button id="exportCsv" class="secondary">Download CSV</button></div>
+<label for="importFile">Restore from JSON backup</label><input id="importFile" type="file" accept=".json,application/json">
+<p id="backupStatus" aria-live="polite" style="color:#526458;font-size:13px"></p>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<h2>Useful Reminders</h2>
+<ul><li>Record input name, date and quantity from the product label.</li><li>Keep bills and receipts separately.</li><li>Note crop stage and weather with field activities.</li><li>Use the Farm Tools page for area, seed, water and yield calculations.</li></ul>
+</section>
+</div>
+<section class="panel" style="margin-top:18px">
+<div class="entry-top"><h2>Farm Diary</h2><span class="tag" id="visibleCount">0 records</span></div>
+<label for="filterType">Filter records</label>
+<select id="filterType"><option value="All">All records</option><option>Activity</option><option>Expense</option><option>Income</option></select>
+<div id="entries" class="entries"><div class="empty">No records yet. Add your first farm record above.</div></div>
+<div class="actions"><button id="deleteAll" class="danger">Delete All Local Records</button></div>
+</section>
+</main>
+<footer>AGROVERSE · My Farm Dashboard · Your farm records stay on this device</footer>
+<script>
+(function(){
+const KEY="agroverse-farm-diary-v1";
+const $=id=>document.getElementById(id);
+let records=[];
+function safeLoad(){try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(value)?value.filter(validRecord):[];}catch(e){return [];}}
+function validRecord(r){return r&&typeof r==="object"&&["Activity","Expense","Income"].includes(r.type)&&typeof r.crop==="string"&&typeof r.notes==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(Number(r.amount||0))&&Number(r.amount||0)>=0;}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(records));$("backupStatus").textContent="Saved locally on this device.";}catch(e){$("backupStatus").textContent="Could not save. Export a backup or free browser storage space.";}}
+function money(n){return "₹"+Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function render(){
+ const income=records.filter(r=>r.type==="Income").reduce((s,r)=>s+Number(r.amount||0),0);
+ const expense=records.filter(r=>r.type==="Expense").reduce((s,r)=>s+Number(r.amount||0),0);
+ $("totalIncome").textContent=money(income);$("totalExpense").textContent=money(expense);$("netBalance").textContent=money(income-expense);$("recordCount").textContent=records.length;
+ const filter=$("filterType").value,shown=records.filter(r=>filter==="All"||r.type===filter).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ $("visibleCount").textContent=shown.length+" records";const box=$("entries");box.replaceChildren();
+ if(!shown.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No matching records. Add a record or change the filter.";box.append(empty);return;}
+ shown.forEach(r=>{
+  const item=document.createElement("article");item.className="entry";
+  const top=document.createElement("div");top.className="entry-top";
+  const title=document.createElement("strong");title.textContent=r.crop+(r.field?" · "+r.field:"");
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=r.type;
+  top.append(title,tag);
+  const meta=document.createElement("small");meta.textContent=r.date+(r.amount>0?" · "+money(r.amount):"");
+  const notes=document.createElement("p");notes.textContent=r.notes;
+  const remove=document.createElement("button");remove.className="danger";remove.type="button";remove.textContent="Delete";remove.addEventListener("click",()=>{records=records.filter(x=>x.id!==r.id);persist();render();});
+  item.append(top,meta,notes,remove);box.append(item);
+ });
+}
+$("recordDate").value=new Date().toISOString().slice(0,10);
+$("recordForm").addEventListener("submit",e=>{
+ e.preventDefault();const type=$("recordType").value,amountRaw=$("recordAmount").value,amount=amountRaw===""?0:Number(amountRaw);
+ if(!Number.isFinite(amount)||amount<0){$("backupStatus").textContent="Enter a valid non-negative amount.";return;}
+ if(type!=="Activity"&&amountRaw===""){ $("backupStatus").textContent="Enter an amount for income or expense records.";return;}
+ records.push({id:Date.now()+Math.floor(Math.random()*1000),date:$("recordDate").value,type,crop:$("recordCrop").value.trim(),field:$("recordField").value.trim(),amount,notes:$("recordNotes").value.trim()});
+ persist();render();e.target.reset();$("recordDate").value=new Date().toISOString().slice(0,10);
+});
+$("filterType").addEventListener("change",render);
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+$("exportJson").addEventListener("click",()=>download("agroverse-farm-backup.json",JSON.stringify({version:1,exportedAt:new Date().toISOString(),records},null,2),"application/json"));
+$("exportCsv").addEventListener("click",()=>{const keys=["date","type","crop","field","amount","notes"];const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv=[keys.join(","),...records.map(r=>keys.map(k=>q(r[k])).join(","))].join("\r\n");download("agroverse-farm-diary.csv","\uFEFF"+csv,"text/csv;charset=utf-8");});
+$("importFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.records;if(!Array.isArray(incoming)||incoming.length>5000||!incoming.every(validRecord))throw new Error("Invalid backup format or record data.");
+ if(!confirm("Restore "+incoming.length+" records? This replaces the current local diary."))return;
+ records=incoming.map((r,i)=>({...r,id:Number(r.id)||Date.now()+i}));persist();render();$("backupStatus").textContent="Backup restored on this device.";
+ }catch(err){$("backupStatus").textContent="Restore failed: "+err.message;}finally{e.target.value="";}
+});
+$("deleteAll").addEventListener("click",()=>{if(!records.length)return;if(!confirm("Delete all farm diary records saved in this browser? Export a backup first if you need them."))return;records=[];persist();render();});
+records=safeLoad();render();
+})();
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("AGROVERSE offline support:",e)));}
+</script>
+</body>
+</html>
