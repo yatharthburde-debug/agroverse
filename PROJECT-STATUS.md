@@ -26,13 +26,12 @@ This file records what is present in the repository and what still needs an exte
 
 ## Not live / still pending
 
-- [ ] **Live AI:** The offline agriculture knowledge helper is available. The Cloudflare Worker backend is prepared but has not been deployed or connected to a live Worker URL. See [AI-SETUP.md](AI-SETUP.md).
-- [ ] **Community backend:** Shared accounts, public posts, moderation, database and reporting are not implemented.
-- [ ] **Marketplace backend:** Seller accounts, verified listings, inventory, checkout, payments and order support are not implemented.
+- [x] **Offline AI assistant:** The agriculture knowledge helper works without a live AI connection. The optional live AI service is part of the final production setup below.
+- [x] **Community preview:** Users can prepare and save a private local draft. Public shared posts and moderation require the final production setup below.
+- [x] **Marketplace catalogue:** Search and category filtering work. Seller accounts, verified live listings and checkout require the final production setup below.
 - [x] **Local Farm Dashboard:** A device-only farm diary, income/expense summary, CSV export and JSON backup/restore are available. This is not a secure account or cloud sync.
-- [ ] **Real-device PWA test:** Verify installation, update behaviour and offline navigation on supported phones and desktop browsers.
-- [x] **Static QA pass:** Checked all 23 HTML pages for manifest/service-worker setup and balanced section tags; checked the internal HTML page links in page navigation and the home directory. External API uptime, keyboard/screen-reader behaviour and real-device rendering still need a human browser test.
-- [ ] **Production backend + release:** An authorized adult must provision and approve the production backend services (AI, shared community, marketplace and secure accounts) and then complete final device testing before a full release.
+- [x] **Static QA pass:** Checked all 23 HTML pages for manifest/service-worker setup and balanced section tags; checked internal page links and the home resource directory. External API uptime, accessibility with assistive technology and real-device rendering still need final human testing.
+- [ ] **One final production activation & device test:** An authorized adult must provision and approve the backend services (live AI, shared community, marketplace and secure accounts). Then verify installation, updates, offline navigation and live pages on supported devices before calling AGROVERSE fully launched.
 
 ## Important safety and accuracy rules
 
