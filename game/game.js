@@ -319,9 +319,16 @@ window.worldlineTalkToNearest=()=>{
  if(nearest)window.worldlineShowCitizen(nearest);else notify('Kisi resident ke paas jaakar F dabayein.');
 };
 
+function blockedAt(x,z,radius){
+  if(Math.abs(x)>550||Math.abs(z)>550)return true;
+  for(const b of buildings){
+    if(Math.abs(x-b.position.x)<b.scale.x/2+radius && Math.abs(z-b.position.z)<b.scale.z/2+radius)return true;
+  }
+  return false;
+}
 let clock=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;clock+=dt;
 const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stickY;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stickX;
-if(driving){const accel=(gas||keys.KeyW||keys.ArrowUp?1:0)-(brake||keys.KeyS||keys.ArrowDown?1:0);speed+=accel*18*dt;speed*=Math.pow(.985,dt*60);speed=Math.max(-13,Math.min(48,speed));const steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)+stickX;heading+=steer*dt*(.9+Math.abs(speed)*.035)*Math.sign(speed||1);car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);document.querySelector('#mode').textContent='DRIVING'}else{const mag=Math.min(1,Math.hypot(forward,side));if(mag>.03){walkHeading=Math.atan2(side,forward)+camYaw;const v=(run||keys.ShiftLeft?8:4.2)*dt;player.position.x+=Math.sin(walkHeading)*v*mag;player.position.z+=Math.cos(walkHeading)*v*mag;player.rotation.y=walkHeading;legs.forEach((l,i)=>l.rotation.x=Math.sin(clock*10+i*Math.PI)*.55*mag)}document.querySelector('#mode').textContent='ON FOOT'}
+if(driving){const accel=(gas||keys.KeyW||keys.ArrowUp?1:0)-(brake||keys.KeyS||keys.ArrowDown?1:0);speed+=accel*18*dt;speed*=Math.pow(.985,dt*60);speed=Math.max(-13,Math.min(48,speed));const steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)+stickX;heading+=steer*dt*(.9+Math.abs(speed)*.035)*Math.sign(speed||1);car.rotation.y=heading;const nextCarX=car.position.x+Math.sin(heading)*speed*dt,nextCarZ=car.position.z+Math.cos(heading)*speed*dt;if(!blockedAt(nextCarX,nextCarZ,1.35)){car.position.x=nextCarX;car.position.z=nextCarZ}else{speed=0;notify('Vehicle stopped: obstacle ahead')}wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);document.querySelector('#mode').textContent='DRIVING'}else{const mag=Math.min(1,Math.hypot(forward,side));if(mag>.03){walkHeading=Math.atan2(side,forward)+camYaw;const v=(run||keys.ShiftLeft?8:4.2)*dt;const nextX=player.position.x+Math.sin(walkHeading)*v*mag,nextZ=player.position.z+Math.cos(walkHeading)*v*mag;if(!blockedAt(nextX,player.position.z,.55))player.position.x=nextX;if(!blockedAt(player.position.x,nextZ,.55))player.position.z=nextZ;player.rotation.y=walkHeading;legs.forEach((l,i)=>l.rotation.x=Math.sin(clock*10+i*Math.PI)*.55*mag)}document.querySelector('#mode').textContent='ON FOOT'}
 const target=driving?car.position:player.position;const yaw=camYaw+(driving?0:0);const dist=camDist;const camOffset=new THREE.Vector3(Math.sin(yaw)*Math.cos(camPitch),Math.sin(camPitch)+.16,Math.cos(yaw)*Math.cos(camPitch)).multiplyScalar(-dist);if(driving){camOffset.set(-Math.sin(heading)*dist*.8,dist*.42,-Math.cos(heading)*dist*.8);camOffset.applyAxisAngle(new THREE.Vector3(0,1,0),camYaw*.35)}camera.position.lerp(new THREE.Vector3(target.x+camOffset.x,target.y+camOffset.y+2,target.z+camOffset.z),1-Math.pow(.001,dt));camera.lookAt(target.x,target.y+1.15,target.z);
 
 // Residents commute between home, work and leisure locations during the day.
