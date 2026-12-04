@@ -270,18 +270,22 @@ for(const room of interiorRooms){
   scene.add(g);
   sign(room.name.toUpperCase(),room.x,room.z-13,0x244b5c);
 }
+let previousBuildingPosition=null;
 window.worldlineEnterBuilding=(id)=>{
   const room=interiorRooms.find(r=>r.id===id);if(!room)return;
+  if(!previousBuildingPosition) previousBuildingPosition={x:player.position.x,z:player.position.z};
   driving=false;player.visible=true;speed=0;
   player.position.set(room.x,0,room.z+6);
   camera.position.set(room.x,7,room.z+18);camera.lookAt(room.x,1,room.z);
   notify('Entered: '+room.name);
-  const status=document.querySelector('#lifeStatus');if(status)status.textContent='Inside '+room.name+'. Use Exit building to return to the city.';
+  const status=document.querySelector('#lifeStatus');if(status)status.textContent='Inside '+room.name+'. Use Exit building to return to your last location.';
 };
 window.worldlineExitBuilding=()=>{
-  player.position.set(0,0,4);camera.position.set(0,8,-12);camera.lookAt(0,1,4);
-  notify('Returned to Nagpur Metro');
-  const status=document.querySelector('#lifeStatus');if(status)status.textContent='You are back outside in Nagpur Metro.';
+  const point=previousBuildingPosition||{x:0,z:4};
+  player.position.set(point.x,0,point.z);previousBuildingPosition=null;
+  camera.position.set(point.x,8,point.z-12);camera.lookAt(point.x,1,point.z);
+  notify('Exited building');
+  const status=document.querySelector('#lifeStatus');if(status)status.textContent='You returned to the place where you entered.';
 };
 
 
