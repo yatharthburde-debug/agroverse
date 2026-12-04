@@ -366,4 +366,4 @@ camera.position.set(0,7,-12);camera.lookAt(0,0,0);document.querySelector('#loadi
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight)});
 
 // Public read-only player position for mission and map systems.
-window.worldlineGetPosition=()=>({x:player.position.x,z:player.position.z});
+window.worldlineGetPosition=()=>{const target=driving?car:player;return {x:target.position.x,z:target.position.z};};
