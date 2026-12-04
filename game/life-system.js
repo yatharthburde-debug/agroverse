@@ -8,6 +8,15 @@ const cash = document.querySelector('#cash');
 const status = document.querySelector('#lifeStatus');
 const panel = document.querySelector('#lifePanel');
 function render() { cash.textContent = state.cash.toLocaleString('en-IN'); try { localStorage.setItem(saveKey, JSON.stringify(state)); } catch { /* continue without persistent saves */ } }
+window.worldlineEconomy = {
+  buyItem(name, cost) {
+    if (state.cash < cost) { say('Paise kam hain. Daily work karke phir try karo.'); return false; }
+    state.cash -= cost; state.inventory.push(name); render(); say(name + ' purchased. Inventory updated.'); return true;
+  },
+  earn(amount, message) { earn(amount, message); },
+  getInventory() { return [...state.inventory]; },
+  getCash() { return state.cash; }
+};
 function say(message) { status.textContent = message; }
 function earn(amount, message) { state.cash += amount; render(); say(message + ' +₹' + amount); }
 function buy(cost, message, apply) {
