@@ -364,3 +364,6 @@ renderer.render(scene,camera)}
 for(let i=0;i<4;i++){progress.style.width=((i+1)*24)+'%';loadtext.textContent=['GENERATING TERRAIN','BUILDING CITY BLOCKS','PLACING VEHICLES','PREPARING CONTROLS'][i];await new Promise(r=>setTimeout(r,120))}
 camera.position.set(0,7,-12);camera.lookAt(0,0,0);document.querySelector('#loading').classList.add('hide');document.querySelector('#startHint').textContent='WASD TO MOVE · FIND THE TEAL CAR · PRESS E TO DRIVE';requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight)});
+
+// Public read-only player position for mission and map systems.
+window.worldlineGetPosition=()=>({x:player.position.x,z:player.position.z});
